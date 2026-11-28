@@ -1,0 +1,20 @@
+# Context map
+
+[Architecture overview](overview.md) - living document. Keep it small and current: update it when ownership, a contract or a dependency direction changes.
+
+| Context    | Subdomain type | Relationship      | Direction                   | Translation                  |
+| ---------- | -------------- | ----------------- | --------------------------- | ---------------------------- |
+| `health`   | supporting     | standalone        | —                           | none                         |
+| `identity` | generic        | Open Host Service | upstream for other contexts | ACL in the consuming context |
+
+`health/` uses the full layered template as the golden source for agents, not because health is the core domain. Its classification is supporting.
+
+## Rules
+
+1. **Strategic first**: classify a new context as core, supporting or generic before choosing tactical patterns.
+2. **Selective tactics**: reserve full tactical DDD for core subdomains with complex rules. Supporting contexts may use simpler models; generic contexts are candidates for CRUD or off-the-shelf solutions.
+3. **One word, many meanings**: each context owns its ubiquitous language. The same term can mean different things in another context; never share a single model across contexts.
+4. **Explicit relationships**: every pair of communicating contexts declares a relationship — partnership, customer-supplier, conformist, anti-corruption layer, open host service or shared kernel.
+5. **Living map**: a shared kernel couples release schedules; prefer published contracts. Revisit the map when code or integration exposes a boundary mismatch.
+
+See [Strategic vs Tactical DDD](https://milanjovanovic.tech/blog/strategic-vs-tactical-ddd) and [Context Mapping in DDD](https://milanjovanovic.tech/blog/context-mapping-ddd) for the vocabulary.

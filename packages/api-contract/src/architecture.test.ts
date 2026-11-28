@@ -91,4 +91,53 @@ describe("architecture", () => {
       ).toBe(false);
     }
   });
+
+  it("keeps role-named files in the matching layer", () => {
+    const misplaced: string[] = [];
+
+    for (const file of typescriptFiles(modules)) {
+      if (/Controller\.ts$/.test(file) && !file.includes("/interface/")) {
+        misplaced.push(`${file} must be in interface/`);
+      }
+
+      if (/UseCase\.ts$/.test(file) && !file.includes("/application/")) {
+        misplaced.push(`${file} must be in application/`);
+      }
+
+      if (/Adapter\.ts$/.test(file) && !file.includes("/infrastructure/")) {
+        misplaced.push(`${file} must be in infrastructure/`);
+      }
+
+      if (
+        /Provider\.ts$/.test(file) &&
+        !file.includes("/application/ports/") &&
+        !file.includes("/infrastructure/")
+      ) {
+        misplaced.push(`${file} must be a port or an infrastructure adapter`);
+      }
+    }
+
+    expect(misplaced).toEqual([]);
+  });
+
+  it("uses typed domain errors instead of generic ones", () => {
+    const genericThrow = /\bthrow\s+new\s+Error\s*\(/;
+    const misplaced: string[] = [];
+
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      for (const layer of ["domain", "application"]) {
+        const layerPath = join(modules, context.name, layer);
+
+        for (const file of typescriptFiles(layerPath)) {
+          if (genericThrow.test(readFileSync(file, "utf8"))) {
+            misplaced.push(`${file} throws a generic Error`);
+          }
+        }
+      }
+    }
+
+    expect(misplaced).toEqual([]);
+  });
 });

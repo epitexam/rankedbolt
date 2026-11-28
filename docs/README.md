@@ -11,6 +11,7 @@ This directory is a self-contained documentation set for rankedbolt. It describe
 | Understand the project's scope             | [Overview](product/overview.md)                     |
 | Run it locally                             | [Getting started](guides/getting-started.md)        |
 | Understand the workspaces and conventions  | [Architecture overview](architecture/overview.md)   |
+| Map the bounded-context relationships      | [Context map](architecture/context-map.md)          |
 | Follow the strict agent/architecture rules | [AGENTS.md](../AGENTS.md)                           |
 | Work with the project agents               | [Agent workflow](guides/agent-workflow.md)          |
 | Prepare a database                         | [Database](operations/database.md)                  |
@@ -27,6 +28,7 @@ This directory is a self-contained documentation set for rankedbolt. It describe
 ## Architecture
 
 - [Overview](architecture/overview.md) - monorepo layout, backend layers, frontend and typed client.
+- [Context map](architecture/context-map.md) - subdomain classification and relationships between contexts.
 
 ## Guides
 

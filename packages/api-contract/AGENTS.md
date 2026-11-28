@@ -2,6 +2,10 @@
 
 This package owns the Elysia application. The dependency rule is absolute: dependencies point inward.
 
+## Strategic first
+
+Classify a new bounded context as **core**, **supporting** or **generic** before choosing tactical patterns. Reserve full tactical DDD for core contexts with complex rules; simpler contexts may use a thinner model. Each context owns its ubiquitous language: the same word can mean something different elsewhere. Record every relationship between contexts in [`docs/architecture/context-map.md`](../../docs/architecture/context-map.md).
+
 ## Layers
 
 | Layer             | May import                        | Must not import                             |
@@ -21,6 +25,12 @@ This package owns the Elysia application. The dependency rule is absolute: depen
 - **Domain events** express side effects of domain changes and are domain types.
 - An adapter translating an external provider is an **anti-corruption layer**: it maps external types to domain types and contains no business rules. This is what `identity/infrastructure/` does for Better Auth.
 - Use **ubiquitous language** for names: use cases are named `Get…`, `Create…`, `Cancel…`, not `HandleXxx`.
+
+## Boundaries
+
+- Domain entities and value objects **never cross the context boundary**. `interface/` maps them to DTOs; `application/` returns command/query results, never ORM, framework or domain-internal types.
+- Persistence and auth types are translated at the adapter boundary in **both directions**.
+- This mapping is a review rule: dependency-cruiser checks imports, not the shape of returned values.
 
 ## Errors
 
