@@ -11,7 +11,7 @@ The repository has one GitHub Actions workflow, `.github/workflows/ci.yml`, with
 3. `bun ci` to install from the lockfile.
 4. `bun run lint` for Biome lint and formatting.
 5. `bun run db:generate`, because the generated Prisma client is gitignored and typechecking needs it.
-6. `bun run check`, which first runs `bun run arch` (dependency-cruiser) before typechecking, and `bun run test`, which includes the architecture tests.
+6. `bun run check`, which first runs `bun run arch` (dependency-cruiser) and `bun run agents:check` (agent definition guardrails) before typechecking, and `bun run test`, which includes the architecture tests.
 7. `bun run build` for the API and the web app.
 8. `docker build` for the `api` and `web` targets, with `PUBLIC_API_URL=http://localhost:3000` for the web image.
 

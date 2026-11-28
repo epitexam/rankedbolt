@@ -15,6 +15,7 @@ Invariants to remember: the domain depends on nothing, dependencies point inward
 A written rule that is not checked is not a rule. The checks are:
 
 - `bun run arch` — dependency-cruiser rules in `.dependency-cruiser.cjs`
+- `bun run agents:check` — validates the agent definitions in `.opencode/agents/`
 - `bun test` — architecture tests in `packages/api-contract/src/architecture.test.ts`
 - `bun run check` — runs `arch` before TypeScript, and CI requires `quality` on `main`
 - A `simple-git-hooks` pre-commit hook (configured in `package.json`) runs `arch` and `lint` before any commit

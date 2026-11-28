@@ -16,6 +16,7 @@
 ├── package.json                 # Workspaces, catalog and root scripts
 ├── biome.json                   # Lint and format rules
 ├── .dependency-cruiser.cjs      # Executable architecture rules
+├── scripts/check-agents.ts      # Validates agent definitions
 ├── bun.lock
 ├── tsconfig.base.json
 ├── bunfig.toml
