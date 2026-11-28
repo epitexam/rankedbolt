@@ -1,19 +1,15 @@
-# Gabarit d'un module (DDD + clean architecture)
+# Module template (DDD and clean architecture)
 
-Chaque module représente un **bounded context**. Il n'est jamais importé directement
-depuis un autre module : il n'expose que son `index.ts` (instance Elysia et/ou contrats
-publics), assemblé dans `src/app.ts`.
+Each module represents a **bounded context**. It is never imported directly from another module: it exposes only its `index.ts` (an Elysia instance and/or public contracts), assembled in `src/app.ts`.
 
-```
+```text
 modules/
 └── <module>/
-    ├── index.ts          # point d'entrée public (controller Elysia)
-    ├── domain/           # entités, value objects, règles métier (pur, sans framework)
-    ├── application/      # use cases, ports (interfaces)
-    ├── infrastructure/   # adaptateurs : Prisma, etc.
-    └── interface/        # DTO / validation HTTP
+    ├── index.ts          # Public entry point (Elysia controller)
+    ├── domain/           # Entities, value objects, business rules (pure, no framework)
+    ├── application/      # Use cases and ports (interfaces)
+    ├── infrastructure/   # Adapters: Prisma, etc.
+    └── interface/        # DTOs and HTTP validation
 ```
 
-Règles de dépendance : `domain` ← `application` ← `infrastructure` / `interface`.
-Le domaine ne dépend de rien. Ce squelette ne contient pour l'instant que le module
-`health`, sans couches métier.
+Dependency rule: `domain` <- `application` <- `infrastructure` / `interface`. The domain depends on nothing. This skeleton currently contains only the `health` module, without business layers.

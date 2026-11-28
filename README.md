@@ -1,16 +1,37 @@
 # rankedbolt
 
-Monorepo Bun — monolithe modulaire (clean architecture / DDD) avec Elysia + Prisma 7 côté backend, SvelteKit côté frontend. **Squelette uniquement** : la logique métier arrive plus tard.
+A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend. The repository is currently a skeleton: the application shell, health endpoint, typed API client and deployment targets are in place; business modules come later.
 
-## Stack
+## At a glance
 
-- **Runtime / package manager** : Bun uniquement
-- **Backend** : Elysia, Prisma ORM 7 (`@prisma/adapter-pg`), Prismabox
-- **Frontend** : SvelteKit + `@sveltejs/adapter-bun`
-- **Typage end-to-end** : Eden Treaty (`@elysia/eden`)
-- **Base locale** : PostgreSQL 16 via Docker Compose
+| | |
+|---|---|
+| Runtime | Bun only, for tooling and servers |
+| Backend | Elysia, Prisma ORM 7 with `@prisma/adapter-pg`, Prismabox |
+| Frontend | SvelteKit with `@sveltejs/adapter-bun` |
+| Typed client | Eden Treaty, inferred from the API's `App` type |
+| Local database | PostgreSQL 16 through Docker Compose, on host port 5433 |
+| VPS deployment | Bun behind systemd; a Caddy example is provided but not required |
+| Serverless deployment | Vercel, with the Bun runtime in beta |
+| Status | Skeleton; see the [Roadmap](docs/product/roadmap.md) |
 
-## Démarrage
+## Documentation
+
+This README is the entry point. All detail lives in a self-contained documentation set under [`docs/`](docs/README.md).
+
+| Area | Document | Covers |
+|---|---|---|
+| Product | [Overview](docs/product/overview.md) | Scope, stack and current state |
+| Product | [Roadmap](docs/product/roadmap.md) | Work planned for the business logic |
+| Architecture | [Overview](docs/architecture/overview.md) | Workspaces, backend and frontend conventions |
+| Guides | [Getting started](docs/guides/getting-started.md) | Local setup and commands |
+| Operations | [Deployment](docs/operations/deployment.md) | VPS, Vercel, proxy contract and alternatives |
+| Operations | [CI/CD](docs/operations/ci-cd.md) | GitHub Actions and the optional VPS job |
+| Operations | [Database](docs/operations/database.md) | PostgreSQL, migrations, seed and Studio |
+| Reference | [Configuration](docs/reference/configuration.md) | Environment variables by target |
+| Reference | [Repository layout](docs/reference/repository-layout.md) | Annotated tree |
+
+## Quick start
 
 ```bash
 cp .env.example apps/api/.env
@@ -20,35 +41,10 @@ bun run db:generate
 bun run dev
 ```
 
-- API : http://localhost:3000/health
-- Web : http://localhost:5173
+The API answers at `http://localhost:3000/health`; the web app runs on port 5173. PostgreSQL is exposed on host port 5433 because 5432 was already in use on the development machine. Adjust both the compose file and the connection string if you need the default port.
 
-PostgreSQL est exposé sur le port hôte **5433** (`5432` étant déjà occupé sur cette machine) ; l'URL est dans `.env.example`.
+> **Note** - The `.env` file lives in `apps/api`: Bun loads it from the workspace's current directory. See [Configuration](docs/reference/configuration.md).
 
-## Scripts utiles
+## Deployment
 
-| Commande | Effet |
-|---|---|
-| `bun run dev` | API (watch) + front (Vite sous Bun) |
-| `bun run build` | Build de l'API et du front |
-| `bun run check` | Typecheck de tous les workspaces |
-| `bun run test` | `bun test` |
-| `bun run db:up` / `db:down` | Démarrer / arrêter PostgreSQL |
-| `bun run db:generate` | Générer Prisma Client + Prismabox (schéma sans modèle autorisé en v7.10) |
-| `bun run db:migrate` | `prisma migrate dev` |
-| `bun run db:seed` | Seed (stub pour l'instant) |
-| `bun run db:studio` | Prisma Studio |
-
-## Structure
-
-```
-apps/api/          backend Elysia + Prisma (src/modules/health est le seul module)
-apps/web/          SvelteKit + adapter-bun
-packages/api-client/  client Eden typé depuis le type App de l'API
-docs/architecture.md  conventions à suivre quand le métier arrivera
-docs/deployment.md    déploiement VPS et Vercel
-deploy/               Caddyfile et units systemd pour le VPS
-.github/workflows/    CI GitHub Actions + déploiement VPS
-```
-
-Le `.env` vit dans `apps/api` : Bun le charge depuis le répertoire courant du workspace.
+Two targets are documented, without making either mandatory. On a VPS the app runs as two systemd services; Caddy is provided as a default reverse-proxy example, and Nginx, Traefik, HAProxy or another exposure method can be used instead. Vercel deploys the API and web as two projects. See [Deployment](docs/operations/deployment.md).

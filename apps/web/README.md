@@ -1,56 +1,13 @@
-# sv
+# @rankedbolt/web
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit frontend of the rankedbolt monorepo. It uses `@sveltejs/adapter-bun` by default and `adapter-vercel` when `DEPLOY_TARGET=vercel`.
 
-## Creating a project
+The Eden client lives in `packages/api-client` and is typed from the `App` type exported by `@rankedbolt/api`. `PUBLIC_API_URL` is a static build-time variable declared in `src/env.ts`.
 
-If you're seeing this, you've probably already done this step. Congrats!
+Documentation:
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --package-manager bun --no-install apps/web
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- [Root README](../../README.md)
+- [Documentation index](../../docs/README.md)
+- [Getting started](../../docs/guides/getting-started.md)
+- [Architecture overview](../../docs/architecture/overview.md)
+- [Deployment](../../docs/operations/deployment.md)

@@ -1,14 +1,17 @@
-# Variables d'environnement attendues par Caddy : DOMAIN=exemple.com
-{$DOMAIN} {
+# Default reverse-proxy example for a VPS deployment.
+# Caddy is not required by the application: any proxy following the contract in
+# docs/operations/deployment.md can be used instead. The placeholders fall back
+# to the values below when no environment variables are set.
+{$DOMAIN:localhost} {
 	encode zstd gzip
 
-	# L'API Elysia répond sur /health ; on l'expose sous /api/health.
+	# The Elysia API answers on /health; expose it as /api/health.
 	handle /api/* {
 		uri strip_prefix /api
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy {$API_UPSTREAM:127.0.0.1:3000}
 	}
 
 	handle {
-		reverse_proxy 127.0.0.1:4173
+		reverse_proxy {$WEB_UPSTREAM:127.0.0.1:4173}
 	}
 }
