@@ -23,6 +23,22 @@ Dependencies always flow from `apps/*` to `packages/*`. The API contract package
 - `apps/api/src/app.ts` re-exports that app because Vercel detects Elysia through a `src/app.ts` entry point; `apps/api/src/main.ts` only starts the server with `listen`, which Vercel does not support.
 - The Eden client imports only the `App` type, never a server entry point.
 
+## Strict architecture
+
+The backend applies Clean Architecture and DDD literally. Every bounded context under `packages/api-contract/src/modules/` has the same layers:
+
+| Layer             | May import                     | Must not import                                    |
+| ----------------- | ------------------------------ | -------------------------------------------------- |
+| `domain/`         | nothing external               | any other layer, any framework                     |
+| `application/`    | domain types and ports         | adapters, controllers, Elysia, Prisma, Better Auth |
+| `infrastructure/` | domain and application         | `interface/`                                       |
+| `interface/`      | application and Elysia         | business rules                                     |
+| `index.ts`        | all layers (composition point) | —                                                  |
+
+`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port; a future Better Auth adapter stays in `identity/infrastructure/` and its HTTP mounting in `interface/`.
+
+Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. CI requires the `quality` job on `main`. Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
+
 ## Prisma 7
 
 - The schema lives in `apps/api/prisma/schema.prisma` and contains no datasource URL. `apps/api/prisma.config.ts` holds the configuration, and applications use `PrismaPg` when they need a database.

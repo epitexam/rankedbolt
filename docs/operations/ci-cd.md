@@ -11,9 +11,11 @@ The repository has one GitHub Actions workflow, `.github/workflows/ci.yml`, with
 3. `bun ci` to install from the lockfile.
 4. `bun run lint` for Biome lint and formatting.
 5. `bun run db:generate`, because the generated Prisma client is gitignored and typechecking needs it.
-6. `bun run check` and `bun run test`.
+6. `bun run check`, which first runs `bun run arch` (dependency-cruiser) before typechecking, and `bun run test`, which includes the architecture tests.
 7. `bun run build` for the API and the web app.
 8. `docker build` for the `api` and `web` targets, with `PUBLIC_API_URL=http://localhost:3000` for the web image.
+
+Locally, a Husky pre-commit hook runs `bun run arch` and `bun run lint`, so the same rules also block a commit. CI remains the authority: the `quality` job is required on `main` and its result comes from the pipeline, not from an agent's report.
 
 The Bun version is pinned by the `packageManager` field in the root `package.json` and read by the setup action. `.github/dependabot.yml` checks for new action versions weekly; `actions/checkout` and `actions/cache` are tracked at versions that run on Node 24, which is the only runtime available on current GitHub runners.
 

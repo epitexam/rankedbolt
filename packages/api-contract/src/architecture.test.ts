@@ -1,0 +1,80 @@
+import { describe, expect, it } from "bun:test";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const source = new URL(".", import.meta.url).pathname;
+const modules = join(source, "modules");
+
+function typescriptFiles(directory: string): string[] {
+  return readdirSync(directory).flatMap((entry) => {
+    const fullPath = join(directory, entry);
+
+    return statSync(fullPath).isDirectory()
+      ? typescriptFiles(fullPath)
+      : entry.endsWith(".ts")
+        ? [fullPath]
+        : [];
+  });
+}
+
+const forbiddenImport =
+  /\bfrom\s+["'](?:elysia|@elysia\/|@prisma\/|prisma|prismabox|better-auth|pg)(?:["'/])/;
+
+describe("architecture", () => {
+  it("gives every bounded context the strict layer layout", () => {
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      const contextPath = join(modules, context.name);
+
+      for (const layer of ["domain", "application", "infrastructure", "interface", "index.ts"]) {
+        expect(
+          readdirSync(contextPath).includes(layer),
+          `${context.name} must expose ${layer}`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("keeps frameworks out of domain and application layers", () => {
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      for (const layer of ["domain", "application"]) {
+        const layerPath = join(modules, context.name, layer);
+
+        for (const file of typescriptFiles(layerPath)) {
+          expect(
+            forbiddenImport.test(readFileSync(file, "utf8")),
+            `${file} imports a framework`,
+          ).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("keeps Better Auth at the edge", () => {
+    for (const file of typescriptFiles(source)) {
+      if (file.includes("/infrastructure/") || file.includes("/interface/")) {
+        continue;
+      }
+
+      expect(
+        /\bfrom\s+["']better-auth["']/.test(readFileSync(file, "utf8")),
+        `${file} imports better-auth outside an adapter`,
+      ).toBe(false);
+    }
+  });
+
+  it("never reaches into another context's internals", () => {
+    const deepImport =
+      /\bfrom\s+["']\.\.\/[A-Za-z0-9_-]+\/(?:domain|application|infrastructure|interface)\//;
+
+    for (const file of typescriptFiles(modules)) {
+      expect(
+        deepImport.test(readFileSync(file, "utf8")),
+        `${file} imports another context's layer directly`,
+      ).toBe(false);
+    }
+  });
+});

@@ -26,7 +26,8 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 - A multi-stage Dockerfile and a Compose file for API, web, migrations and PostgreSQL.
 - An optional Compose overlay with Caddy for same-origin `/api` deployments; it is not the default.
 - Vercel configurations for both the API and the web app.
-- A GitHub Actions workflow that runs lint, typecheck, tests and builds, with Dependabot keeping actions current.
+- A GitHub Actions workflow that runs lint, architecture checks, typecheck, tests and builds, with Dependabot keeping actions current.
+- Executable Clean Architecture/DDD rules (dependency-cruiser, architecture tests and `AGENTS.md` files) enforced in CI.
 
 > **Note** - The health module is the only module. It exists to verify the stack, not as a feature.
 
