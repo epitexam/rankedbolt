@@ -39,6 +39,10 @@ Use module-builder to scaffold the leaderboard context from the golden source.
 Use architecture-reviewer and test-guardian to review my current changes.
 ```
 
+## Current library docs
+
+Use the `context7` MCP server configured in `opencode.jsonc` to check current documentation for Bun, Elysia, Prisma, SvelteKit, Better Auth and other libraries. Prefer it over training data or ad-hoc web searches when checking an API or a version-specific setting.
+
 ## Report format
 
 `architecture-reviewer`, `test-guardian` and `docs-advisor` read `AGENTS.md` as the source of truth; their agent files define only the role and the output. They return:
@@ -58,3 +62,5 @@ Treat `AGENTS.md` as living documentation. Periodically give an agent only `AGEN
 ## Limits
 
 Agent permissions are guardrails, not a security boundary. A shell command can sometimes be rephrased; CI remains the authority because the `quality` job is required on `main`. Treat pipeline output as the only evidence that a check passed.
+
+Keep one feature per session. Start a fresh session for the next feature, and request reviews from fresh-context subagents rather than asking the same context that wrote the code to review it.

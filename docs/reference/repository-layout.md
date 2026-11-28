@@ -20,6 +20,7 @@
 ├── bun.lock
 ├── tsconfig.base.json
 ├── bunfig.toml
+├── opencode.jsonc                # Context7 MCP server for current library docs
 ├── Dockerfile                   # Multi-stage: deps, build, migrate, api, web
 ├── .dockerignore
 ├── docker-compose.yml           # PostgreSQL, migrate, api and web services
