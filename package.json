@@ -1,0 +1,45 @@
+{
+  "name": "rankedbolt",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": ["apps/*", "packages/*"],
+    "catalog": {
+      "@elysia/cors": "^1.4.3",
+      "@elysia/eden": "^1.4.10",
+      "@prisma/adapter-pg": "^7.10.1",
+      "@prisma/client": "^7.10.1",
+      "@sveltejs/adapter-bun": "^1.0.3",
+      "@sveltejs/kit": "^3.2.0",
+      "@sveltejs/vite-plugin-svelte": "^7.3.1",
+      "@types/bun": "^1.4.5",
+      "elysia": "^1.4.32",
+      "pg": "^8.23.1",
+      "prismabox": "^1.1.26",
+      "prisma": "^7.10.1",
+      "svelte": "^5.57.3",
+      "svelte-check": "^4.7.8",
+      "typescript": "^6.0.3",
+      "vite": "^8.3.8"
+    }
+  },
+  "scripts": {
+    "dev": "bun run --filter @rankedbolt/api --filter @rankedbolt/web dev",
+    "dev:api": "bun run --filter @rankedbolt/api dev",
+    "dev:web": "bun run --filter @rankedbolt/web dev",
+    "build": "bun run --filter @rankedbolt/api --filter @rankedbolt/web build",
+    "check": "bun run --filter @rankedbolt/api --filter @rankedbolt/api-client --filter @rankedbolt/web check",
+    "test": "bun test",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "bun run --filter @rankedbolt/api db:generate",
+    "db:migrate": "bun run --filter @rankedbolt/api db:migrate",
+    "db:seed": "bun run --filter @rankedbolt/api db:seed",
+    "db:studio": "bun run --filter @rankedbolt/api db:studio"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

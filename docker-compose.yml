@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rankedbolt
+      POSTGRES_PASSWORD: rankedbolt
+      POSTGRES_DB: rankedbolt
+    ports:
+      - "5433:5432"
+    volumes:
+      - rankedbolt_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rankedbolt -d rankedbolt"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rankedbolt_postgres_data:
