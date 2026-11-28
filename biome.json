@@ -9,6 +9,7 @@
     "includes": [
       "**",
       "!**/*.svelte",
+      "!**/.opencode/agents",
       "!**/src/generated",
       "!**/.svelte-kit",
       "!**/.vercel",

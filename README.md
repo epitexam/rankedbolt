@@ -19,17 +19,18 @@ A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend
 
 This README is the entry point. All detail lives in a self-contained documentation set under [`docs/`](docs/README.md).
 
-| Area         | Document                                                 | Covers                                       |
-| ------------ | -------------------------------------------------------- | -------------------------------------------- |
-| Product      | [Overview](docs/product/overview.md)                     | Scope, stack and current state               |
-| Product      | [Roadmap](docs/product/roadmap.md)                       | Work planned for the business logic          |
-| Architecture | [Overview](docs/architecture/overview.md)                | Workspaces, backend and frontend conventions |
-| Guides       | [Getting started](docs/guides/getting-started.md)        | Local setup and commands                     |
-| Operations   | [Deployment](docs/operations/deployment.md)              | Vercel projects and Docker images            |
-| Operations   | [CI/CD](docs/operations/ci-cd.md)                        | GitHub Actions quality checks                |
-| Operations   | [Database](docs/operations/database.md)                  | PostgreSQL, migrations, seed and Studio      |
-| Reference    | [Configuration](docs/reference/configuration.md)         | Environment variables by target              |
-| Reference    | [Repository layout](docs/reference/repository-layout.md) | Annotated tree                               |
+| Area         | Document                                                 | Covers                                        |
+| ------------ | -------------------------------------------------------- | --------------------------------------------- |
+| Product      | [Overview](docs/product/overview.md)                     | Scope, stack and current state                |
+| Product      | [Roadmap](docs/product/roadmap.md)                       | Work planned for the business logic           |
+| Architecture | [Overview](docs/architecture/overview.md)                | Workspaces, backend and frontend conventions  |
+| Architecture | [AGENTS.md](AGENTS.md)                                   | Strict Clean Architecture/DDD and agent rules |
+| Guides       | [Getting started](docs/guides/getting-started.md)        | Local setup and commands                      |
+| Operations   | [Deployment](docs/operations/deployment.md)              | Vercel projects and Docker images             |
+| Operations   | [CI/CD](docs/operations/ci-cd.md)                        | GitHub Actions quality checks                 |
+| Operations   | [Database](docs/operations/database.md)                  | PostgreSQL, migrations, seed and Studio       |
+| Reference    | [Configuration](docs/reference/configuration.md)         | Environment variables by target               |
+| Reference    | [Repository layout](docs/reference/repository-layout.md) | Annotated tree                                |
 
 ## Quick start
 

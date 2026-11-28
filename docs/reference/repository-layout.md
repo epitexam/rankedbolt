@@ -5,11 +5,22 @@
 ```text
 .
 ├── README.md                    # Front door
+├── AGENTS.md                    # Rules for coding agents
+├── .opencode/agents/            # Project agent definitions
+│   ├── build.md                 # Guarded default coding agent
+│   ├── ddd-architect.md         # Read-only domain designer
+│   ├── module-builder.md        # Scaffolds contexts from the golden source
+│   ├── architecture-reviewer.md # Read-only DDD/Clean reviewer
+│   ├── test-guardian.md         # Read-only test coverage reviewer
+│   └── docs-advisor.md          # Read-only documentation drift advisor
 ├── package.json                 # Workspaces, catalog and root scripts
 ├── biome.json                   # Lint and format rules
+├── .dependency-cruiser.cjs      # Executable architecture rules
+├── scripts/check-agents.ts      # Validates agent definitions
 ├── bun.lock
 ├── tsconfig.base.json
 ├── bunfig.toml
+├── opencode.jsonc                # Context7 MCP server for current library docs
 ├── Dockerfile                   # Multi-stage: deps, build, migrate, api, web
 ├── .dockerignore
 ├── docker-compose.yml           # PostgreSQL, migrate, api and web services
@@ -32,14 +43,19 @@
 │       └── vercel.json
 ├── packages/
 │   ├── api-contract/            # Elysia app, modules and the App type
+│   │   ├── AGENTS.md            # Backend layer rules
 │   │   └── src/
 │   │       ├── app.ts           # Composition root; exports App and default app
-│   │       └── modules/health/  # The only module in the skeleton
+│   │       ├── architecture.test.ts  # Invariants beyond the import graph
+│   │       └── modules/
+│   │           ├── health/      # Golden source: domain/application/infrastructure/interface
+│   │           └── identity/    # Principal domain type and AuthProvider port
 │   └── api-client/              # Eden client typed from App
 ├── deploy/                      # Optional Caddy overlay assets
 │   ├── Caddyfile                # Same-origin /api routing
 │   └── caddy.env.example        # Domain and upstream overrides
 ├── docs/                        # This documentation set
+│   └── guides/agent-workflow.md # Agent roster and review sequence
 └── .github/
     ├── dependabot.yml           # Weekly GitHub Actions updates
     └── workflows/ci.yml         # Quality checks
@@ -48,6 +64,9 @@
 ## Reading the tree
 
 - `packages/api-contract/src/app.ts` never calls `listen`; `apps/api/src/app.ts` re-exports it for Vercel's entrypoint detection while `main.ts` runs it as a local server.
+- Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core.
+- `bun run arch` and the architecture tests enforce those layers; `bun run check` runs the arch check first and CI requires it.
+- `simple-git-hooks` is configured in `package.json` (`pre-commit`: `arch` + `lint`) and installed by the `prepare` script; there is no separate hook directory.
 - Generated Prisma and Prismabox files live under `apps/api/src/generated` and are not tracked.
 - Dependencies go from apps to packages: `api` and `api-client` both depend on `api-contract`, and `web` depends on `api-client`.
 - `docker-compose.yml` runs PostgreSQL, a one-shot `migrate` service, the API and the web app; `docker-compose.caddy.yml` is an optional overlay that puts Caddy in front of them. `db:up`/`db:down` target only PostgreSQL.

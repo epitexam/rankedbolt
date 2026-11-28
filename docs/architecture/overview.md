@@ -23,6 +23,32 @@ Dependencies always flow from `apps/*` to `packages/*`. The API contract package
 - `apps/api/src/app.ts` re-exports that app because Vercel detects Elysia through a `src/app.ts` entry point; `apps/api/src/main.ts` only starts the server with `listen`, which Vercel does not support.
 - The Eden client imports only the `App` type, never a server entry point.
 
+## Strategic DDD
+
+Boundaries come before patterns. Each bounded context is classified as **core**, **supporting** or **generic**; full tactical DDD is reserved for core contexts with complex rules. Each context owns its ubiquitous language — the same term can mean something different in another context. Relationships between contexts are recorded in the [context map](context-map.md) and must be explicit: partnership, customer-supplier, conformist, anti-corruption layer, open host service or shared kernel.
+
+## Strict architecture
+
+The backend applies Clean Architecture and DDD literally. Every bounded context under `packages/api-contract/src/modules/` has the same layers:
+
+| Layer             | May import                     | Must not import                                    |
+| ----------------- | ------------------------------ | -------------------------------------------------- |
+| `domain/`         | nothing external               | any other layer, any framework                     |
+| `application/`    | domain types and ports         | adapters, controllers, Elysia, Prisma, Better Auth |
+| `infrastructure/` | domain and application         | `interface/`                                       |
+| `interface/`      | application and Elysia         | business rules, Prisma, Prismabox, pg              |
+| `index.ts`        | all layers (composition point) | —                                                  |
+
+`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port; a future Better Auth adapter stays in `identity/infrastructure/` and its HTTP mounting in `interface/`. That adapter is an anti-corruption layer: it translates external types into domain types and contains no business rules.
+
+DDD tactics follow the same dependency rule: entities have identity and private state, value objects are immutable without identity, an aggregate root is the only way to modify its children and guards invariants, repository interfaces are declared in `domain/` and implemented in `infrastructure/`, and domain events express side effects of domain changes. Use cases orchestrate one business action; business rules stay in the domain.
+
+Domain entities and value objects never cross the context boundary: `interface/` maps them to DTOs and `application/` returns command/query results, never ORM or framework types. This is a review rule — dependency-cruiser checks imports, not the shape of returned values.
+
+Errors follow the layers: the domain throws on invariant violations, the application returns typed results for expected business failures, and `interface/` maps results and exceptions to HTTP status codes in one place. Infrastructure failures propagate and are logged at the edge.
+
+Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. CI requires the `quality` job on `main`. Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
+
 ## Prisma 7
 
 - The schema lives in `apps/api/prisma/schema.prisma` and contains no datasource URL. `apps/api/prisma.config.ts` holds the configuration, and applications use `PrismaPg` when they need a database.

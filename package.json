@@ -20,10 +20,12 @@
       "@sveltejs/kit": "^3.2.0",
       "@sveltejs/vite-plugin-svelte": "^7.3.1",
       "@types/bun": "^1.4.5",
+      "dependency-cruiser": "^18.9.0",
       "elysia": "^1.4.32",
       "pg": "^8.23.1",
       "prismabox": "^1.1.26",
       "prisma": "^7.10.1",
+      "simple-git-hooks": "^2.14.0",
       "svelte": "^5.57.3",
       "svelte-check": "^4.7.8",
       "typescript": "^6.0.3",
@@ -35,10 +37,14 @@
     "dev:api": "bun run --filter @rankedbolt/api dev",
     "dev:web": "bun run --filter @rankedbolt/web dev",
     "build": "bun run --filter @rankedbolt/api --filter @rankedbolt/web build",
-    "check": "bun run --filter @rankedbolt/api --filter @rankedbolt/api-contract --filter @rankedbolt/api-client --filter @rankedbolt/web check",
+    "check": "bun run arch && bun run agents:check && bun run --filter @rankedbolt/api --filter @rankedbolt/api-contract --filter @rankedbolt/api-client --filter @rankedbolt/web check",
+    "arch": "depcruise packages/api-contract/src --config .dependency-cruiser.cjs",
+    "agents:check": "bun scripts/check-agents.ts",
+    "arch:graph": "depcruise packages/api-contract/src --config .dependency-cruiser.cjs --output-type mermaid",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test apps packages",
+    "prepare": "simple-git-hooks",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down postgres",
     "db:generate": "bun run --filter @rankedbolt/api db:generate",
@@ -49,6 +55,11 @@
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@types/bun": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "simple-git-hooks": "catalog:",
     "typescript": "catalog:"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "bun run arch && bun run lint"
   }
 }

@@ -26,20 +26,21 @@ The `.env` file lives in `apps/api` because Bun loads it from the workspace's cu
 
 ## Commands
 
-| Command                              | Effect                                             |
-| ------------------------------------ | -------------------------------------------------- |
-| `bun run dev`                        | API in watch mode plus the Vite frontend under Bun |
-| `bun run dev:api`, `bun run dev:web` | One service only                                   |
-| `bun run build`                      | Builds the API and the web app                     |
-| `bun run check`                      | Typechecks all workspaces                          |
-| `bun run lint`                       | Runs Biome lint and formatting checks              |
-| `bun run format`                     | Applies Biome formatting and safe fixes            |
-| `bun run test`                       | Runs tests in `apps/` and `packages/`              |
-| `bun run db:up`, `bun run db:down`   | Start or stop PostgreSQL                           |
-| `bun run db:generate`                | Generates Prisma Client and Prismabox models       |
-| `bun run db:migrate`                 | `prisma migrate dev`                               |
-| `bun run db:seed`                    | Seed entry point, currently a stub                 |
-| `bun run db:studio`                  | Prisma Studio                                      |
+| Command                              | Effect                                              |
+| ------------------------------------ | --------------------------------------------------- |
+| `bun run dev`                        | API in watch mode plus the Vite frontend under Bun  |
+| `bun run dev:api`, `bun run dev:web` | One service only                                    |
+| `bun run build`                      | Builds the API and the web app                      |
+| `bun run check`                      | Checks the architecture, then typechecks workspaces |
+| `bun run arch`                       | Runs dependency-cruiser rules on the backend        |
+| `bun run lint`                       | Runs Biome lint and formatting checks               |
+| `bun run format`                     | Applies Biome formatting and safe fixes             |
+| `bun run test`                       | Runs tests in `apps/` and `packages/`               |
+| `bun run db:up`, `bun run db:down`   | Start or stop PostgreSQL                            |
+| `bun run db:generate`                | Generates Prisma Client and Prismabox models        |
+| `bun run db:migrate`                 | `prisma migrate dev`                                |
+| `bun run db:seed`                    | Seed entry point, currently a stub                  |
+| `bun run db:studio`                  | Prisma Studio                                       |
 
 ## Verify
 

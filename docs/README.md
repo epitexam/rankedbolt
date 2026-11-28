@@ -6,16 +6,19 @@ This directory is a self-contained documentation set for rankedbolt. It describe
 
 ## Start here
 
-| Goal                                      | Read                                                |
-| ----------------------------------------- | --------------------------------------------------- |
-| Understand the project's scope            | [Overview](product/overview.md)                     |
-| Run it locally                            | [Getting started](guides/getting-started.md)        |
-| Understand the workspaces and conventions | [Architecture overview](architecture/overview.md)   |
-| Prepare a database                        | [Database](operations/database.md)                  |
-| Deploy to Vercel or Docker                | [Deployment](operations/deployment.md)              |
-| Understand CI                             | [CI/CD](operations/ci-cd.md)                        |
-| Find an environment variable              | [Configuration](reference/configuration.md)         |
-| Navigate the tree                         | [Repository layout](reference/repository-layout.md) |
+| Goal                                       | Read                                                |
+| ------------------------------------------ | --------------------------------------------------- |
+| Understand the project's scope             | [Overview](product/overview.md)                     |
+| Run it locally                             | [Getting started](guides/getting-started.md)        |
+| Understand the workspaces and conventions  | [Architecture overview](architecture/overview.md)   |
+| Map the bounded-context relationships      | [Context map](architecture/context-map.md)          |
+| Follow the strict agent/architecture rules | [AGENTS.md](../AGENTS.md)                           |
+| Work with the project agents               | [Agent workflow](guides/agent-workflow.md)          |
+| Prepare a database                         | [Database](operations/database.md)                  |
+| Deploy to Vercel or Docker                 | [Deployment](operations/deployment.md)              |
+| Understand CI                              | [CI/CD](operations/ci-cd.md)                        |
+| Find an environment variable               | [Configuration](reference/configuration.md)         |
+| Navigate the tree                          | [Repository layout](reference/repository-layout.md) |
 
 ## Product
 
@@ -25,10 +28,12 @@ This directory is a self-contained documentation set for rankedbolt. It describe
 ## Architecture
 
 - [Overview](architecture/overview.md) - monorepo layout, backend layers, frontend and typed client.
+- [Context map](architecture/context-map.md) - subdomain classification and relationships between contexts.
 
 ## Guides
 
 - [Getting started](guides/getting-started.md) - local setup and the command reference.
+- [Agent workflow](guides/agent-workflow.md) - the design → scaffold → review → tests sequence.
 
 ## Operations
 
