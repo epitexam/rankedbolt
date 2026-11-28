@@ -46,6 +46,8 @@ apps/api/          backend Elysia + Prisma (src/modules/health est le seul modul
 apps/web/          SvelteKit + adapter-bun
 packages/api-client/  client Eden typé depuis le type App de l'API
 docs/architecture.md  conventions à suivre quand le métier arrivera
+docs/deployment.md    déploiement VPS et Vercel
+deploy/               Caddyfile et units systemd pour le VPS
 ```
 
 Le `.env` vit dans `apps/api` : Bun le charge depuis le répertoire courant du workspace.

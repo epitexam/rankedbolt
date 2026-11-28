@@ -10,3 +10,6 @@ export const app = new Elysia()
 
 /** Type partagé avec le client Eden (packages/api-client). */
 export type App = typeof app;
+
+/** Entrypoint utilisé par Vercel (pas de `.listen()` dans ce cas). */
+export default app;

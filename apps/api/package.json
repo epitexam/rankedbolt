@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "bun --watch src/main.ts",
     "start": "bun src/main.ts",
-    "build": "bun build src/main.ts --target bun --outdir dist",
+    "build": "bun run db:generate && bun build src/main.ts --target bun --outdir dist",
     "check": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

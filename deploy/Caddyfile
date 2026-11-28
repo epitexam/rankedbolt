@@ -1,0 +1,14 @@
+# Variables d'environnement attendues par Caddy : DOMAIN=exemple.com
+{$DOMAIN} {
+	encode zstd gzip
+
+	# L'API Elysia répond sur /health ; on l'expose sous /api/health.
+	handle /api/* {
+		uri strip_prefix /api
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:4173
+	}
+}

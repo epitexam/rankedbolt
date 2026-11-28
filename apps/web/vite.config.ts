@@ -1,6 +1,14 @@
-import adapter from '@sveltejs/adapter-bun';
+import bunAdapter from '@sveltejs/adapter-bun';
+import vercelAdapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+
+// Une seule config pour les deux cibles : DEPLOY_TARGET=vercel sur Vercel,
+// sinon on produit un serveur Bun autonome (VPS / local).
+const adapter =
+	process.env.DEPLOY_TARGET === 'vercel'
+		? vercelAdapter({ runtime: 'bun1.x' })
+		: bunAdapter();
 
 export default defineConfig({
 	plugins: [
@@ -11,8 +19,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Production : serveur Bun autonome (PORT par défaut : 3000, à changer en prod).
-			adapter: adapter()
+			adapter
 		})
 	]
 });

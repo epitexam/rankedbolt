@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { PUBLIC_API_URL } from '$app/env/public';
 	import { createApiClient } from '@rankedbolt/api-client';
 	import { onMount } from 'svelte';
 
-	const api = createApiClient();
+	const api = createApiClient(PUBLIC_API_URL);
 	let status = $state('chargement...');
 
 	onMount(async () => {

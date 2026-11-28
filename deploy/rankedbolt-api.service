@@ -1,0 +1,17 @@
+[Unit]
+Description=rankedbolt API (Elysia)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=rankedbolt
+Group=rankedbolt
+WorkingDirectory=/srv/rankedbolt
+EnvironmentFile=/srv/rankedbolt/apps/api/.env
+ExecStart=/usr/local/bin/bun run apps/api/src/main.ts
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
