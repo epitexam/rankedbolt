@@ -63,9 +63,33 @@ Le runtime Bun est en beta sur Vercel : `bunVersion: "1.4.x"` dans les deux `ver
 
 À noter : sur Vercel, les requêtes du front vers l'API sont cross-origin ; le plugin `@elysia/cors` est configuré pour l'autoriser. En VPS, le proxy Caddy rend la requête same-origin (`/api`).
 
+## CI/CD (GitHub Actions)
+
+Le fichier `.github/workflows/ci.yml` contient deux jobs :
+
+- `quality` (push + PR) : `bun ci`, `bun run db:generate`, `bun run check`, `bun run test`, build `adapter-bun`, build `adapter-vercel` ;
+- `deploy-vps` (uniquement sur push `main`, `needs: quality`) : `git pull --ff-only`, `bun ci`, `bun run db:generate`, builds, puis `systemctl restart`.
+
+La version de Bun est épinglée par le champ `packageManager` du `package.json` racine et lue par `oven-sh/setup-bun@v2`. Le cache des dépendances porte sur le dossier retourné par `bun pm cache` (le cache de `setup-bun` ne concerne que le binaire).
+
+Secrets à configurer dans le dépôt GitHub pour le job VPS :
+
+| Secret | Rôle |
+|---|---|
+| `VPS_HOST` | Adresse du serveur |
+| `VPS_USER` | Utilisateur SSH (accès en pull au dépôt et sudo sans mot de passe pour `systemctl`) |
+| `VPS_SSH_KEY` | Clé privée SSH |
+| `VPS_PORT` | Port SSH (optionnel, 22 par défaut) |
+
+Le dépôt est supposé cloné dans `/srv/rankedbolt` sur le VPS, avec `apps/api/.env` déjà présent (il n'est pas versionné).
+
+Vercel est déployé par son intégration Git (deux projets connectés au dépôt). La protection de branche GitHub doit exiger le job `quality` sur `main`.
+
 ## Vérifications locales
 
 ```bash
+bun ci
+bun run db:generate
 bun run check
 bun run test
 bun run build                                  # adapter-bun

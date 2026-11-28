@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        id: bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Get Bun cache directory
+        id: bun-cache
+        run: echo "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Bun package cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.bun-cache.outputs.dir }}
+          key: ${{ runner.os }}-bun-${{ steps.bun.outputs.bun-version }}-${{ hashFiles('**/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-${{ steps.bun.outputs.bun-version }}-
+
+      - name: Install dependencies
+        run: bun ci
+
+      # Le client Prisma généré est gitignoré : il doit exister avant tout typecheck.
+      - name: Generate Prisma Client and Prismabox
+        run: bun run db:generate
+
+      - name: Typecheck
+        run: bun run check
+
+      - name: Test
+        run: bun run test
+
+      - name: Build (VPS / adapter-bun)
+        run: bun run build
+
+      - name: Build (Vercel / adapter-vercel)
+        run: DEPLOY_TARGET=vercel bun run --filter @rankedbolt/web build
+
+  deploy-vps:
+    name: Deploy VPS
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            cd /srv/rankedbolt
+            git pull --ff-only
+            bun ci
+            bun run db:generate
+            PUBLIC_API_URL=/api bun run --filter @rankedbolt/web build
+            bun run --filter @rankedbolt/api build
+            sudo systemctl restart rankedbolt-api rankedbolt-web

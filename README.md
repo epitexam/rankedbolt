@@ -48,6 +48,7 @@ packages/api-client/  client Eden typé depuis le type App de l'API
 docs/architecture.md  conventions à suivre quand le métier arrivera
 docs/deployment.md    déploiement VPS et Vercel
 deploy/               Caddyfile et units systemd pour le VPS
+.github/workflows/    CI GitHub Actions + déploiement VPS
 ```
 
 Le `.env` vit dans `apps/api` : Bun le charge depuis le répertoire courant du workspace.
