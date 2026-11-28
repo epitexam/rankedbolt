@@ -33,6 +33,8 @@ The `.env` file lives in `apps/api` because Bun loads it from the workspace's cu
 | `bun run build`                      | Builds the API and the web app                      |
 | `bun run check`                      | Checks the architecture, then typechecks workspaces |
 | `bun run arch`                       | Runs dependency-cruiser rules on the backend        |
+| `bun run arch:graph`                 | Prints the dependency graph (mermaid)               |
+| `bun run agents:check`               | Validates `.opencode/agents` definitions            |
 | `bun run lint`                       | Runs Biome lint and formatting checks               |
 | `bun run format`                     | Applies Biome formatting and safe fixes             |
 | `bun run test`                       | Runs tests in `apps/` and `packages/`               |
@@ -46,6 +48,7 @@ The `.env` file lives in `apps/api` because Bun loads it from the workspace's cu
 
 ```bash
 bun run lint
+bun run agents:check
 bun run check
 bun run test
 bun run build

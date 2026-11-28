@@ -61,6 +61,6 @@ Treat `AGENTS.md` as living documentation. Periodically give an agent only `AGEN
 
 ## Limits
 
-Agent permissions are guardrails, not a security boundary. A shell command can sometimes be rephrased; CI remains the authority because the `quality` job is required on `main`. Treat pipeline output as the only evidence that a check passed.
+Agent permissions are guardrails, not a security boundary. A shell command can sometimes be rephrased; CI is the authority once `quality` is configured as a required check on `main` (GitHub branch protection, manual setup). Treat pipeline output as the only evidence that a check passed.
 
 Keep one feature per session. Start a fresh session for the next feature, and request reviews from fresh-context subagents rather than asking the same context that wrote the code to review it.

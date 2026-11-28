@@ -47,7 +47,7 @@ Domain entities and value objects never cross the context boundary: `interface/`
 
 Errors follow the layers: the domain throws on invariant violations, the application returns typed results for expected business failures, and `interface/` maps results and exceptions to HTTP status codes in one place. Infrastructure failures propagate and are logged at the edge.
 
-Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. CI requires the `quality` job on `main`. Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
+Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. The `quality` job must be configured as a required check on `main` through GitHub branch protection (manual setup). Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
 
 ## Prisma 7
 

@@ -15,7 +15,7 @@ The repository has one GitHub Actions workflow, `.github/workflows/ci.yml`, with
 7. `bun run build` for the API and the web app.
 8. `docker build` for the `api` and `web` targets, with `PUBLIC_API_URL=http://localhost:3000` for the web image.
 
-Locally, a `simple-git-hooks` pre-commit hook (configured in `package.json` and installed by `prepare`) runs `bun run arch` and `bun run lint`, so the same rules also block a commit. It is a zero-dependency JavaScript manager that works with Bun without a postinstall allowlist. CI remains the authority: the `quality` job is required on `main` and its result comes from the pipeline, not from an agent's report.
+Locally, a `simple-git-hooks` pre-commit hook (configured in `package.json` and installed by `prepare`) runs `bun run arch` and `bun run lint`, so the same rules also block a commit. It is a zero-dependency JavaScript manager that works with Bun without a postinstall allowlist. CI is the authority once `quality` is configured as a required check on `main` (GitHub branch protection, manual setup). Its result comes from the pipeline, not from an agent's report.
 
 The Bun version is pinned by the `packageManager` field in the root `package.json` and read by the setup action. `.github/dependabot.yml` checks for new action versions weekly; `actions/checkout` and `actions/cache` are tracked at versions that run on Node 24, which is the only runtime available on current GitHub runners.
 

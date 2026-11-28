@@ -55,6 +55,7 @@
 │   ├── Caddyfile                # Same-origin /api routing
 │   └── caddy.env.example        # Domain and upstream overrides
 ├── docs/                        # This documentation set
+│   ├── architecture/context-map.md # Bounded-context relationships
 │   └── guides/agent-workflow.md # Agent roster and review sequence
 └── .github/
     ├── dependabot.yml           # Weekly GitHub Actions updates
