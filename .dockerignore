@@ -1,0 +1,12 @@
+.git
+node_modules
+**/node_modules
+.env
+.env.*
+!.env.example
+apps/api/dist
+apps/api/src/generated
+apps/web/build
+apps/web/.svelte-kit
+apps/web/.vercel
+**/*.log

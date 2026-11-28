@@ -1,0 +1,1 @@
+-- Initial baseline: the skeleton has no business models yet.

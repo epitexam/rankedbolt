@@ -1,8 +1,8 @@
 # @rankedbolt/web
 
-SvelteKit frontend of the rankedbolt monorepo. It uses `@sveltejs/adapter-bun` by default and `adapter-vercel` when `DEPLOY_TARGET=vercel`.
+SvelteKit frontend of the rankedbolt monorepo. It uses `@sveltejs/adapter-vercel` with the `bun1.x` runtime by default; `DEPLOY_TARGET=docker` selects `@sveltejs/adapter-bun` for container builds.
 
-The Eden client lives in `packages/api-client` and is typed from the `App` type exported by `@rankedbolt/api`. `PUBLIC_API_URL` is a static build-time variable declared in `src/env.ts`.
+The Eden client lives in `packages/api-client` and is typed from the `App` type exported by `@rankedbolt/api-contract`. `PUBLIC_API_URL` is a static build-time variable declared in `src/env.ts`.
 
 Documentation:
 

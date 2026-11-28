@@ -2,8 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "bunVersion": "1.4.x",
   "installCommand": "bun install",
-  "buildCommand": "bun run --filter @rankedbolt/web build",
-  "env": {
-    "DEPLOY_TARGET": "vercel"
-  }
+  "buildCommand": "bun run --filter @rankedbolt/web build"
 }

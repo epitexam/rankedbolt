@@ -1,15 +1,3 @@
-import { cors } from "@elysia/cors";
-import { Elysia } from "elysia";
-
-import { health } from "./modules/health/index";
-
-/** Composition root : tous les modules sont assemblés ici. */
-export const app = new Elysia()
-  .use(cors({ origin: true, credentials: false }))
-  .use(health);
-
-/** Type partagé avec le client Eden (packages/api-client). */
-export type App = typeof app;
-
-/** Entrypoint utilisé par Vercel (pas de `.listen()` dans ce cas). */
-export default app;
+// Vercel detects Elysia apps through `src/app.ts`. The application itself is
+// assembled in @rankedbolt/api-contract; this file only exposes that entry point.
+export { type App, app, app as default } from "@rankedbolt/api-contract";

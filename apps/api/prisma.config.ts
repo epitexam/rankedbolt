@@ -7,8 +7,8 @@ export default defineConfig({
     seed: "bun prisma/seed.ts",
   },
   datasource: {
-    // Bun charge automatiquement le .env du workspace. On garde "" pour que
-    // `prisma generate` fonctionne même sans DATABASE_URL.
+    // Bun loads the .env file from the workspace directory. The empty fallback
+    // keeps `prisma generate` working before DATABASE_URL is configured.
     url: process.env.DATABASE_URL ?? "",
   },
 });

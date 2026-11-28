@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -15,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Bun
         id: bun
@@ -26,7 +29,7 @@ jobs:
         run: echo "dir=$(bun pm cache)" >> "$GITHUB_OUTPUT"
 
       - name: Restore Bun package cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ steps.bun-cache.outputs.dir }}
           key: ${{ runner.os }}-bun-${{ steps.bun.outputs.bun-version }}-${{ hashFiles('**/bun.lock') }}
@@ -36,7 +39,10 @@ jobs:
       - name: Install dependencies
         run: bun ci
 
-      # Le client Prisma généré est gitignoré : il doit exister avant tout typecheck.
+      - name: Lint and check formatting
+        run: bun run lint
+
+      # The generated Prisma client is gitignored: it must exist before typechecking.
       - name: Generate Prisma Client and Prismabox
         run: bun run db:generate
 
@@ -46,31 +52,10 @@ jobs:
       - name: Test
         run: bun run test
 
-      - name: Build (VPS / adapter-bun)
+      - name: Build
         run: bun run build
 
-      - name: Build (Vercel / adapter-vercel)
-        run: DEPLOY_TARGET=vercel bun run --filter @rankedbolt/web build
-
-  deploy-vps:
-    name: Deploy VPS
-    needs: quality
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || 22 }}
-          script: |
-            set -e
-            cd /srv/rankedbolt
-            git pull --ff-only
-            bun ci
-            bun run db:generate
-            PUBLIC_API_URL=/api bun run --filter @rankedbolt/web build
-            bun run --filter @rankedbolt/api build
-            sudo systemctl restart rankedbolt-api rankedbolt-web
+      - name: Build Docker images
+        run: |
+          docker build --target api -t rankedbolt-api .
+          docker build --target web --build-arg PUBLIC_API_URL=http://localhost:3000 -t rankedbolt-web .

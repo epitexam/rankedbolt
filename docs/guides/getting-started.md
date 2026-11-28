@@ -26,29 +26,46 @@ The `.env` file lives in `apps/api` because Bun loads it from the workspace's cu
 
 ## Commands
 
-| Command | Effect |
-|---|---|
-| `bun run dev` | API in watch mode plus the Vite frontend under Bun |
-| `bun run dev:api`, `bun run dev:web` | One service only |
-| `bun run build` | Builds the API and the web app |
-| `bun run check` | Typechecks all workspaces |
-| `bun run test` | `bun test` |
-| `bun run db:up`, `bun run db:down` | Start or stop PostgreSQL |
-| `bun run db:generate` | Generates Prisma Client and Prismabox models |
-| `bun run db:migrate` | `prisma migrate dev` |
-| `bun run db:seed` | Seed entry point, currently a stub |
-| `bun run db:studio` | Prisma Studio |
+| Command                              | Effect                                             |
+| ------------------------------------ | -------------------------------------------------- |
+| `bun run dev`                        | API in watch mode plus the Vite frontend under Bun |
+| `bun run dev:api`, `bun run dev:web` | One service only                                   |
+| `bun run build`                      | Builds the API and the web app                     |
+| `bun run check`                      | Typechecks all workspaces                          |
+| `bun run lint`                       | Runs Biome lint and formatting checks              |
+| `bun run format`                     | Applies Biome formatting and safe fixes            |
+| `bun run test`                       | Runs tests in `apps/` and `packages/`              |
+| `bun run db:up`, `bun run db:down`   | Start or stop PostgreSQL                           |
+| `bun run db:generate`                | Generates Prisma Client and Prismabox models       |
+| `bun run db:migrate`                 | `prisma migrate dev`                               |
+| `bun run db:seed`                    | Seed entry point, currently a stub                 |
+| `bun run db:studio`                  | Prisma Studio                                      |
 
 ## Verify
 
 ```bash
+bun run lint
 bun run check
 bun run test
 bun run build
-DEPLOY_TARGET=vercel bun run --filter @rankedbolt/web build
 ```
 
-The two builds matter: the first produces the Bun server used on a VPS, the second produces the Vercel adapter output. GitHub Actions runs both; see [CI/CD](../operations/ci-cd.md).
+GitHub Actions runs the same commands plus the two `docker build` checks; see [CI/CD](../operations/ci-cd.md). `db:up` and `db:down` only target PostgreSQL — use the Docker alternative below for the full stack.
+
+## Docker alternative
+
+The whole stack can run in containers instead of the local Bun processes:
+
+```bash
+docker compose up --build
+docker compose down
+```
+
+- API: `http://localhost:3000/health`
+- Web: `http://localhost:4173`
+- PostgreSQL: still published on host port 5433
+
+The `migrate` service applies the committed Prisma migrations before the API starts, and the web image receives `PUBLIC_API_URL` as a build argument. See [Deployment](../operations/deployment.md).
 
 ## Next steps
 

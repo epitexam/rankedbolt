@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { PUBLIC_API_URL } from '$app/env/public';
-	import { createApiClient } from '@rankedbolt/api-client';
-	import { onMount } from 'svelte';
+import { createApiClient } from "@rankedbolt/api-client";
+import { onMount } from "svelte";
+import { PUBLIC_API_URL } from "$app/env/public";
 
-	const api = createApiClient(PUBLIC_API_URL);
-	let status = $state('chargement...');
+const api = createApiClient(PUBLIC_API_URL);
+let status = $state("loading...");
 
-	onMount(async () => {
-		const { data, error } = await api.health.get();
-		status = error ? 'API indisponible' : data.status;
-	});
+onMount(async () => {
+  const { data, error } = await api.health.get();
+  status = error ? "API unavailable" : data.status;
+});
 </script>
 
 <h1>rankedbolt</h1>
-<p>API : {status}</p>
+<p>API: {status}</p>

@@ -1,6 +1,6 @@
 import { Elysia } from "elysia";
 
-/** Module health : seule route présente dans le squelette. */
+/** Health module: the only route in the skeleton. */
 export const health = new Elysia().get("/health", () => ({
   status: "ok",
 }));

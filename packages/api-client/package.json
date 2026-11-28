@@ -10,11 +10,12 @@
     }
   },
   "scripts": {
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "bun test"
   },
   "dependencies": {
     "@elysia/eden": "catalog:",
-    "@rankedbolt/api": "workspace:*"
+    "@rankedbolt/api-contract": "workspace:*"
   },
   "devDependencies": {
     "elysia": "catalog:",

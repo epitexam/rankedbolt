@@ -2,68 +2,43 @@
 
 [Documentation index](../README.md) - [CI/CD](ci-cd.md) - [Configuration](../reference/configuration.md)
 
-Two targets are documented: a VPS running Bun under systemd, and Vercel running the Bun runtime in beta. The application code is the same; only the frontend adapter and the API entry point change.
+Two targets are supported: Docker Compose (self-hosted, two images plus PostgreSQL) and Vercel (two projects, Bun runtime in beta). The application code is the same; only the frontend adapter and the way environment variables are supplied change.
 
-No deployment method is imposed. The section below defines a small contract that any reverse proxy can satisfy, then gives Caddy as the default example and other proxies as alternatives.
+## Docker
 
-## Deployment contract
+The root `Dockerfile` is multi-stage and produces three targets from the same context:
 
-| Rule | Detail |
-|---|---|
-| Fixed local ports | API on `127.0.0.1:3000`, web on `127.0.0.1:4173` |
-| No proxy knowledge in the app | No service mentions a public hostname, proxy name or dedicated Docker network |
-| Proxy responsibilities | TLS, public domain, forwarded headers, and optional stripping of the `/api` prefix |
-| API base URL | `PUBLIC_API_URL` is static and set at build time; see below |
-| Cross-origin calls | Allowed through the CORS plugin in `app.ts`; needed on Vercel |
+| Target    | Content                                                                    | Port |
+| --------- | -------------------------------------------------------------------------- | ---- |
+| `migrate` | Prisma CLI and the committed migrations; runs `prisma migrate deploy` once | —    |
+| `api`     | Standalone bundle `apps/api/dist/main.js`                                  | 3000 |
+| `web`     | Standalone `@sveltejs/adapter-bun` server from `apps/web/build`            | 4173 |
 
-`PUBLIC_API_URL` has three documented values:
-
-| Target | Value | Reason |
-|---|---|---|
-| Local development | `http://localhost:3000` | Browser reaches the API directly |
-| VPS same-origin | `/api` | The proxy forwards `/api/*` to the API |
-| Vercel | Public URL of the API project | API and web live on different origins |
-
-Because the variable is static, changing it requires rebuilding the frontend.
-
-## Environment variables
-
-| Variable | Where | Role |
-|---|---|---|
-| `DATABASE_URL` | `apps/api/.env` on VPS, project environment on Vercel | PostgreSQL connection |
-| `PUBLIC_API_URL` | Web build | Base URL used by the Eden client |
-| `DEPLOY_TARGET` | Web build | `vercel` selects `adapter-vercel`, otherwise `adapter-bun` |
-| `PORT` | Web service on VPS | Bun adapter port, 4173 to avoid the API's 3000 |
-| `DOMAIN` | Caddy example | Public hostname |
-| `API_UPSTREAM`, `WEB_UPSTREAM` | Caddy example | Backend addresses, with local defaults |
-
-## VPS
-
-Prerequisites: Bun 1.4 or newer, Docker, an optional reverse proxy, a system user named `rankedbolt`, and the repository cloned into `/srv/rankedbolt`.
+Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` wires the four services together.
 
 ```bash
-cd /srv/rankedbolt
-cp .env.example apps/api/.env
-# edit apps/api/.env and set DATABASE_URL
-bun install
-bun run db:up
-bun run db:generate
-PUBLIC_API_URL=/api bun run --filter @rankedbolt/web build
-bun run --filter @rankedbolt/api build
+docker compose up --build
+docker compose down
 ```
 
-Copy `deploy/rankedbolt-api.service` and `deploy/rankedbolt-web.service` into `/etc/systemd/system/`, adjust the Bun path if it is not `/usr/local/bin/bun`, then:
+Key details:
+
+- `deps` runs `bun ci` from the root so workspaces and the version catalog are respected. The build stage runs `db:generate` before compiling, because the Prisma and Prismabox output is gitignored.
+- The database is reached at `postgres:5432` inside the Compose network. Host port 5433 is only for direct local access from the machine.
+- `PUBLIC_API_URL` is a **build argument** for the web image: it is a static `PUBLIC_*` variable and is baked into the bundle. Pass a browser-reachable URL (`http://localhost:3000` in local Compose, the public API URL in production) — a Docker service name such as `api:3000` would not resolve in the browser.
+- The `api` service waits for `migrate` to complete successfully, then exposes a `/health` healthcheck.
+- `apps/api/prisma/migrations/20261128000000_init` is the committed baseline; it contains no models yet, but gives `migrate deploy` a real migration history.
+
+### Same-origin with Caddy (optional)
+
+`docker-compose.caddy.yml` is an **optional overlay**, not the default deployment. It removes the host ports of `api` and `web`, rebuilds the web image with `PUBLIC_API_URL=/api`, and starts Caddy as the single entry point:
 
 ```bash
-systemctl daemon-reload
-systemctl enable --now rankedbolt-api rankedbolt-web
+DOMAIN=example.com docker compose \
+  -f docker-compose.yml -f docker-compose.caddy.yml up --build
 ```
 
-The units contain no proxy-specific settings, so the proxy can be replaced without touching them. The local PostgreSQL container is published on port 5433 because 5432 was occupied during development; adapt the compose file and the connection string if needed.
-
-## Caddy as the default example
-
-`deploy/Caddyfile` is provided as the default, not as a requirement. It strips `/api` before forwarding to the API and sends everything else to the web service.
+Use `deploy/caddy.env.example` if you prefer an env file (`--env-file deploy/caddy.env.example`). Caddy terminates TLS and uses `deploy/Caddyfile`:
 
 ```caddyfile
 {$DOMAIN:localhost} {
@@ -71,147 +46,44 @@ The units contain no proxy-specific settings, so the proxy can be replaced witho
 
 	handle /api/* {
 		uri strip_prefix /api
-		reverse_proxy {$API_UPSTREAM:127.0.0.1:3000}
+		reverse_proxy {$API_UPSTREAM:api:3000}
 	}
 
 	handle {
-		reverse_proxy {$WEB_UPSTREAM:127.0.0.1:4173}
+		reverse_proxy {$WEB_UPSTREAM:web:4173}
 	}
 }
 ```
 
-The three placeholders have working defaults, so the file can be copied as-is for a local test. Copy `deploy/caddy.env.example` to `/etc/caddy/caddy.env`, set the real domain, and expose the variables to Caddy with a systemd drop-in:
+`DOMAIN` defaults to `localhost`, so the overlay can be tested locally without DNS. For a real domain, point DNS at the host and open ports 80/443; Caddy obtains the certificate automatically. `API_UPSTREAM` and `WEB_UPSTREAM` default to the Compose service names and can be overridden if the services live elsewhere.
 
-```bash
-sudo mkdir -p /etc/systemd/system/caddy.service.d
-sudo tee /etc/systemd/system/caddy.service.d/override.conf <<'EOF'
-[Service]
-EnvironmentFile=/etc/caddy/caddy.env
-EOF
-sudo systemctl daemon-reload
-sudo systemctl restart caddy
-```
-
-Verify with:
-
-```bash
-curl https://<domain>/api/health
-# {"status":"ok"}
-```
-
-> **Note** - Caddy terminates TLS. The services behind it keep listening on loopback only and never handle public certificates.
-
-## Alternatives
-
-Any proxy that follows the contract above works. No application file needs to change; only the `PUBLIC_API_URL` build value and the proxy configuration differ.
-
-### Nginx
-
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name example.com;
-
-    ssl_certificate     /etc/ssl/certs/example.com.pem;
-    ssl_certificate_key /etc/ssl/private/example.com.key;
-
-    location /api/ {
-        proxy_pass http://127.0.0.1:3000/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    location / {
-        proxy_pass http://127.0.0.1:4173;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-### Traefik
-
-```yaml
-http:
-  routers:
-    web:
-      rule: "Host(`example.com`) && !PathPrefix(`/api`)"
-      service: web
-      entryPoints: [websecure]
-      tls: {}
-    api:
-      rule: "Host(`example.com`) && PathPrefix(`/api`)"
-      service: api
-      entryPoints: [websecure]
-      tls: {}
-      middlewares: [strip-api]
-  middlewares:
-    strip-api:
-      stripPrefix:
-        prefixes: [/api]
-  services:
-    web:
-      loadBalancer:
-        servers: [{ url: "http://127.0.0.1:4173" }]
-    api:
-      loadBalancer:
-        servers: [{ url: "http://127.0.0.1:3000" }]
-```
-
-> **Note** - If Traefik runs in a container, `127.0.0.1` refers to the container itself. Use the host gateway address instead, for example `host.docker.internal:4173`.
-
-### HAProxy
-
-```haproxy
-frontend public
-    bind *:443 ssl crt /etc/haproxy/certs/example.com.pem
-    acl api path_beg /api
-    http-request replace-path /api(.*) \1 if api
-    use_backend api if api
-    default_backend web
-
-backend api
-    server api 127.0.0.1:3000 check
-
-backend web
-    server web 127.0.0.1:4173 check
-```
-
-### Without a local reverse proxy
-
-Cloudflare Tunnel or Tailscale can expose the two loopback services without running a local proxy. The contract is unchanged: the public edge forwards to the same ports, and `PUBLIC_API_URL` must match the resulting URL rather than `/api`.
+This is one option, not a requirement: keeping the default Compose file and calling the API through an absolute `PUBLIC_API_URL` (as on Vercel) works just as well, and any other reverse proxy can replace Caddy. The CORS plugin stays enabled for that case.
 
 ## Vercel
 
-The Bun runtime is in beta on Vercel: both `vercel.json` files set `bunVersion: "1.4.x"`. The API is detected through `src/app.ts`; `app.listen()` remains reserved for local and VPS use via `src/main.ts`.
+The API and the web app are deployed as two projects from the same repository.
 
-1. Create a managed PostgreSQL database with a pooler, such as Prisma Postgres, Neon or Supabase. The local Compose database is not available on Vercel.
-2. Create two Vercel projects from the same repository:
-   - API: Root Directory `apps/api`, Elysia preset, the provided `vercel.json`.
-   - Web: Root Directory `apps/web`, SvelteKit preset, the provided `vercel.json` with `DEPLOY_TARGET=vercel` and `runtime: 'bun1.x'`.
-3. Set the environment variables:
-   - API project: `DATABASE_URL` using the pooled URL.
-   - Web project: `PUBLIC_API_URL` set to the public URL of the API project. Related Projects can inject it automatically.
-4. Deploy the API first, then the web app. The API build runs `prisma generate` because the generated client is gitignored.
+### Prerequisites
 
-On Vercel, browser calls to the API are cross-origin, so the `@elysia/cors` plugin in `app.ts` is required. On a VPS with the Caddy example, the call is same-origin under `/api`.
+1. A managed PostgreSQL database with a pooler, such as Prisma Postgres, Neon or Supabase. The local Compose database is not available on Vercel.
+2. Two Vercel projects:
+   - API: Root Directory `apps/api`, Elysia preset, the provided `apps/api/vercel.json`. Vercel detects Elysia through `src/app.ts`, which re-exports the app assembled in `@rankedbolt/api-contract`; `listen()` stays reserved for local development.
+   - Web: Root Directory `apps/web`, SvelteKit preset, the provided `apps/web/vercel.json`. The adapter is `@sveltejs/adapter-vercel` with `runtime: 'bun1.x'`.
+3. Both projects pinned to the same Bun version: `packageManager` in the root `package.json` and `bunVersion: "1.4.x"` in each `vercel.json`.
 
-## Verification
+### Environment variables
 
-```bash
-bun run check
-bun run test
-bun run build
-DEPLOY_TARGET=vercel bun run --filter @rankedbolt/web build
-```
+| Variable         | Project | Role                                                   |
+| ---------------- | ------- | ------------------------------------------------------ |
+| `DATABASE_URL`   | API     | Pooled connection string of the managed database       |
+| `PUBLIC_API_URL` | Web     | Public URL of the API project, used by the Eden client |
 
-For a VPS, confirm both services and the proxy:
+`PUBLIC_API_URL` is static in `apps/web/src/env.ts`, so it is frozen at build time. It defaults to `http://localhost:3000` locally; on Vercel it must be set to the API project's public URL. Browser calls are cross-origin there, which is why `@elysia/cors` is enabled in `app.ts`.
 
-```bash
-systemctl status rankedbolt-api rankedbolt-web
-curl http://127.0.0.1:3000/health
-curl http://127.0.0.1:4173
-curl https://<domain>/api/health
-```
+### Deploy
+
+1. Set `DATABASE_URL` on the API project and deploy it first. Its build runs `prisma generate` because the generated client is gitignored.
+2. Set `PUBLIC_API_URL` on the web project (Related Projects can inject it automatically), then deploy it.
+3. Confirm `https://<api-domain>/health` returns `{"status":"ok"}` and that the web page reports the same status.
+
+Branch protection on `main` should require the `quality` job from [CI/CD](ci-cd.md) to pass before a deployment is promoted.

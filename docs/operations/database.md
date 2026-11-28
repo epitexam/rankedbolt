@@ -11,9 +11,9 @@ bun run db:up
 bun run db:down
 ```
 
-The compose file defines one `postgres` service with a healthcheck and a named volume `rankedbolt_postgres_data`. The default credentials are in `docker-compose.yml` and the matching URL is in `.env.example`.
+The compose file defines `postgres` with a healthcheck and a named volume `rankedbolt_postgres_data`, alongside the app services used by `docker compose up`. `db:up` and `db:down` target only `postgres`, so they do not start the API or web containers. The default credentials are in `docker-compose.yml` and the matching URL is in `.env.example`.
 
-> **Warning** - The default password is suitable for local development only. Use a managed database with its own credentials for any deployed instance; see [Deployment](deployment.md).
+> **Warning** - The default password is suitable for local development only. Vercel uses a managed database with its own credentials; see [Deployment](deployment.md).
 
 ## Connection string
 
@@ -27,15 +27,15 @@ The Prisma schema contains no datasource URL. `apps/api/prisma.config.ts` reads 
 
 ## Commands
 
-| Command | Effect |
-|---|---|
-| `bun run db:generate` | Generates the Prisma client and Prismabox models into `src/generated` |
-| `bun run db:migrate` | Creates and applies a development migration |
-| `bun run db:seed` | Runs the seed entry point, currently a stub |
-| `bun run db:studio` | Opens Prisma Studio |
+| Command               | Effect                                                                         |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `bun run db:generate` | Generates the Prisma client and Prismabox models into `apps/api/src/generated` |
+| `bun run db:migrate`  | Creates and applies a development migration                                    |
+| `bun run db:seed`     | Runs the seed entry point, currently a stub                                    |
+| `bun run db:studio`   | Opens Prisma Studio                                                            |
 
 Generated files are gitignored. On a fresh clone, run `bun run db:generate` before `bun run check`; CI does the same.
 
 ## Adding models
 
-The schema currently has no model, which Prisma 7.10 accepts. When business models are added, keep the URL out of `schema.prisma` and regenerate the client. See [Architecture overview](../architecture/overview.md) and the [Roadmap](../product/roadmap.md).
+The schema currently has no model, which Prisma 7.10 accepts. When business models are added, keep the URL out of `schema.prisma`, regenerate the client, and use `PrismaPg` with a connection string from the environment. See [Architecture overview](../architecture/overview.md) and the [Roadmap](../product/roadmap.md).

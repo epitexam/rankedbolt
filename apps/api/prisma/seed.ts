@@ -1,5 +1,5 @@
 async function main() {
-  console.log("Seed: aucun modèle métier pour le moment.");
+  console.log("Seed: no business models yet.");
 }
 
 main().catch((error) => {

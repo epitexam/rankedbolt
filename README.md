@@ -1,35 +1,35 @@
 # rankedbolt
 
-A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend. The repository is currently a skeleton: the application shell, health endpoint, typed API client and deployment targets are in place; business modules come later.
+A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend. The repository is currently a skeleton: the application shell, health endpoint, typed API client and both deployment targets (Vercel and Docker) are in place; business modules come later.
 
 ## At a glance
 
-| | |
-|---|---|
-| Runtime | Bun only, for tooling and servers |
-| Backend | Elysia, Prisma ORM 7 with `@prisma/adapter-pg`, Prismabox |
-| Frontend | SvelteKit with `@sveltejs/adapter-bun` |
-| Typed client | Eden Treaty, inferred from the API's `App` type |
-| Local database | PostgreSQL 16 through Docker Compose, on host port 5433 |
-| VPS deployment | Bun behind systemd; a Caddy example is provided but not required |
-| Serverless deployment | Vercel, with the Bun runtime in beta |
-| Status | Skeleton; see the [Roadmap](docs/product/roadmap.md) |
+|                |                                                                                |
+| -------------- | ------------------------------------------------------------------------------ |
+| Runtime        | Bun only, for tooling and servers                                              |
+| Backend        | Elysia, Prisma ORM 7 with `@prisma/adapter-pg`, Prismabox                      |
+| Frontend       | SvelteKit 3 with `@sveltejs/adapter-vercel` (Vercel) or `adapter-bun` (Docker) |
+| Typed client   | Eden Treaty, inferred from the API's `App` type in `@rankedbolt/api-contract`  |
+| Local database | PostgreSQL 16 through Docker Compose, on host port 5433                        |
+| Deployment     | Vercel (two projects) or Docker Compose (API, web, migrations, PostgreSQL)     |
+| Code quality   | Biome for lint and format, TypeScript, `bun:test`                              |
+| Status         | Skeleton; see the [Roadmap](docs/product/roadmap.md)                           |
 
 ## Documentation
 
 This README is the entry point. All detail lives in a self-contained documentation set under [`docs/`](docs/README.md).
 
-| Area | Document | Covers |
-|---|---|---|
-| Product | [Overview](docs/product/overview.md) | Scope, stack and current state |
-| Product | [Roadmap](docs/product/roadmap.md) | Work planned for the business logic |
-| Architecture | [Overview](docs/architecture/overview.md) | Workspaces, backend and frontend conventions |
-| Guides | [Getting started](docs/guides/getting-started.md) | Local setup and commands |
-| Operations | [Deployment](docs/operations/deployment.md) | VPS, Vercel, proxy contract and alternatives |
-| Operations | [CI/CD](docs/operations/ci-cd.md) | GitHub Actions and the optional VPS job |
-| Operations | [Database](docs/operations/database.md) | PostgreSQL, migrations, seed and Studio |
-| Reference | [Configuration](docs/reference/configuration.md) | Environment variables by target |
-| Reference | [Repository layout](docs/reference/repository-layout.md) | Annotated tree |
+| Area         | Document                                                 | Covers                                       |
+| ------------ | -------------------------------------------------------- | -------------------------------------------- |
+| Product      | [Overview](docs/product/overview.md)                     | Scope, stack and current state               |
+| Product      | [Roadmap](docs/product/roadmap.md)                       | Work planned for the business logic          |
+| Architecture | [Overview](docs/architecture/overview.md)                | Workspaces, backend and frontend conventions |
+| Guides       | [Getting started](docs/guides/getting-started.md)        | Local setup and commands                     |
+| Operations   | [Deployment](docs/operations/deployment.md)              | Vercel projects and Docker images            |
+| Operations   | [CI/CD](docs/operations/ci-cd.md)                        | GitHub Actions quality checks                |
+| Operations   | [Database](docs/operations/database.md)                  | PostgreSQL, migrations, seed and Studio      |
+| Reference    | [Configuration](docs/reference/configuration.md)         | Environment variables by target              |
+| Reference    | [Repository layout](docs/reference/repository-layout.md) | Annotated tree                               |
 
 ## Quick start
 
@@ -47,4 +47,21 @@ The API answers at `http://localhost:3000/health`; the web app runs on port 5173
 
 ## Deployment
 
-Two targets are documented, without making either mandatory. On a VPS the app runs as two systemd services; Caddy is provided as a default reverse-proxy example, and Nginx, Traefik, HAProxy or another exposure method can be used instead. Vercel deploys the API and web as two projects. See [Deployment](docs/operations/deployment.md).
+Two targets are supported: Vercel (two projects, with the Bun runtime in beta) and Docker Compose (API, web and PostgreSQL as services). See [Deployment](docs/operations/deployment.md).
+
+To run everything locally in containers:
+
+```bash
+docker compose up --build
+```
+
+The API answers on port 3000 and the web app on port 4173; PostgreSQL keeps its usual host port 5433. See [Getting started](docs/guides/getting-started.md) for the non-container workflow.
+
+A ready-to-use same-origin setup is available as an **optional** Compose overlay with Caddy; it is not required:
+
+```bash
+DOMAIN=example.com docker compose \
+  -f docker-compose.yml -f docker-compose.caddy.yml up --build
+```
+
+The web app is then served at `https://<domain>/` and its API calls go to `/api`. Without the overlay, nothing changes.

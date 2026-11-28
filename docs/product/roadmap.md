@@ -12,13 +12,11 @@ The skeleton is intentionally minimal. The work below follows from the conventio
 
 ## Deployment follow-ups
 
-- [ ] Keep the proxy contract documented as the application grows; new modules must not depend on a specific reverse proxy.
 - [ ] Re-check `PUBLIC_API_URL` whenever a new client call is added: it is a static build-time value, so a change requires a frontend rebuild.
-
-> **Note** - The VPS deployment job in GitHub Actions is an optional example. It is not a requirement of the application and can be replaced or disabled; see [CI/CD](../operations/ci-cd.md).
+- [ ] Keep the API and web projects on the same Bun version when upgrading the runtime.
 
 ## Non-goals for the skeleton stage
 
 - No premature abstraction or framework beyond the catalog-managed dependencies.
-- No reverse proxy bundled into the application or its database compose file.
+- No reverse proxy bundled in the repository; it is needed only for a same-origin `/api` setup.
 - No second package manager or runtime alongside Bun.
