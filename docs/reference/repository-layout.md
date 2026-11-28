@@ -7,7 +7,12 @@
 ├── README.md                    # Front door
 ├── AGENTS.md                    # Rules for coding agents
 ├── .opencode/agents/            # Project agent definitions
-│   └── architecture-reviewer.md # Read-only DDD/Clean reviewer
+│   ├── build.md                 # Guarded default coding agent
+│   ├── ddd-architect.md         # Read-only domain designer
+│   ├── module-builder.md        # Scaffolds contexts from the golden source
+│   ├── architecture-reviewer.md # Read-only DDD/Clean reviewer
+│   ├── test-guardian.md         # Read-only test coverage reviewer
+│   └── docs-advisor.md          # Read-only documentation drift advisor
 ├── package.json                 # Workspaces, catalog and root scripts
 ├── biome.json                   # Lint and format rules
 ├── .dependency-cruiser.cjs      # Executable architecture rules
@@ -48,6 +53,7 @@
 │   ├── Caddyfile                # Same-origin /api routing
 │   └── caddy.env.example        # Domain and upstream overrides
 ├── docs/                        # This documentation set
+│   └── guides/agent-workflow.md # Agent roster and review sequence
 └── .github/
     ├── dependabot.yml           # Weekly GitHub Actions updates
     └── workflows/ci.yml         # Quality checks

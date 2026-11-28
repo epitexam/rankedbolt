@@ -10,15 +10,7 @@ Bun monorepo. `apps/*` are deployables, `packages/*` are libraries. The Elysia a
 
 The backend follows Clean Architecture and DDD **to the letter**. Read [`packages/api-contract/AGENTS.md`](packages/api-contract/AGENTS.md) before changing backend code, and use `packages/api-contract/src/modules/health/` as the golden source.
 
-Non-negotiable rules:
-
-- `domain/` depends on nothing: no framework, ORM, auth library or HTTP type.
-- `application/` depends on domain types and ports only. Use cases never import Elysia, Prisma, Prismabox or Better Auth.
-- `infrastructure/` implements ports; it never imports `interface/` and is the only place external libraries are configured.
-- `interface/` translates HTTP to use-case calls and back; no business rules and no ORM imports there.
-- Each bounded context exposes only `index.ts`, which is also its composition point.
-- No bounded context imports another context's layers directly.
-- External libraries stay at the edge. Better Auth, when introduced, lives only in `identity/infrastructure/` and `interface/`; its types are mapped to the domain `Principal`.
+Invariants to remember: the domain depends on nothing, dependencies point inward, each bounded context exposes only `index.ts`, and external libraries stay at the edge. The full layer rules, DDD tactics and error strategy live in [`packages/api-contract/AGENTS.md`](packages/api-contract/AGENTS.md) and [`docs/architecture/overview.md`](docs/architecture/overview.md). Do not duplicate them here.
 
 A written rule that is not checked is not a rule. The checks are:
 
@@ -38,6 +30,20 @@ A recorded architecture decision beats a skill; a skill beats an agent's judgeme
 - After any backend change, request a review from the `architecture-reviewer` agent (read-only, fresh context).
 - Treat pipeline output as the only evidence that a check passed; never claim a result without running the command.
 - When an agent makes a mistake that the rules did not prevent, add the missing rule to this file or to the dependency-cruiser config. Guidelines are a feedback loop.
+
+## Agent roster
+
+Project agents live in `.opencode/agents/`. The built-in `build` agent is overridden with guardrails that refuse `--no-verify`, `core.hooksPath`, `SKIP_SIMPLE_GIT_HOOKS` and forced pushes.
+
+| Agent                   | When to use it                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| `ddd-architect`         | Before writing a new bounded context: design, invariants, ports, open questions                     |
+| `module-builder`        | To scaffold the context from the golden source, editing only `packages/api-contract/src/modules/**` |
+| `architecture-reviewer` | After any backend change; strict read-only DDD/Clean review                                         |
+| `test-guardian`         | After any backend change; test coverage of each layer                                               |
+| `docs-advisor`          | When a change may make `AGENTS.md` or `docs/` drift; proposes diffs without editing                 |
+
+The normal sequence is **design → scaffold → review → tests → commit**. An agent never merges its own work.
 
 ## Commands
 
