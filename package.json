@@ -22,10 +22,10 @@
       "@types/bun": "^1.4.5",
       "dependency-cruiser": "^18.9.0",
       "elysia": "^1.4.32",
-      "husky": "^9.1.7",
       "pg": "^8.23.1",
       "prismabox": "^1.1.26",
       "prisma": "^7.10.1",
+      "simple-git-hooks": "^2.14.0",
       "svelte": "^5.57.3",
       "svelte-check": "^4.7.8",
       "typescript": "^6.0.3",
@@ -43,7 +43,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test apps packages",
-    "prepare": "husky",
+    "prepare": "simple-git-hooks",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down postgres",
     "db:generate": "bun run --filter @rankedbolt/api db:generate",
@@ -55,7 +55,10 @@
     "@biomejs/biome": "catalog:",
     "@types/bun": "catalog:",
     "dependency-cruiser": "catalog:",
-    "husky": "catalog:",
+    "simple-git-hooks": "catalog:",
     "typescript": "catalog:"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "bun run arch && bun run lint"
   }
 }

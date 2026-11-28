@@ -11,7 +11,6 @@
 ├── package.json                 # Workspaces, catalog and root scripts
 ├── biome.json                   # Lint and format rules
 ├── .dependency-cruiser.cjs      # Executable architecture rules
-├── .husky/pre-commit            # Runs arch + lint before every commit
 ├── bun.lock
 ├── tsconfig.base.json
 ├── bunfig.toml
@@ -59,6 +58,7 @@
 - `packages/api-contract/src/app.ts` never calls `listen`; `apps/api/src/app.ts` re-exports it for Vercel's entrypoint detection while `main.ts` runs it as a local server.
 - Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core.
 - `bun run arch` and the architecture tests enforce those layers; `bun run check` runs the arch check first and CI requires it.
+- `simple-git-hooks` is configured in `package.json` (`pre-commit`: `arch` + `lint`) and installed by the `prepare` script; there is no separate hook directory.
 - Generated Prisma and Prismabox files live under `apps/api/src/generated` and are not tracked.
 - Dependencies go from apps to packages: `api` and `api-client` both depend on `api-contract`, and `web` depends on `api-client`.
 - `docker-compose.yml` runs PostgreSQL, a one-shot `migrate` service, the API and the web app; `docker-compose.caddy.yml` is an optional overlay that puts Caddy in front of them. `db:up`/`db:down` target only PostgreSQL.

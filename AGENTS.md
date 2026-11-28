@@ -25,9 +25,9 @@ A written rule that is not checked is not a rule. The checks are:
 - `bun run arch` — dependency-cruiser rules in `.dependency-cruiser.cjs`
 - `bun test` — architecture tests in `packages/api-contract/src/architecture.test.ts`
 - `bun run check` — runs `arch` before TypeScript, and CI requires `quality` on `main`
-- A Husky pre-commit hook (`.husky/pre-commit`) runs `arch` and `lint` before any commit
+- A `simple-git-hooks` pre-commit hook (configured in `package.json`) runs `arch` and `lint` before any commit
 
-Never disable, skip or weaken a rule to make a change pass. Fix the code instead.
+Never disable, skip or weaken a rule to make a change pass: no `--no-verify`, no `SKIP_SIMPLE_GIT_HOOKS`, no config changes to bypass a check. Fix the code instead.
 
 ## Commands
 
