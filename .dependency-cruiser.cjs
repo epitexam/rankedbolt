@@ -74,6 +74,13 @@ module.exports = {
       to: { path: "/interface/" },
     },
     {
+      name: "interface-no-orm",
+      comment: "Controllers translate HTTP; persistence stays behind the ports.",
+      severity: "error",
+      from: { path: "/interface/" },
+      to: { path: "^node_modules/(@prisma/|prisma|prismabox|pg)" },
+    },
+    {
       name: "better-auth-edge-only",
       comment: "Better Auth is an edge adapter: only infrastructure and interface may import it.",
       severity: "error",

@@ -18,7 +18,7 @@ function typescriptFiles(directory: string): string[] {
 }
 
 const forbiddenImport =
-  /\bfrom\s+["'](?:elysia|@elysia\/|@prisma\/|prisma|prismabox|better-auth|pg)(?:["'/])/;
+  /\bfrom\s+["'](?:elysia|@elysia\/[^"']*|@prisma\/[^"']*|prisma|prismabox|better-auth|pg)(?:["'])/;
 
 describe("architecture", () => {
   it("gives every bounded context the strict layer layout", () => {
@@ -49,6 +49,20 @@ describe("architecture", () => {
             `${file} imports a framework`,
           ).toBe(false);
         }
+      }
+    }
+  });
+
+  it("keeps ORM libraries out of interface adapters", () => {
+    const ormImport = /\bfrom\s+["'](?:@prisma\/[^"']*|prisma|prismabox|pg)(?:["'])/;
+
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      const interfacePath = join(modules, context.name, "interface");
+
+      for (const file of typescriptFiles(interfacePath)) {
+        expect(ormImport.test(readFileSync(file, "utf8")), `${file} imports an ORM`).toBe(false);
       }
     }
   });

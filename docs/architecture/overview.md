@@ -32,10 +32,14 @@ The backend applies Clean Architecture and DDD literally. Every bounded context 
 | `domain/`         | nothing external               | any other layer, any framework                     |
 | `application/`    | domain types and ports         | adapters, controllers, Elysia, Prisma, Better Auth |
 | `infrastructure/` | domain and application         | `interface/`                                       |
-| `interface/`      | application and Elysia         | business rules                                     |
+| `interface/`      | application and Elysia         | business rules, Prisma, Prismabox, pg              |
 | `index.ts`        | all layers (composition point) | —                                                  |
 
-`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port; a future Better Auth adapter stays in `identity/infrastructure/` and its HTTP mounting in `interface/`.
+`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port; a future Better Auth adapter stays in `identity/infrastructure/` and its HTTP mounting in `interface/`. That adapter is an anti-corruption layer: it translates external types into domain types and contains no business rules.
+
+DDD tactics follow the same dependency rule: entities have identity and private state, value objects are immutable without identity, an aggregate root is the only way to modify its children and guards invariants, repository interfaces are declared in `domain/` and implemented in `infrastructure/`, and domain events express side effects of domain changes. Use cases orchestrate one business action; business rules stay in the domain.
+
+Errors follow the layers: the domain throws on invariant violations, the application returns typed results for expected business failures, and `interface/` maps results and exceptions to HTTP status codes in one place. Infrastructure failures propagate and are logged at the edge.
 
 Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. CI requires the `quality` job on `main`. Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
 
