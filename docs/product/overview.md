@@ -9,7 +9,7 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 | Area                | Choice                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------- |
 | Runtime and tooling | Bun only; one `bun.lock`, one `bun install`                                                 |
-| Backend             | Elysia, Prisma ORM 7 with `@prisma/adapter-pg`, Prismabox validation                        |
+| Backend             | Elysia, Prisma ORM 7 with `@prisma/adapter-pg`, Prismabox, Better Auth behind a port        |
 | Frontend            | SvelteKit 3 with `adapter-vercel` (Vercel) or `adapter-bun` (Docker)                        |
 | Typed client        | Eden Treaty from `@elysia/eden`, inferred from the `App` type in `@rankedbolt/api-contract` |
 | Local database      | PostgreSQL 16 in Docker Compose, published on host port 5433                                |
@@ -18,7 +18,8 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 
 ## What exists today
 
-- A composition root in `packages/api-contract/src/app.ts` that assembles the CORS plugin and a single health module.
+- A composition root in `packages/api-contract/src/app.ts` that assembles credentialed CORS, the health module and the identity module.
+- An identity context with a `Principal` domain type, an `AuthProvider` port and a Better Auth anti-corruption adapter mounted at `/api/auth/*`.
 - A server entry point in `apps/api/src/main.ts` that calls `listen`; Vercel imports the app directly instead.
 - A Prisma configuration with no URL in the schema; the connection string comes from `apps/api/.env`.
 - An Eden client package that imports only the `App` type from the API contract package.

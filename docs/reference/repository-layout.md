@@ -49,7 +49,7 @@
 │   │       ├── architecture.test.ts  # Invariants beyond the import graph
 │   │       └── modules/
 │   │           ├── health/      # Golden source: domain/application/infrastructure/interface
-│   │           └── identity/    # Principal domain type and AuthProvider port
+│   │           └── identity/    # Principal, AuthProvider port and Better Auth ACL
 │   └── api-client/              # Eden client typed from App
 ├── deploy/                      # Optional Caddy overlay assets
 │   ├── Caddyfile                # Same-origin /api routing

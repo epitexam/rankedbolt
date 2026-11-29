@@ -18,9 +18,10 @@ bun run dev
 ```
 
 - API: `http://localhost:3000/health`
+- Auth: `http://localhost:3000/api/auth/*`
 - Web: `http://localhost:5173`
 
-The `.env` file lives in `apps/api` because Bun loads it from the workspace's current directory. The root `.env.example` contains the local connection string only. See [Configuration](../reference/configuration.md).
+The `.env` file lives in `apps/api` because Bun loads it from the workspace's current directory. The root `.env.example` contains the local database URL and the auth settings; generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32`. See [Configuration](../reference/configuration.md).
 
 > **Note** - PostgreSQL is published on host port 5433 because 5432 was already occupied on the development machine. If you change the port, update both `docker-compose.yml` and `DATABASE_URL`.
 

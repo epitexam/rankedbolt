@@ -27,6 +27,8 @@ Key details:
 - The database is reached at `postgres:5432` inside the Compose network. Host port 5433 is only for direct local access from the machine.
 - `PUBLIC_API_URL` is a **build argument** for the web image: it is a static `PUBLIC_*` variable and is baked into the bundle. Pass a browser-reachable URL (`http://localhost:3000` in local Compose, the public API URL in production) — a Docker service name such as `api:3000` would not resolve in the browser.
 - The `api` service waits for `migrate` to complete successfully, then exposes a `/health` healthcheck.
+- Authentication requires `BETTER_AUTH_SECRET` (supplied from the host environment), `BETTER_AUTH_URL` and `WEB_ORIGIN`. The CORS plugin uses `WEB_ORIGIN` explicitly with `credentials: true` so the web app can send cookies.
+- The Caddy overlay keeps `/api/auth/*` intact: Better Auth owns that path. Other `/api/*` requests still have the prefix stripped.
 - `apps/api/prisma/migrations/20261128000000_init` is the committed baseline; it contains no models yet, but gives `migrate deploy` a real migration history.
 
 ### Same-origin with Caddy (optional)
@@ -43,6 +45,11 @@ Use `deploy/caddy.env.example` if you prefer an env file (`--env-file deploy/cad
 ```caddyfile
 {$DOMAIN:localhost} {
 	encode zstd gzip
+
+	# Better Auth owns /api/auth/*: keep its path intact.
+	handle /api/auth/* {
+		reverse_proxy {$API_UPSTREAM:api:3000}
+	}
 
 	handle /api/* {
 		uri strip_prefix /api
@@ -73,10 +80,13 @@ The API and the web app are deployed as two projects from the same repository.
 
 ### Environment variables
 
-| Variable         | Project | Role                                                   |
-| ---------------- | ------- | ------------------------------------------------------ |
-| `DATABASE_URL`   | API     | Pooled connection string of the managed database       |
-| `PUBLIC_API_URL` | Web     | Public URL of the API project, used by the Eden client |
+| Variable             | Project | Role                                                   |
+| -------------------- | ------- | ------------------------------------------------------ |
+| `DATABASE_URL`       | API     | Pooled connection string of the managed database       |
+| `BETTER_AUTH_SECRET` | API     | Secret from the platform's env settings                |
+| `BETTER_AUTH_URL`    | API     | Public URL of the API project                          |
+| `WEB_ORIGIN`         | API     | Public URL of the web project for credentialed CORS    |
+| `PUBLIC_API_URL`     | Web     | Public URL of the API project, used by the Eden client |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`, so it is frozen at build time. It defaults to `http://localhost:3000` locally; on Vercel it must be set to the API project's public URL. Browser calls are cross-origin there, which is why `@elysia/cors` is enabled in `app.ts`.
 

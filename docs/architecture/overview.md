@@ -39,7 +39,7 @@ The backend applies Clean Architecture and DDD literally. Every bounded context 
 | `interface/`      | application and Elysia         | business rules, Prisma, Prismabox, pg              |
 | `index.ts`        | all layers (composition point) | —                                                  |
 
-`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port; a future Better Auth adapter stays in `identity/infrastructure/` and its HTTP mounting in `interface/`. That adapter is an anti-corruption layer: it translates external types into domain types and contains no business rules.
+`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port. Better Auth is an external system: its instance, Prisma adapter and `AuthProvider` implementation live in `identity/infrastructure/`, and its handler is mounted under `/api/auth/*` as the context's public surface. That adapter is an anti-corruption layer: it translates external session types into `Principal` and contains no business rules.
 
 DDD tactics follow the same dependency rule: entities have identity and private state, value objects are immutable without identity, an aggregate root is the only way to modify its children and guards invariants, repository interfaces are declared in `domain/` and implemented in `infrastructure/`, and domain events express side effects of domain changes. Use cases orchestrate one business action; business rules stay in the domain.
 
