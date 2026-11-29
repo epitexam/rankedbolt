@@ -16,7 +16,8 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "dependencies": {
-    "@rankedbolt/api-client": "workspace:*"
+    "@rankedbolt/api-client": "workspace:*",
+    "better-auth": "catalog:"
   },
   "devDependencies": {
     "@sveltejs/adapter-bun": "catalog:",

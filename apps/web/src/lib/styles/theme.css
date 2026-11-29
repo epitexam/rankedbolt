@@ -1,0 +1,76 @@
+:root {
+  --surface: #f8fbf0;
+  --surface-dim: #d8dbd1;
+  --surface-low: #f2f5eb;
+  --surface-container: #ecefe5;
+  --surface-high: #e6e9df;
+  --surface-highest: #e1e4da;
+  --on-surface: #191d17;
+  --on-surface-variant: #444842;
+  --outline: #747871;
+  --outline-variant: #8d9981;
+  --primary: #1a2619;
+  --primary-hover: #162215;
+  --on-primary: #f4f6f0;
+  --accent: #c8dba3;
+  --accent-strong: #d4e7ae;
+  --focus-ink: #365314;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --error-ink: #93000a;
+  --field: #edf0e8;
+  /* Pale bone-sage canvas used by the application templates. */
+  --canvas-base: #e8ebe1;
+  --grid-dot: rgb(125 138 112 / 15%);
+
+  /* Dark terminal canvas reserved for login, register and error pages. */
+  --canvas-center: #5a6549;
+  --canvas-mid: #3b4433;
+  --canvas-edge: #292e25;
+  --canvas-secure: radial-gradient(
+    circle at 50% 35%,
+    var(--canvas-center) 0%,
+    var(--canvas-mid) 45%,
+    var(--canvas-edge) 100%
+  );
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --gutter: 1.25rem;
+  --gutter-desktop: 2rem;
+  --margin: 1rem;
+  --margin-desktop: 3rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas-base);
+  background-image: radial-gradient(var(--grid-dot) 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+}

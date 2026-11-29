@@ -12,5 +12,5 @@ onMount(async () => {
 });
 </script>
 
-<h1>rankedbolt</h1>
+<h1>ranked-bolt</h1>
 <p>API: {status}</p>

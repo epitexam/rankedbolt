@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md) - [Roadmap](roadmap.md)
 
-rankedbolt is a Bun monorepo organized around a modular backend and a typed frontend. It is still a skeleton: the structure and both deployment paths (Docker and Vercel) are in place, with a first identity module implemented.
+rankedbolt is a Bun monorepo organized around a modular backend and a typed frontend. Its business domain is still a skeleton: the structure, both deployment paths (Docker and Vercel), a first identity module and an authenticated SvelteKit frontend are in place.
 
 ## Stack
 
@@ -23,7 +23,11 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 - A server entry point in `apps/api/src/main.ts` that calls `listen`; Vercel imports the app directly instead.
 - A Prisma configuration with no URL in the schema; the connection string comes from `apps/api/.env`.
 - An Eden client package that imports only the `App` type from the API contract package.
-- A SvelteKit app whose API base URL is a static, build-time variable.
+- A SvelteKit app whose API base URL is a static, build-time variable, with a global stylesheet at `src/lib/styles/theme.css` loaded in the root layout.
+- Email login and register pages at `/login` and `/register`, backed by the Better Auth Svelte client in `src/lib/auth-client.ts`.
+- A server hook (`src/hooks.server.ts`) that requires a session on every route except `/login` and `/register` and redirects anonymous requests to `/login?next=…`.
+- An authenticated `(app)` route group with a shared navbar, plus an error page at `src/routes/+error.svelte`.
+- An Atomic Design component library under `src/lib/components/` (`atoms/`, `molecules/`, `organisms/`) and page templates under `src/lib/templates/`.
 - A multi-stage Dockerfile and a Compose file for API, web, migrations and PostgreSQL.
 - An optional Compose overlay with Caddy for same-origin `/api` deployments; it is not the default.
 - Vercel configurations for both the API and the web app.

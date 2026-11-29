@@ -1,6 +1,6 @@
 # rankedbolt
 
-A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend. The repository is currently a skeleton: the application shell, health endpoint, typed API client and both deployment targets (Vercel and Docker) are in place; business modules come later.
+A Bun monorepo with a modular Elysia and Prisma backend and a SvelteKit frontend. The business domain is still a skeleton. In place: the Elysia API, the typed API client, both deployment targets (Vercel and Docker), and a SvelteKit frontend with email login and register pages, a session-based route-protection hook and an Atomic Design component library. Business modules come later.
 
 ## At a glance
 
