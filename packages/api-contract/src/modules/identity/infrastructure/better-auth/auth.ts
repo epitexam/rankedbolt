@@ -1,7 +1,10 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 
+import { sendMail } from "../../../mailing/index";
+
 import { prisma } from "../prisma/client";
+import { createMailCallbacks } from "./mail-callbacks";
 
 const webOrigin = process.env.WEB_ORIGIN;
 
@@ -13,6 +16,8 @@ const trustedProxies = (process.env.TRUSTED_PROXIES ?? "172.16.0.0/12,10.0.0.0/8
   .split(",")
   .map((value) => value.trim())
   .filter(Boolean);
+
+const mailCallbacks = createMailCallbacks(sendMail);
 
 /**
  * Better Auth instance. It stays inside the identity infrastructure layer:
@@ -26,6 +31,11 @@ export const auth = betterAuth({
     transaction: true,
   }),
   trustedOrigins: [webOrigin],
+  emailVerification: {
+    expiresIn: 900,
+    sendOnSignUp: true,
+    sendVerificationEmail: mailCallbacks.sendVerificationEmail,
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 12,
@@ -33,6 +43,7 @@ export const auth = betterAuth({
     autoSignIn: false,
     resetPasswordTokenExpiresIn: 900,
     revokeSessionsOnPasswordReset: true,
+    sendResetPassword: mailCallbacks.sendResetPassword,
   },
   session: {
     expiresIn: 86400,

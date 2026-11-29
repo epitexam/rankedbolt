@@ -1,0 +1,88 @@
+import { describe, expect, it } from "bun:test";
+
+import type { MailDeliveryResult, MailRequest } from "../../../mailing/index";
+
+import { createMailCallbacks } from "./mail-callbacks";
+
+const context = {
+  user: { email: "user@example.com" },
+  url: "https://example.com/verify?token=SECRET",
+};
+
+describe("Better Auth mail callbacks", () => {
+  it("maps verification context to the published DTO keys", async () => {
+    let seen: MailRequest | undefined;
+    const callbacks = createMailCallbacks(async (request) => {
+      seen = request;
+
+      return { ok: true };
+    });
+
+    await callbacks.sendVerificationEmail(context);
+
+    expect(seen).toEqual({
+      to: "user@example.com",
+      purpose: "email-verification",
+      link: context.url,
+    });
+    expect(Object.keys(seen ?? {})).toEqual(["to", "purpose", "link"]);
+    expect(seen?.link).toContain("token=SECRET");
+  });
+
+  it("maps password reset context to the password-reset purpose", async () => {
+    let seen: MailRequest | undefined;
+    const callbacks = createMailCallbacks(async (request) => {
+      seen = request;
+
+      return { ok: true };
+    });
+
+    callbacks.sendResetPassword(context);
+
+    expect(seen?.purpose).toBe("password-reset");
+  });
+
+  it("resolves its own promise while delivery is still pending", async () => {
+    let resolveDelivery: ((value: MailDeliveryResult) => void) | undefined;
+    const delivery = new Promise<MailDeliveryResult>((resolve) => {
+      resolveDelivery = resolve;
+    });
+    const timeout = new Promise<"timeout">((resolve) => {
+      setTimeout(() => resolve("timeout"), 50);
+    });
+    const callbacks = createMailCallbacks(() => delivery);
+
+    const settled = await Promise.race([
+      callbacks.sendVerificationEmail(context).then(() => "callback" as const),
+      delivery.then(() => "delivery" as const),
+      timeout,
+    ]);
+
+    expect(settled).toBe("callback");
+
+    resolveDelivery?.({ ok: true });
+    await delivery;
+  });
+
+  it("logs a rejection without exposing the link", async () => {
+    const original = console.error;
+    const calls: unknown[][] = [];
+    console.error = (...args: unknown[]) => {
+      calls.push(args);
+    };
+    const callbacks = createMailCallbacks(async () => {
+      throw new Error("delivery failed");
+    });
+
+    try {
+      callbacks.sendVerificationEmail(context);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect(JSON.stringify(calls)).toContain("delivery failed");
+      expect(JSON.stringify(calls)).not.toContain("SECRET");
+      expect(JSON.stringify(calls)).not.toContain("https://");
+    } finally {
+      console.error = original;
+    }
+  });
+});
