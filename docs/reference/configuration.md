@@ -8,19 +8,25 @@ Configuration is split by workspace. Bun loads `.env` from the workspace's curre
 
 Root `.env.example`, copied to `apps/api/.env`:
 
-| Variable       | Example                                                                      | Purpose                     |
-| -------------- | ---------------------------------------------------------------------------- | --------------------------- |
-| `DATABASE_URL` | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection |
+| Variable             | Example                                                                      | Purpose                                                 |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                             |
+| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters) |
+| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                              |
+| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials           |
 
-`apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development.
+`apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
 ## Docker Compose
 
-| Variable         | Where                        | Notes                                                                 |
-| ---------------- | ---------------------------- | --------------------------------------------------------------------- |
-| `DATABASE_URL`   | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433        |
-| `PUBLIC_API_URL` | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000` |
-| `PORT`           | `api` and `web` services     | 3000 and 4173 respectively                                            |
+| Variable             | Where                        | Notes                                                                 |
+| -------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| `DATABASE_URL`       | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433        |
+| `BETTER_AUTH_SECRET` | `api` service                | Must be supplied from the host environment                            |
+| `BETTER_AUTH_URL`    | `api` service                | Public base URL of the API                                            |
+| `WEB_ORIGIN`         | `api` service                | Explicit CORS origin for credentialed requests                        |
+| `PUBLIC_API_URL`     | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000` |
+| `PORT`               | `api` and `web` services     | 3000 and 4173 respectively                                            |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`: it is fixed at build time and changing it requires rebuilding the web image. Docker builds select `adapter-bun` with `DEPLOY_TARGET=docker` inside the Dockerfile.
 
@@ -38,9 +44,12 @@ The defaults work inside the Compose network; `deploy/caddy.env.example` documen
 
 ## Vercel
 
-| Variable         | Project | Notes                              |
-| ---------------- | ------- | ---------------------------------- |
-| `DATABASE_URL`   | API     | Pooled URL of the managed database |
-| `PUBLIC_API_URL` | Web     | Public URL of the API project      |
+| Variable             | Project | Notes                                   |
+| -------------------- | ------- | --------------------------------------- |
+| `DATABASE_URL`       | API     | Pooled URL of the managed database      |
+| `BETTER_AUTH_SECRET` | API     | Secret from the platform's env settings |
+| `BETTER_AUTH_URL`    | API     | Public URL of the API project           |
+| `WEB_ORIGIN`         | API     | Public URL of the web project           |
+| `PUBLIC_API_URL`     | Web     | Public URL of the API project           |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`, so it is fixed at build time. Changing it requires a frontend rebuild. Both `vercel.json` files pin `bunVersion: "1.4.x"`; Vercel builds keep the default `adapter-vercel`.
