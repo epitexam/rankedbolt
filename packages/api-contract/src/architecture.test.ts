@@ -67,16 +67,14 @@ describe("architecture", () => {
     }
   });
 
-  it("keeps Better Auth at the edge", () => {
+  it("keeps Better Auth inside identity infrastructure", () => {
     for (const file of typescriptFiles(source)) {
-      if (file.includes("/infrastructure/") || file.includes("/interface/")) {
-        continue;
-      }
+      if (!/\bfrom\s+["']better-auth/.test(readFileSync(file, "utf8"))) continue;
 
       expect(
-        /\bfrom\s+["']better-auth["']/.test(readFileSync(file, "utf8")),
-        `${file} imports better-auth outside an adapter`,
-      ).toBe(false);
+        file.includes("/identity/infrastructure/"),
+        `${file} imports better-auth outside identity infrastructure`,
+      ).toBe(true);
     }
   });
 
