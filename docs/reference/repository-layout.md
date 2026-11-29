@@ -31,8 +31,7 @@
 │   ├── api/
 │   │   ├── src/
 │   │   │   ├── app.ts           # Vercel entry point; re-exports the contract app
-│   │   │   ├── main.ts          # Server entry point; calls listen()
-│   │   │   └── generated/       # Prisma and Prismabox output, not tracked
+│   │   │   └── main.ts          # Server entry point; calls listen()
 │   │   ├── prisma/              # Schema, migrations and seed
 │   │   ├── prisma.config.ts     # Datasource URL from the environment
 │   │   ├── vercel.json
@@ -68,6 +67,7 @@
 │   │   └── src/
 │   │       ├── app.ts           # Composition root; exports App and default app
 │   │       ├── architecture.test.ts  # Invariants beyond the import graph
+│   │       ├── generated/       # Prisma and Prismabox output, not tracked
 │   │       └── modules/
 │   │           ├── health/      # Golden source: domain/application/infrastructure/interface
 │   │           └── identity/    # Principal, AuthProvider port, Better Auth ACL and published DTO
