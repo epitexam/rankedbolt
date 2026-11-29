@@ -70,7 +70,8 @@
 │   │       ├── generated/       # Prisma and Prismabox output, not tracked
 │   │       └── modules/
 │   │           ├── health/      # Golden source: domain/application/infrastructure/interface
-│   │           └── identity/    # Principal, AuthProvider port, Better Auth ACL and published DTO
+│   │           ├── identity/    # Principal, AuthProvider port, Better Auth ACL and published DTO
+│   │           └── mailing/     # MailSender port, SendMail use case, console/unconfigured adapters
 │   └── api-client/              # Eden client typed from App
 ├── deploy/                      # Optional Caddy overlay assets
 │   ├── Caddyfile                # Same-origin /api routing

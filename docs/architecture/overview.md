@@ -21,6 +21,7 @@ Dependencies always flow from `apps/*` to `packages/*`. The API contract package
 - One folder per bounded context under `packages/api-contract/src/modules/`. Each context follows clean architecture internally and exposes exactly one `index.ts`; other contexts import only that surface.
 - Contexts integrate **in memory** through `index.ts` or published contracts — never HTTP, a queue or a separate database. A published contract is a DTO defined in `interface/` and exported from `index.ts`; domain entities, value objects and application ports never cross the context boundary.
 - `identity/` publishes `AuthenticatedPrincipal` from `interface/identity-contract.ts` and mounts Better Auth under `/api/auth/*` from `interface/identity.controller.ts`. Its domain `Principal` and application `AuthProvider` port stay inside the context.
+- `mailing/` publishes `sendMail`, `MailRequest`, `MailPurpose` and `MailDeliveryResult` from `interface/`, keeps its `MailSender` port and `MailMessage` value object inside, and selects a fail-closed adapter by default. `MAIL_PROVIDER=console` is a local-only sink that logs links for testing.
 - `apps/api/src/app.ts` re-exports that app because Vercel detects Elysia through a `src/app.ts` entry point; `apps/api/src/main.ts` only starts the server with `listen`, which Vercel does not support.
 - The Eden client imports only the `App` type, never a server entry point.
 

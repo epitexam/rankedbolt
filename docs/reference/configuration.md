@@ -8,12 +8,13 @@ Configuration uses two local files, both ignored by Git and both copied from `.e
 
 Root `.env.example`, copied to `apps/api/.env`:
 
-| Variable             | Example                                                                      | Purpose                                                 |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                             |
-| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters) |
-| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                              |
-| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials           |
+| Variable             | Example                                                                      | Purpose                                                      |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                  |
+| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)      |
+| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                                   |
+| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                |
+| `MAIL_PROVIDER`      | `console`                                                                    | Optional; `console` logs links locally, unset skips delivery |
 
 `apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
@@ -27,6 +28,7 @@ Root `.env.example`, copied to `apps/api/.env`:
 | `BETTER_AUTH_SECRETS` | `api` service                | Optional; versioned secrets used only during a rotation               |
 | `WEB_ORIGIN`          | `api` service                | Required; CORS origin and Better Auth trusted origin                  |
 | `TRUSTED_PROXIES`     | `api` service                | IPs/CIDRs allowed to set forwarded headers for rate limiting          |
+| `MAIL_PROVIDER`       | `api` service                | Optional; `console` logs links locally, unset fails closed            |
 | `PUBLIC_API_URL`      | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000` |
 | `PORT`                | `api` and `web` services     | 3000 and 4173 respectively                                            |
 
@@ -37,6 +39,8 @@ Root `.env.example`, copied to `apps/api/.env`:
 `TRUSTED_PROXIES` is a comma-separated list of IPs or CIDR ranges. Better Auth reads `X-Forwarded-For` from those proxies to apply per-client rate limits; clients must not be able to forge that header.
 
 Better Auth uses the cookie prefix `rankedbolt`, treats a session as fresh for 900 seconds, and logs API errors to the server console. These settings are fixed in `auth.ts` and are not environment variables.
+
+`MAIL_PROVIDER=console` is a development-only sink: it prints verification and reset links so the flows can be tested locally. With any other value, including unset, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
 
 ### Secret rotation
 
@@ -64,13 +68,14 @@ The overlay also sets `NODE_ENV=production`, `BETTER_AUTH_URL=https://${DOMAIN:-
 
 ## Vercel
 
-| Variable              | Project | Notes                                        |
-| --------------------- | ------- | -------------------------------------------- |
-| `DATABASE_URL`        | API     | Pooled URL of the managed database           |
-| `BETTER_AUTH_SECRET`  | API     | Secret from the platform's env settings      |
-| `BETTER_AUTH_SECRETS` | API     | Optional versioned secrets during a rotation |
-| `BETTER_AUTH_URL`     | API     | Public URL of the API project                |
-| `WEB_ORIGIN`          | API     | Public URL of the web project                |
-| `PUBLIC_API_URL`      | Web     | Public URL of the API project                |
+| Variable              | Project | Notes                                                     |
+| --------------------- | ------- | --------------------------------------------------------- |
+| `DATABASE_URL`        | API     | Pooled URL of the managed database                        |
+| `BETTER_AUTH_SECRET`  | API     | Secret from the platform's env settings                   |
+| `BETTER_AUTH_SECRETS` | API     | Optional versioned secrets during a rotation              |
+| `BETTER_AUTH_URL`     | API     | Public URL of the API project                             |
+| `WEB_ORIGIN`          | API     | Public URL of the web project                             |
+| `MAIL_PROVIDER`       | API     | Optional; leave unset until a real provider is configured |
+| `PUBLIC_API_URL`      | Web     | Public URL of the API project                             |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`, so it is fixed at build time. Changing it requires a frontend rebuild. Both `vercel.json` files pin `bunVersion: "1.4.x"`; Vercel builds keep the default `adapter-vercel`.
