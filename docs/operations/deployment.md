@@ -14,11 +14,11 @@ The root `Dockerfile` is multi-stage and produces three targets from the same co
 | `api`     | Standalone bundle `apps/api/dist/main.js`                                  | 3000 |
 | `web`     | Standalone `@sveltejs/adapter-bun` server from `apps/web/build`            | 4173 |
 
-Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` wires the four services together.
+Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` is the **full-stack context**: PostgreSQL, one-shot migrations, API and web. For developing with Bun on the host, use `docker-compose.dev.yml` via `bun run db:up` instead — it contains only PostgreSQL.
 
 ```bash
-docker compose up --build
-docker compose down
+bun run stack:up
+bun run stack:down
 ```
 
 Key details:
@@ -36,8 +36,7 @@ Key details:
 `docker-compose.caddy.yml` is an **optional overlay**, not the default deployment. It removes the host ports of `api` and `web`, rebuilds the web image with `PUBLIC_API_URL=/api`, and starts Caddy as the single entry point:
 
 ```bash
-DOMAIN=example.com docker compose \
-  -f docker-compose.yml -f docker-compose.caddy.yml up --build
+DOMAIN=example.com bun run stack:caddy
 ```
 
 Use `deploy/caddy.env.example` if you prefer an env file (`--env-file deploy/caddy.env.example`). Caddy terminates TLS and uses `deploy/Caddyfile`:

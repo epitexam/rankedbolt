@@ -23,27 +23,29 @@ bun run dev
 
 The `.env` file lives in `apps/api` because Bun loads it from the workspace's current directory. The root `.env.example` contains the local database URL and the auth settings; generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32`. See [Configuration](../reference/configuration.md).
 
-> **Note** - PostgreSQL is published on host port 5433 because 5432 was already occupied on the development machine. If you change the port, update both `docker-compose.yml` and `DATABASE_URL`.
+> **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains only PostgreSQL. It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
 
 ## Commands
 
-| Command                              | Effect                                              |
-| ------------------------------------ | --------------------------------------------------- |
-| `bun run dev`                        | API in watch mode plus the Vite frontend under Bun  |
-| `bun run dev:api`, `bun run dev:web` | One service only                                    |
-| `bun run build`                      | Builds the API and the web app                      |
-| `bun run check`                      | Checks the architecture, then typechecks workspaces |
-| `bun run arch`                       | Runs dependency-cruiser rules on the backend        |
-| `bun run arch:graph`                 | Prints the dependency graph (mermaid)               |
-| `bun run agents:check`               | Validates `.opencode/agents` definitions            |
-| `bun run lint`                       | Runs Biome lint and formatting checks               |
-| `bun run format`                     | Applies Biome formatting and safe fixes             |
-| `bun run test`                       | Runs tests in `apps/` and `packages/`               |
-| `bun run db:up`, `bun run db:down`   | Start or stop PostgreSQL                            |
-| `bun run db:generate`                | Generates Prisma Client and Prismabox models        |
-| `bun run db:migrate`                 | `prisma migrate dev`                                |
-| `bun run db:seed`                    | Seed entry point, currently a stub                  |
-| `bun run db:studio`                  | Prisma Studio                                       |
+| Command                                  | Effect                                                 |
+| ---------------------------------------- | ------------------------------------------------------ |
+| `bun run dev`                            | API in watch mode plus the Vite frontend under Bun     |
+| `bun run dev:api`, `bun run dev:web`     | One service only                                       |
+| `bun run build`                          | Builds the API and the web app                         |
+| `bun run check`                          | Checks the architecture, then typechecks workspaces    |
+| `bun run arch`                           | Runs dependency-cruiser rules on the backend           |
+| `bun run arch:graph`                     | Prints the dependency graph (mermaid)                  |
+| `bun run agents:check`                   | Validates `.opencode/agents` definitions               |
+| `bun run lint`                           | Runs Biome lint and formatting checks                  |
+| `bun run format`                         | Applies Biome formatting and safe fixes                |
+| `bun run test`                           | Runs tests in `apps/` and `packages/`                  |
+| `bun run db:up`, `bun run db:down`       | Start or stop PostgreSQL from `docker-compose.dev.yml` |
+| `bun run stack:up`, `bun run stack:down` | Start or stop the full container stack                 |
+| `bun run stack:caddy`                    | Start the stack behind the optional Caddy overlay      |
+| `bun run db:generate`                    | Generates Prisma Client and Prismabox models           |
+| `bun run db:migrate`                     | `prisma migrate dev`                                   |
+| `bun run db:seed`                        | Seed entry point, currently a stub                     |
+| `bun run db:studio`                      | Prisma Studio                                          |
 
 ## Verify
 
@@ -55,15 +57,15 @@ bun run test
 bun run build
 ```
 
-GitHub Actions runs the same commands plus the two `docker build` checks; see [CI/CD](../operations/ci-cd.md). `db:up` and `db:down` only target PostgreSQL — use the Docker alternative below for the full stack.
+GitHub Actions runs the same commands plus the two `docker build` checks; see [CI/CD](../operations/ci-cd.md). `db:up` and `db:down` only target PostgreSQL via the dev Compose file — use `stack:up` for the full stack.
 
 ## Docker alternative
 
-The whole stack can run in containers instead of the local Bun processes:
+The whole stack can run in containers instead of the local Bun processes. This uses `docker-compose.yml` (PostgreSQL, migrations, API and web), not the dev-only file:
 
 ```bash
-docker compose up --build
-docker compose down
+bun run stack:up
+bun run stack:down
 ```
 
 - API: `http://localhost:3000/health`

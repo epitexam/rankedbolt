@@ -1,7 +1,6 @@
 # Optional overlay: expose the stack through Caddy on a single origin.
 # Usage:
-#   DOMAIN=example.com docker compose \
-#     -f docker-compose.yml -f docker-compose.caddy.yml up --build
+#   DOMAIN=example.com bun run stack:caddy
 #
 # Without this file the default ports (3000/4173) stay published and the web
 # app calls the API directly through PUBLIC_API_URL.

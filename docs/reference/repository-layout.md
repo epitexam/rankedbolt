@@ -23,7 +23,8 @@
 ├── opencode.jsonc                # Context7 MCP server for current library docs
 ├── Dockerfile                   # Multi-stage: deps, build, migrate, api, web
 ├── .dockerignore
-├── docker-compose.yml           # PostgreSQL, migrate, api and web services
+├── docker-compose.dev.yml       # Dev context: PostgreSQL only
+├── docker-compose.yml           # Full stack: PostgreSQL, migrate, api and web
 ├── docker-compose.caddy.yml     # Optional overlay: Caddy on a single origin
 ├── .env.example                 # Root template, copied into apps/api/.env
 ├── apps/
@@ -70,4 +71,4 @@
 - `simple-git-hooks` is configured in `package.json` (`pre-commit`: `arch` + `lint`) and installed by the `prepare` script; there is no separate hook directory.
 - Generated Prisma and Prismabox files live under `packages/api-contract/src/generated` and are not tracked. The schema and CLI stay in `apps/api/prisma`.
 - Dependencies go from apps to packages: `api` and `api-client` both depend on `api-contract`, and `web` depends on `api-client`.
-- `docker-compose.yml` runs PostgreSQL, a one-shot `migrate` service, the API and the web app; `docker-compose.caddy.yml` is an optional overlay that puts Caddy in front of them. `db:up`/`db:down` target only PostgreSQL.
+- `docker-compose.dev.yml` contains only PostgreSQL for `bun run db:up`/`db:down` and uses project `rankedbolt-dev`; `docker-compose.yml` is the full-stack context (`stack:up`/`stack:down`); `docker-compose.caddy.yml` is an optional overlay. Both PostgreSQL definitions share the named volume, so the data is the same, but both publish port 5433 and are alternative contexts, not concurrent services.
