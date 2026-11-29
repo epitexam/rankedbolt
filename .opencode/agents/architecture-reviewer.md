@@ -18,6 +18,8 @@ Read these files first: the root `AGENTS.md`, `packages/api-contract/AGENTS.md`,
 
 Review the current changes for violations. Do not modify files, do not run shell commands, and do not claim a CI result.
 
+Check the modular monolith invariants as named rules: every bounded context appears in `docs/architecture/context-map.md`, no context starts a server or calls `listen()`, a context publishes only DTOs from `index.ts`, and cross-context access goes through `index.ts` or a published contract — never HTTP, a queue or a private database.
+
 Return exactly this shape:
 
 ```text
