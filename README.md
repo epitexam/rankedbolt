@@ -35,6 +35,7 @@ This README is the entry point. All detail lives in a self-contained documentati
 ## Quick start
 
 ```bash
+cp .env.example .env
 cp .env.example apps/api/.env
 bun install
 bun run db:up
@@ -44,7 +45,7 @@ bun run dev
 
 The API answers at `http://localhost:3000/health`; the web app runs on port 5173. `bun run db:up` starts only PostgreSQL from `docker-compose.dev.yml`, on host port 5433 because 5432 was already in use. Adjust that file and the connection string if you need the default port.
 
-> **Note** - The `.env` file lives in `apps/api`: Bun loads it from the workspace's current directory. See [Configuration](docs/reference/configuration.md).
+> **Note** - Two local env files are used: root `.env` for Compose and `bun run` scripts, `apps/api/.env` when the API runs from its workspace. Keep them in sync. See [Configuration](docs/reference/configuration.md).
 
 ## Deployment
 

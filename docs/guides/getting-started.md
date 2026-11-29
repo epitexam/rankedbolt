@@ -10,7 +10,8 @@
 ## Setup
 
 ```bash
-cp .env.example apps/api/.env
+cp .env.example .env          # Compose interpolation and bun run scripts
+cp .env.example apps/api/.env # API runtime when launched from its workspace
 bun install
 bun run db:up
 bun run db:generate
@@ -21,7 +22,7 @@ bun run dev
 - Auth: `http://localhost:3000/api/auth/*`
 - Web: `http://localhost:5173`
 
-The `.env` file lives in `apps/api` because Bun loads it from the workspace's current directory. The root `.env.example` contains the local database URL and the auth settings; generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32`. See [Configuration](../reference/configuration.md).
+Two local env files are used: the root `.env` for Compose interpolation and `bun run` scripts, and `apps/api/.env` when the API is started from its own workspace. Both come from `.env.example`; generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32` and keep both files in sync. See [Configuration](../reference/configuration.md).
 
 > **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains only PostgreSQL. It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
 
@@ -45,7 +46,7 @@ The `.env` file lives in `apps/api` because Bun loads it from the workspace's cu
 | `bun run db:generate`                    | Generates Prisma Client and Prismabox models           |
 | `bun run db:migrate`                     | `prisma migrate dev`                                   |
 | `bun run db:seed`                        | Seed entry point, currently a stub                     |
-| `bun run db:studio`                      | Prisma Studio                                          |
+| `bun run db:studio`                      | Prisma Studio at `http://localhost:5555`               |
 
 ## Verify
 

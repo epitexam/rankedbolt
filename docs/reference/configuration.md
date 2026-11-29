@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md) - [Deployment](../operations/deployment.md) - [Database](../operations/database.md)
 
-Configuration is split by workspace. Bun loads `.env` from the workspace's current directory, which is why the API's variables live in `apps/api/.env` rather than at the repository root.
+Configuration uses two local files, both ignored by Git and both copied from `.env.example`. The root `.env` supplies Compose interpolation and `bun run` scripts; `apps/api/.env` supplies the API when it is started from its own workspace. Keep their values in sync.
 
 ## Local development
 
