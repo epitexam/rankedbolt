@@ -24,13 +24,16 @@ Root `.env.example`, copied to `apps/api/.env`:
 | `DATABASE_URL`       | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433        |
 | `BETTER_AUTH_SECRET` | `api` service                | Must be supplied from the host environment                            |
 | `BETTER_AUTH_URL`    | `api` service                | Public base URL of the API                                            |
-| `WEB_ORIGIN`         | `api` service                | Explicit CORS origin for credentialed requests                        |
+| `WEB_ORIGIN`         | `api` service                | Required; CORS origin and Better Auth trusted origin                  |
+| `TRUSTED_PROXIES`    | `api` service                | IPs/CIDRs allowed to set forwarded headers for rate limiting          |
 | `PUBLIC_API_URL`     | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000` |
 | `PORT`               | `api` and `web` services     | 3000 and 4173 respectively                                            |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`: it is fixed at build time and changing it requires rebuilding the web image. Docker builds select `adapter-bun` with `DEPLOY_TARGET=docker` inside the Dockerfile.
 
-`WEB_ORIGIN` is used twice: by the CORS plugin with `credentials: true`, and by Better Auth's `trustedOrigins` so browser requests with an `Origin` header (notably `sign-out`) are not rejected as CSRF.
+`WEB_ORIGIN` is used twice: by the CORS plugin with `credentials: true`, and by Better Auth's `trustedOrigins` so browser requests with an `Origin` header (notably `sign-out`) are not rejected as CSRF. It is required — there is no localhost fallback in production.
+
+`TRUSTED_PROXIES` is a comma-separated list of IPs or CIDR ranges. Better Auth reads `X-Forwarded-For` from those proxies to apply per-client rate limits; clients must not be able to forge that header.
 
 `docker-compose.dev.yml` has only the `postgres` service, so none of these auth variables are needed for `bun run db:up`. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
 

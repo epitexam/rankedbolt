@@ -27,6 +27,7 @@ Key details:
 - The database is reached at `postgres:5432` inside the Compose network. Host port 5433 is only for direct local access from the machine.
 - `PUBLIC_API_URL` is a **build argument** for the web image: it is a static `PUBLIC_*` variable and is baked into the bundle. Pass a browser-reachable URL (`http://localhost:3000` in local Compose, the public API URL in production) — a Docker service name such as `api:3000` would not resolve in the browser.
 - The `api` service waits for `migrate` to complete successfully, then exposes a `/health` healthcheck.
+- Better Auth rate limiting is stored in the `rateLimit` table (created by the `auth-hardening` migration), with tighter limits on `/sign-in/email` and `/sign-up/email`.
 - Authentication requires `BETTER_AUTH_SECRET` (supplied from the host environment), `BETTER_AUTH_URL` and `WEB_ORIGIN`. The CORS plugin uses `WEB_ORIGIN` explicitly with `credentials: true` so the web app can send cookies.
 - The Caddy overlay keeps `/api/auth/*` intact: Better Auth owns that path. Other `/api/*` requests still have the prefix stripped.
 - `apps/api/prisma/migrations/20261128000000_init` is the committed baseline; it contains no models yet, but gives `migrate deploy` a real migration history.

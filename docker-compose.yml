@@ -34,7 +34,8 @@ services:
       DATABASE_URL: postgresql://rankedbolt:rankedbolt@postgres:5432/rankedbolt?schema=public
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in your environment}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
-      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      WEB_ORIGIN: ${WEB_ORIGIN:?set WEB_ORIGIN in your environment}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12,10.0.0.0/8,192.168.0.0/16}
       PORT: 3000
     ports:
       - "3000:3000"
