@@ -38,7 +38,27 @@
 │   │   ├── vercel.json
 │   │   └── .env                 # Local secrets, not versioned
 │   └── web/
-│       ├── src/env.ts           # Static PUBLIC_API_URL declaration
+│       ├── src/
+│       │   ├── app.html         # Google Fonts links and SvelteKit head/body
+│       │   ├── hooks.server.ts  # Session check; redirects to /login outside /login and /register
+│       │   ├── env.ts           # Static PUBLIC_API_URL declaration
+│       │   ├── routes/
+│       │   │   ├── +layout.svelte      # Loads theme.css and the favicon
+│       │   │   ├── +error.svelte       # Error page
+│       │   │   ├── (app)/
+│       │   │   │   ├── +layout.svelte  # Authenticated shell with AppNavbar
+│       │   │   │   └── +page.svelte    # Health status, requires a session
+│       │   │   ├── login/+page.svelte     # Public sign-in
+│       │   │   └── register/+page.svelte  # Public sign-up
+│       │   └── lib/
+│       │       ├── auth-client.ts    # Better Auth Svelte client
+│       │       ├── styles/theme.css  # Shared design tokens
+│       │       ├── assets/favicon.svg
+│       │       ├── components/
+│       │       │   ├── atoms/       # Button, Input, Icon and other primitives
+│       │       │   ├── molecules/   # FormField, PasswordField, NavLink, BrandHeader
+│       │       │   └── organisms/   # LoginForm, RegisterForm, AppNavbar
+│       │       └── templates/       # AuthTemplate page template
 │       ├── vite.config.ts       # adapter-vercel or adapter-bun (DEPLOY_TARGET)
 │       ├── .env.example
 │       └── vercel.json
@@ -66,6 +86,7 @@
 ## Reading the tree
 
 - `packages/api-contract/src/app.ts` never calls `listen`; `apps/api/src/app.ts` re-exports it for Vercel's entrypoint detection while `main.ts` runs it as a local server.
+- `apps/web/src/hooks.server.ts` protects every route except `/login` and `/register`; `(app)` is the authenticated route group. The API owns authentication; the web app only forwards cookies to it.
 - Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core.
 - `bun run arch` and the architecture tests enforce those layers; `bun run check` runs the arch check first and CI requires it.
 - `simple-git-hooks` is configured in `package.json` (`pre-commit`: `arch` + `lint`) and installed by the `prepare` script; there is no separate hook directory.

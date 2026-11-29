@@ -62,6 +62,10 @@ See [Database](../operations/database.md) for the local PostgreSQL setup.
 - SvelteKit uses `@sveltejs/adapter-vercel` with the `bun1.x` runtime by default; `DEPLOY_TARGET=docker` selects `@sveltejs/adapter-bun` for the container build. The choice lives in `apps/web/vite.config.ts`, as required by SvelteKit 3.
 - API calls go through `packages/api-client`, typed from `App`.
 - In development the API listens on port 3000 and the web app on port 5173. There is no Vite proxy by default: the browser uses `PUBLIC_API_URL`, which defaults to `http://localhost:3000`.
+- The web app has public email login and register pages at `/login` and `/register`. `apps/web/src/lib/auth-client.ts` is the Better Auth Svelte client; the API owns the auth instance and the session cookie.
+- `apps/web/src/hooks.server.ts` requires a Better Auth session on every route except `/login` and `/register`. It forwards the browser's cookies to `${PUBLIC_API_URL}/api/auth/get-session` and redirects anonymous requests to `/login?next=…`.
+- Authenticated routes live in the `(app)` route group and share `AppNavbar`; `src/routes/+error.svelte` renders errors. Shared styles live in `src/lib/styles/theme.css`.
+- UI components follow Atomic Design under `src/lib/components/atoms`, `molecules` and `organisms`; reusable page templates live in `src/lib/templates`. Import them through `#lib`, not `$lib`.
 
 `PUBLIC_API_URL` is declared static in `apps/web/src/env.ts`, so it is frozen at build time. Changing it requires rebuilding the frontend. See [Configuration](../reference/configuration.md).
 

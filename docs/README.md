@@ -2,7 +2,7 @@
 
 [Back to README](../README.md)
 
-This directory is a self-contained documentation set for rankedbolt. It describes the current skeleton, the conventions to follow when the business logic arrives, and how to deploy it with Docker or Vercel.
+This directory is a self-contained documentation set for rankedbolt. It describes the current skeleton, the frontend authentication and UI conventions, the conventions to follow when the business logic arrives, and how to deploy it with Docker or Vercel.
 
 ## Start here
 
