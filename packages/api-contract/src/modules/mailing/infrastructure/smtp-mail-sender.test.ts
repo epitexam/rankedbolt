@@ -25,12 +25,14 @@ describe("SmtpMailSender", () => {
     );
 
     expect(await sender.send(message)).toEqual({ ok: true });
-    expect(seen).toEqual({
+    expect(seen).toMatchObject({
       from: "RANKED-BOLT <no-reply@ranked-bolt.local>",
       to: "user@example.com",
       subject: "Reset your password",
       text: "https://example.com/reset?token=SECRET",
     });
+    expect(seen?.html).toContain("Réinitialisez votre mot de passe");
+    expect(seen?.html).toContain("https://example.com/reset?token=SECRET");
   });
 
   it("propagates a transport failure to the edge logger", async () => {
