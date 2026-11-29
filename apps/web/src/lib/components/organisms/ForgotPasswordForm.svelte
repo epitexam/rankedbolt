@@ -1,0 +1,72 @@
+<script lang="ts">
+  import ActionLink from "../atoms/ActionLink.svelte";
+  import Button from "../atoms/Button.svelte";
+  import Diagnostic from "../atoms/Diagnostic.svelte";
+  import Icon from "../atoms/Icon.svelte";
+  import FormField from "../molecules/FormField.svelte";
+
+  let {
+    busy = false,
+    message = "",
+    messageKind = "info",
+    onsubmit,
+  }: {
+    busy?: boolean;
+    message?: string;
+    messageKind?: "info" | "error";
+    onsubmit: (email: string) => Promise<void>;
+  } = $props();
+
+  let email = $state("");
+
+  async function submit(event: SubmitEvent) {
+    event.preventDefault();
+    await onsubmit(email);
+  }
+</script>
+
+<form class="form-frame" onsubmit={submit}>
+  {#if message}
+    <Diagnostic {message} kind={messageKind} />
+  {/if}
+
+  <FormField
+    id="forgot-email"
+    label="EMAIL DU COMPTE"
+    hint="COMPTE"
+    type="email"
+    placeholder="utilisateur@ranked-bolt.io"
+    icon="mail"
+    autocomplete="email"
+    required
+    bind:value={email}
+  />
+
+  <Button type="submit" disabled={busy}>
+    <span>{busy ? "[ENVOI...]" : "[ENVOYER LE LIEN]"}</span>
+    <Icon name="arrow-right" />
+  </Button>
+
+  <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+</form>
+
+<style>
+  .form-frame {
+    border: 1px dashed var(--outline-variant);
+    background: var(--surface-container);
+    padding: 1.75rem;
+    text-align: left;
+  }
+
+  @media (max-width: 1023px) {
+    .form-frame {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .form-frame {
+      padding: 1rem;
+    }
+  }
+</style>

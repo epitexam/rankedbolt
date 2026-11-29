@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { page } from "$app/state";
   import RegisterForm from "#lib/components/organisms/RegisterForm.svelte";
   import AuthTemplate from "#lib/templates/AuthTemplate.svelte";
   import { authClient } from "#lib/auth-client.js";
@@ -27,6 +28,7 @@
       name: data.name,
       email: data.email,
       password: data.password,
+      callbackURL: page.url.origin,
     });
     busy = false;
 
