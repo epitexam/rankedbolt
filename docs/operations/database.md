@@ -27,12 +27,12 @@ The Prisma schema contains no datasource URL. `apps/api/prisma.config.ts` reads 
 
 ## Commands
 
-| Command               | Effect                                                                         |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `bun run db:generate` | Generates the Prisma client and Prismabox models into `apps/api/src/generated` |
-| `bun run db:migrate`  | Creates and applies a development migration                                    |
-| `bun run db:seed`     | Runs the seed entry point, currently a stub                                    |
-| `bun run db:studio`   | Opens Prisma Studio                                                            |
+| Command               | Effect                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `bun run db:generate` | Generates the Prisma client and Prismabox models into `packages/api-contract/src/generated` |
+| `bun run db:migrate`  | Creates and applies a development migration                                                 |
+| `bun run db:seed`     | Runs the seed entry point, currently a stub                                                 |
+| `bun run db:studio`   | Opens Prisma Studio                                                                         |
 
 Generated files are gitignored. On a fresh clone, run `bun run db:generate` before `bun run check`; CI does the same.
 

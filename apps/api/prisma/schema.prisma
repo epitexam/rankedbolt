@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../../../packages/api-contract/src/generated/prisma"
 }
 
 generator prismabox {
@@ -8,7 +8,7 @@ generator prismabox {
   typeboxImportDependencyName = "elysia"
   typeboxImportVariableName   = "t"
   inputModel                  = true
-  output                      = "../src/generated/prismabox"
+  output                      = "../../../packages/api-contract/src/generated/prismabox"
 }
 
 datasource db {

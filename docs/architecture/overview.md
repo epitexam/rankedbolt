@@ -52,7 +52,7 @@ Rules are executable: `bun run arch` checks the import graph with dependency-cru
 ## Prisma 7
 
 - The schema lives in `apps/api/prisma/schema.prisma` and contains no datasource URL. `apps/api/prisma.config.ts` holds the configuration, and applications use `PrismaPg` when they need a database.
-- Generated files live under `apps/api/src/generated` and are ignored by Git. Run `bun run db:generate` before a typecheck on a fresh clone; CI does the same.
+- Generated files live under `packages/api-contract/src/generated` and are ignored by Git, so infrastructure adapters can import them without a package depending on an app. The schema stays in `apps/api/prisma`. Run `bun run db:generate` before a typecheck on a fresh clone; CI does the same.
 - A schema with no model is accepted by Prisma 7.10, which is why the skeleton generates successfully.
 
 See [Database](../operations/database.md) for the local PostgreSQL setup.
