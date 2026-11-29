@@ -17,9 +17,10 @@ Dependencies always flow from `apps/*` to `packages/*`. The API contract package
 
 ## Backend
 
-- The API is a modular monolith: one folder per bounded context under `packages/api-contract/src/modules/`.
-- Each module follows clean architecture internally; the module layout is the template to follow when the business logic arrives.
-- `packages/api-contract/src/app.ts` is the composition root: it assembles modules and exports the `App` type.
+- The API is a modular monolith: **one deployable process**, not one service per module. `packages/api-contract/src/app.ts` is the composition root; it mounts the module surfaces and exports the `App` type. No bounded context starts a server or calls `listen()`.
+- One folder per bounded context under `packages/api-contract/src/modules/`. Each context follows clean architecture internally and exposes exactly one `index.ts`; other contexts import only that surface.
+- Contexts integrate **in memory** through `index.ts` or published contracts — never HTTP, a queue or a separate database. A published contract is a DTO defined in `interface/` and exported from `index.ts`; domain entities, value objects and application ports never cross the context boundary.
+- `identity/` publishes `AuthenticatedPrincipal` from `interface/identity-contract.ts` and mounts Better Auth under `/api/auth/*` from `interface/identity.controller.ts`. Its domain `Principal` and application `AuthProvider` port stay inside the context.
 - `apps/api/src/app.ts` re-exports that app because Vercel detects Elysia through a `src/app.ts` entry point; `apps/api/src/main.ts` only starts the server with `listen`, which Vercel does not support.
 - The Eden client imports only the `App` type, never a server entry point.
 
@@ -39,7 +40,7 @@ The backend applies Clean Architecture and DDD literally. Every bounded context 
 | `interface/`      | application and Elysia         | business rules, Prisma, Prismabox, pg              |
 | `index.ts`        | all layers (composition point) | —                                                  |
 
-`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port. Better Auth is an external system: its instance, Prisma adapter and `AuthProvider` implementation live in `identity/infrastructure/`, and its handler is mounted under `/api/auth/*` as the context's public surface. That adapter is an anti-corruption layer: it translates external session types into `Principal` and contains no business rules.
+`health/` is the golden source (value object, port, use case, adapter, controller, tests). `identity/` owns the domain `Principal` and the `AuthProvider` port, both kept inside the context. Better Auth is an external system: its instance, Prisma adapter and `AuthProvider` implementation live in `identity/infrastructure/`; `identity/interface/` mounts its handler under `/api/auth/*` and publishes `AuthenticatedPrincipal`, a DTO mapped from `Principal` by `identity-presenter.ts`. That adapter is an anti-corruption layer: it translates external session types into `Principal` and contains no business rules.
 
 DDD tactics follow the same dependency rule: entities have identity and private state, value objects are immutable without identity, an aggregate root is the only way to modify its children and guards invariants, repository interfaces are declared in `domain/` and implemented in `infrastructure/`, and domain events express side effects of domain changes. Use cases orchestrate one business action; business rules stay in the domain.
 
@@ -47,7 +48,7 @@ Domain entities and value objects never cross the context boundary: `interface/`
 
 Errors follow the layers: the domain throws on invariant violations, the application returns typed results for expected business failures, and `interface/` maps results and exceptions to HTTP status codes in one place. Infrastructure failures propagate and are logged at the edge.
 
-Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests, and `bun run check` runs the arch check before TypeScript. The `quality` job must be configured as a required check on `main` through GitHub branch protection (manual setup). Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
+Rules are executable: `bun run arch` checks the import graph with dependency-cruiser (`.dependency-cruiser.cjs`), `bun test` runs the architecture tests — including modular monolith invariants (every context in the map, no server startup in a module, no internal type re-export from `index.ts`) — and `bun run check` runs the arch check before TypeScript. The `quality` job must be configured as a required check on `main` through GitHub branch protection (manual setup). Agent rules live in `AGENTS.md` and `packages/api-contract/AGENTS.md`.
 
 ## Prisma 7
 

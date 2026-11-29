@@ -6,6 +6,8 @@ Instructions for coding agents working on rankedbolt. Human-facing documentation
 
 Bun monorepo. `apps/*` are deployables, `packages/*` are libraries. The Elysia application and every business module live in `packages/api-contract`; `apps/api` only boots it and owns the Prisma schema. Dependencies flow from apps to packages, never the reverse.
 
+The API is a **modular monolith**: one deployable, one bounded context per folder under `packages/api-contract/src/modules/`, each exposing only `index.ts`. Contexts integrate in memory; `docs/architecture/overview.md` records the rules.
+
 ## Architecture is strict
 
 The backend follows Clean Architecture and DDD **to the letter**. Read [`packages/api-contract/AGENTS.md`](packages/api-contract/AGENTS.md) before changing backend code, and use `packages/api-contract/src/modules/health/` as the golden source.

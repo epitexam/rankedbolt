@@ -2,6 +2,10 @@
 
 This package owns the Elysia application. The dependency rule is absolute: dependencies point inward.
 
+## Modular monolith
+
+The API is one deployable process. Each bounded context is a folder under `src/modules/` with its own layers and one `index.ts` surface; the composition root in `src/app.ts` mounts those surfaces. Contexts integrate **in memory** through `index.ts` or published contracts — never through HTTP, a queue or a separate database. A context publishes DTOs from `interface/`; it never re-exports a domain entity, value object or application port. A module never starts a server or calls `listen()`. Every context and relationship is recorded in [`docs/architecture/context-map.md`](../../docs/architecture/context-map.md).
+
 ## Strategic first
 
 Classify a new bounded context as **core**, **supporting** or **generic** before choosing tactical patterns. Reserve full tactical DDD for core contexts with complex rules; simpler contexts may use a thinner model. Each context owns its ubiquitous language: the same word can mean something different elsewhere. Record every relationship between contexts in [`docs/architecture/context-map.md`](../../docs/architecture/context-map.md).
@@ -28,7 +32,7 @@ Classify a new bounded context as **core**, **supporting** or **generic** before
 
 ## Boundaries
 
-- Domain entities and value objects **never cross the context boundary**. `interface/` maps them to DTOs; `application/` returns command/query results, never ORM, framework or domain-internal types.
+- Domain entities and value objects **never cross the context boundary**. `interface/` maps them to DTOs; `application/` returns command/query results, never ORM, framework or domain-internal types. Published contracts live in `interface/` and are exported from `index.ts`.
 - Persistence and auth types are translated at the adapter boundary in **both directions**.
 - This mapping is a review rule: dependency-cruiser checks imports, not the shape of returned values.
 
@@ -62,9 +66,11 @@ new Elysia().post("/orders", ({ body }) => createOrder.execute(toCommand(body)))
 3. Map external types to domain types at the adapter boundary. No `Prisma*`, `BetterAuth*` or Elysia schema type may appear in `domain/` or `application/`.
 4. Wire dependencies in the context's `index.ts` or in the application composition root (`apps/api/src/app.ts`). No service locator or global singleton in inner layers.
 5. Import another context only through its `index.ts`. Deep imports into its layers are forbidden.
-6. Better Auth is an edge adapter: `identity/infrastructure/` implements `AuthProvider`, `interface/` mounts the handler, and `domain/Principal` is the only identity type the core knows.
+6. Better Auth is an edge adapter: `identity/infrastructure/` implements `AuthProvider`, `identity/interface/` mounts the handler and publishes the `AuthenticatedPrincipal` DTO, and `domain/Principal` stays inside the identity context.
 7. Keep generated Prisma/Prismabox files out of your imports unless you are in an adapter.
 8. Add one test per use case, adapter and controller, plus the architecture tests.
+9. Publish only DTOs from `index.ts`: never re-export a type from `domain/` or `application/`.
+10. Mount module plugins in `src/app.ts`; a bounded context never starts a server or calls `listen()`.
 
 ## Verify
 

@@ -70,7 +70,7 @@
 │   │       ├── architecture.test.ts  # Invariants beyond the import graph
 │   │       └── modules/
 │   │           ├── health/      # Golden source: domain/application/infrastructure/interface
-│   │           └── identity/    # Principal, AuthProvider port and Better Auth ACL
+│   │           └── identity/    # Principal, AuthProvider port, Better Auth ACL and published DTO
 │   └── api-client/              # Eden client typed from App
 ├── deploy/                      # Optional Caddy overlay assets
 │   ├── Caddyfile                # Same-origin /api routing
@@ -87,7 +87,8 @@
 
 - `packages/api-contract/src/app.ts` never calls `listen`; `apps/api/src/app.ts` re-exports it for Vercel's entrypoint detection while `main.ts` runs it as a local server.
 - `apps/web/src/hooks.server.ts` protects every route except `/login` and `/register`; `(app)` is the authenticated route group. The API owns authentication; the web app only forwards cookies to it.
-- Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core.
+- The API is a modular monolith: one deployable, one folder per bounded context under `packages/api-contract/src/modules/`, each exposing only `index.ts`.
+- Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core. `identity/interface/` publishes the `AuthenticatedPrincipal` DTO; the domain `Principal` stays inside the context.
 - `bun run arch` and the architecture tests enforce those layers; `bun run check` runs the arch check first and CI requires it.
 - `simple-git-hooks` is configured in `package.json` (`pre-commit`: `arch` + `lint`) and installed by the `prepare` script; there is no separate hook directory.
 - Generated Prisma and Prismabox files live under `packages/api-contract/src/generated` and are not tracked. The schema and CLI stay in `apps/api/prisma`.
