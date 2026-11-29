@@ -17,7 +17,10 @@ const trustedProxies = (process.env.TRUSTED_PROXIES ?? "172.16.0.0/12,10.0.0.0/8
   .map((value) => value.trim())
   .filter(Boolean);
 
-const mailCallbacks = createMailCallbacks(sendMail);
+const mailCallbacks = createMailCallbacks(sendMail, webOrigin);
+
+// Dev-only gate: production stays fail-closed until a real provider is verified.
+const requireEmailVerification = process.env.REQUIRE_EMAIL_VERIFICATION === "true";
 
 /**
  * Better Auth instance. It stays inside the identity infrastructure layer:
@@ -34,13 +37,19 @@ export const auth = betterAuth({
   emailVerification: {
     expiresIn: 900,
     sendOnSignUp: true,
+    sendOnSignIn: requireEmailVerification,
+    autoSignInAfterVerification: true,
     sendVerificationEmail: mailCallbacks.sendVerificationEmail,
+    afterEmailVerification: async (_user: { email: string }, _request?: Request) => {
+      console.info("[identity] email verified");
+    },
   },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 12,
     maxPasswordLength: 128,
     autoSignIn: false,
+    requireEmailVerification,
     resetPasswordTokenExpiresIn: 900,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: mailCallbacks.sendResetPassword,

@@ -4,6 +4,8 @@ import { describe, expect, it } from "bun:test";
 process.env.DATABASE_URL ??= "postgresql://unused:unused@localhost:5432/unused?schema=public";
 process.env.BETTER_AUTH_URL ??= "http://localhost:3000";
 process.env.WEB_ORIGIN ??= "http://localhost:5173";
+// The default-off gate must not depend on the developer's local .env.
+delete process.env.REQUIRE_EMAIL_VERIFICATION;
 
 const { auth } = await import("./auth");
 
@@ -23,16 +25,36 @@ describe("Better Auth instance", () => {
     expect(auth.options.verification?.storeIdentifier).toBe("hashed");
   });
 
-  it("wires fire-and-forget mail callbacks without requiring verification yet", () => {
+  it("wires mail callbacks with verification off by default", () => {
     expect(typeof auth.options.emailVerification?.sendVerificationEmail).toBe("function");
     expect(typeof auth.options.emailAndPassword?.sendResetPassword).toBe("function");
     expect(auth.options.emailVerification?.expiresIn).toBe(900);
     expect(auth.options.emailVerification?.sendOnSignUp).toBe(true);
-    const options = auth.options as Record<string, unknown>;
-    const emailAndPassword = options.emailAndPassword as Record<string, unknown>;
+    expect(auth.options.emailVerification?.sendOnSignIn).toBe(false);
+    expect(auth.options.emailVerification?.autoSignInAfterVerification).toBe(true);
+    expect(typeof auth.options.emailVerification?.afterEmailVerification).toBe("function");
+    expect(auth.options.emailAndPassword?.requireEmailVerification).toBe(false);
+    expect((auth.options as Record<string, unknown>).socialProviders).toBeUndefined();
+  });
 
-    expect(emailAndPassword.requireEmailVerification).not.toBe(true);
-    expect(options.socialProviders).toBeUndefined();
+  it("logs verification without exposing user data", async () => {
+    const original = console.info;
+    const calls: unknown[][] = [];
+    console.info = (...args: unknown[]) => {
+      calls.push(args);
+    };
+
+    try {
+      await auth.options.emailVerification?.afterEmailVerification?.(
+        { id: "user-1", email: "secret@example.com" } as never,
+        {} as never,
+      );
+
+      expect(calls).toEqual([["[identity] email verified"]]);
+      expect(JSON.stringify(calls)).not.toContain("secret@example.com");
+    } finally {
+      console.info = original;
+    }
   });
 
   it("logs API errors at the edge without exposing them to the caller", () => {
@@ -43,7 +65,9 @@ describe("Better Auth instance", () => {
     };
 
     try {
-      auth.options.onAPIError?.onError?.(new Error("auth failed"));
+      (auth.options.onAPIError?.onError as ((error: unknown) => void) | undefined)?.(
+        new Error("auth failed"),
+      );
 
       expect(calls).toEqual([["[better-auth] API error", "auth failed"]]);
     } finally {
