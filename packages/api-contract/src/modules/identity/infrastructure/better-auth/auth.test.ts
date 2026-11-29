@@ -23,6 +23,18 @@ describe("Better Auth instance", () => {
     expect(auth.options.verification?.storeIdentifier).toBe("hashed");
   });
 
+  it("wires fire-and-forget mail callbacks without requiring verification yet", () => {
+    expect(typeof auth.options.emailVerification?.sendVerificationEmail).toBe("function");
+    expect(typeof auth.options.emailAndPassword?.sendResetPassword).toBe("function");
+    expect(auth.options.emailVerification?.expiresIn).toBe(900);
+    expect(auth.options.emailVerification?.sendOnSignUp).toBe(true);
+    const options = auth.options as Record<string, unknown>;
+    const emailAndPassword = options.emailAndPassword as Record<string, unknown>;
+
+    expect(emailAndPassword.requireEmailVerification).not.toBe(true);
+    expect(options.socialProviders).toBeUndefined();
+  });
+
   it("logs API errors at the edge without exposing them to the caller", () => {
     const original = console.error;
     const calls: unknown[][] = [];

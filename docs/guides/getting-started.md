@@ -26,6 +26,8 @@ Two local env files are used: the root `.env` for Compose interpolation and `bun
 
 > **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains only PostgreSQL. It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
 
+To inspect verification and reset links locally, start the optional Mailpit overlay with `bun run mail:up`, set `MAIL_PROVIDER=smtp`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM` in `apps/api/.env`, then open `http://127.0.0.1:8025`. Mailpit captures messages; it never delivers to real recipients. Use `bun run mail:down` to stop it.
+
 ## Commands
 
 | Command                                  | Effect                                                 |
@@ -41,6 +43,7 @@ Two local env files are used: the root `.env` for Compose interpolation and `bun
 | `bun run format`                         | Applies Biome formatting and safe fixes                |
 | `bun run test`                           | Runs tests in `apps/` and `packages/`                  |
 | `bun run db:up`, `bun run db:down`       | Start or stop PostgreSQL from `docker-compose.dev.yml` |
+| `bun run mail:up`, `bun run mail:down`   | Start or stop the local Mailpit SMTP sink              |
 | `bun run stack:up`, `bun run stack:down` | Start or stop the full container stack                 |
 | `bun run stack:caddy`                    | Start the stack behind the optional Caddy overlay      |
 | `bun run db:generate`                    | Generates Prisma Client and Prismabox models           |

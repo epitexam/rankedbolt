@@ -68,6 +68,8 @@ const buildDenies = [
   "*SKIP_SIMPLE_GIT_HOOKS*",
   "*core.hooksPath*",
   "git push --force*",
+  "git merge --ff-only*",
+  "git merge --ff*",
 ];
 
 const builderShellAllows = ["bun run arch*", "bun run check*", "bun test*", "bun run format*"];

@@ -2,12 +2,15 @@
 
 [Architecture overview](overview.md) - living document. Keep it small and current: update it when ownership, a contract or a dependency direction changes.
 
-| Context    | Subdomain type | Relationship      | Direction                   | Translation                                                                                                                                       |
-| ---------- | -------------- | ----------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `health`   | supporting     | standalone        | —                           | none                                                                                                                                              |
-| `identity` | generic        | Open Host Service | upstream for other contexts | ACL in `identity/infrastructure` for Better Auth; `AuthenticatedPrincipal` DTO published from `identity/interface`; ACL in consumers for identity |
+| Context    | Subdomain type | Relationship      | Direction                   | Translation                                                                                                                                                                      |
+| ---------- | -------------- | ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `health`   | supporting     | standalone        | —                           | none                                                                                                                                                                             |
+| `identity` | generic        | Open Host Service | upstream for other contexts | ACL in `identity/infrastructure` for Better Auth; `AuthenticatedPrincipal` DTO published from `identity/interface`; ACL in consumers for identity                                |
+| `mailing`  | generic        | Open Host Service | upstream for identity       | ACL in `identity/infrastructure` maps Better Auth args to `MailRequest`; `MailRequest`, `MailPurpose`, `MailDeliveryResult` and `sendMail` are published from `mailing/index.ts` |
 
 `identity` is also **downstream of an external system**: Better Auth owns `/api/auth/*` and its own persistence. The adapter in `identity/infrastructure/better-auth/` translates `session.user` into the domain `Principal`, so no auth library type enters `application/` or `domain/`.
+
+`identity` is **downstream of `mailing`** for transactional email: its Better Auth callbacks supply a recipient, a purpose and a link, without forwarding the separate token argument. The Better Auth link itself carries the one-time token and is passed as `link`; `mailing` never stores or logs it in production. `mailing` never sees identity's `Principal`. Delivery is fire-and-forget so Auth responses are not delayed.
 
 `health/` uses the full layered template as the golden source for agents, not because health is the core domain. Its classification is supporting.
 

@@ -23,7 +23,7 @@ Coding agents follow the rules in the root `AGENTS.md` and in `packages/api-cont
 4. **Review** — request `architecture-reviewer` and `test-guardian` reports.
 5. **Docs** — request `docs-advisor` if rules or documentation changed.
 6. **Verify** — run `bun run lint`, `bun run agents:check`, `bun run check`, `bun run test`, `bun run build`; report only actual output. `agents:check` protects the agent definitions from silent drift, such as a formatter altering a shell deny pattern.
-7. **Merge** — a human merges after the required `quality` job is green.
+7. **Merge** — follow the merge protocol in `AGENTS.md`: clean tree, green pipeline and reviews, explicit human approval of the exact merge, then `git merge --no-ff`. Rerun the full pipeline on the merge result before pushing. A human may still merge manually.
 
 ## Example prompts
 

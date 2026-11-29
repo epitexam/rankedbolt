@@ -37,6 +37,7 @@ services:
       BETTER_AUTH_SECRETS: ${BETTER_AUTH_SECRETS:-}
       WEB_ORIGIN: ${WEB_ORIGIN:?set WEB_ORIGIN in your environment}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12,10.0.0.0/8,192.168.0.0/16}
+      MAIL_PROVIDER: ${MAIL_PROVIDER:-}
       PORT: 3000
     ports:
       - "3000:3000"

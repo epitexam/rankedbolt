@@ -8,27 +8,35 @@ Configuration uses two local files, both ignored by Git and both copied from `.e
 
 Root `.env.example`, copied to `apps/api/.env`:
 
-| Variable             | Example                                                                      | Purpose                                                 |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                             |
-| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters) |
-| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                              |
-| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials           |
+| Variable             | Example                                                                      | Purpose                                                                         |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
+| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
+| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
+| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                                   |
+| `MAIL_PROVIDER`      | `console`                                                                    | Optional; `console` logs links, `smtp` uses local Mailpit, unset skips delivery |
+| `SMTP_HOST`          | `127.0.0.1`                                                                  | Required when `MAIL_PROVIDER=smtp`                                              |
+| `SMTP_PORT`          | `1025`                                                                       | Mailpit SMTP port when `MAIL_PROVIDER=smtp`                                     |
+| `MAIL_FROM`          | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
 
 `apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
 ## Docker Compose
 
-| Variable              | Where                        | Notes                                                                 |
-| --------------------- | ---------------------------- | --------------------------------------------------------------------- |
-| `DATABASE_URL`        | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433        |
-| `BETTER_AUTH_SECRET`  | `api` service                | Must be supplied from the host environment                            |
-| `BETTER_AUTH_URL`     | `api` service                | Required; public base URL of the API, HTTPS in production             |
-| `BETTER_AUTH_SECRETS` | `api` service                | Optional; versioned secrets used only during a rotation               |
-| `WEB_ORIGIN`          | `api` service                | Required; CORS origin and Better Auth trusted origin                  |
-| `TRUSTED_PROXIES`     | `api` service                | IPs/CIDRs allowed to set forwarded headers for rate limiting          |
-| `PUBLIC_API_URL`      | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000` |
-| `PORT`                | `api` and `web` services     | 3000 and 4173 respectively                                            |
+| Variable              | Where                        | Notes                                                                         |
+| --------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| `DATABASE_URL`        | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433                |
+| `BETTER_AUTH_SECRET`  | `api` service                | Must be supplied from the host environment                                    |
+| `BETTER_AUTH_URL`     | `api` service                | Required; public base URL of the API, HTTPS in production                     |
+| `BETTER_AUTH_SECRETS` | `api` service                | Optional; versioned secrets used only during a rotation                       |
+| `WEB_ORIGIN`          | `api` service                | Required; CORS origin and Better Auth trusted origin                          |
+| `TRUSTED_PROXIES`     | `api` service                | IPs/CIDRs allowed to set forwarded headers for rate limiting                  |
+| `MAIL_PROVIDER`       | `api` service                | Optional; `console` logs links, `smtp` uses local Mailpit, unset fails closed |
+| `SMTP_HOST`           | host when using Mailpit      | SMTP host for `MAIL_PROVIDER=smtp`                                            |
+| `SMTP_PORT`           | host when using Mailpit      | Defaults to `1025`                                                            |
+| `MAIL_FROM`           | host when using Mailpit      | Sender address for `MAIL_PROVIDER=smtp`                                       |
+| `PUBLIC_API_URL`      | Web image **build arg**      | Must be reachable by the browser; defaults to `http://localhost:3000`         |
+| `PORT`                | `api` and `web` services     | 3000 and 4173 respectively                                                    |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`: it is fixed at build time and changing it requires rebuilding the web image. Docker builds select `adapter-bun` with `DEPLOY_TARGET=docker` inside the Dockerfile.
 
@@ -37,6 +45,8 @@ Root `.env.example`, copied to `apps/api/.env`:
 `TRUSTED_PROXIES` is a comma-separated list of IPs or CIDR ranges. Better Auth reads `X-Forwarded-For` from those proxies to apply per-client rate limits; clients must not be able to forge that header.
 
 Better Auth uses the cookie prefix `rankedbolt`, treats a session as fresh for 900 seconds, and logs API errors to the server console. These settings are fixed in `auth.ts` and are not environment variables.
+
+`MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. `docker-compose.mail.yml` is a development-only overlay bound to localhost; Mailpit captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
 
 ### Secret rotation
 
@@ -64,13 +74,14 @@ The overlay also sets `NODE_ENV=production`, `BETTER_AUTH_URL=https://${DOMAIN:-
 
 ## Vercel
 
-| Variable              | Project | Notes                                        |
-| --------------------- | ------- | -------------------------------------------- |
-| `DATABASE_URL`        | API     | Pooled URL of the managed database           |
-| `BETTER_AUTH_SECRET`  | API     | Secret from the platform's env settings      |
-| `BETTER_AUTH_SECRETS` | API     | Optional versioned secrets during a rotation |
-| `BETTER_AUTH_URL`     | API     | Public URL of the API project                |
-| `WEB_ORIGIN`          | API     | Public URL of the web project                |
-| `PUBLIC_API_URL`      | Web     | Public URL of the API project                |
+| Variable              | Project | Notes                                                     |
+| --------------------- | ------- | --------------------------------------------------------- |
+| `DATABASE_URL`        | API     | Pooled URL of the managed database                        |
+| `BETTER_AUTH_SECRET`  | API     | Secret from the platform's env settings                   |
+| `BETTER_AUTH_SECRETS` | API     | Optional versioned secrets during a rotation              |
+| `BETTER_AUTH_URL`     | API     | Public URL of the API project                             |
+| `WEB_ORIGIN`          | API     | Public URL of the web project                             |
+| `MAIL_PROVIDER`       | API     | Optional; leave unset until a real provider is configured |
+| `PUBLIC_API_URL`      | Web     | Public URL of the API project                             |
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`, so it is fixed at build time. Changing it requires a frontend rebuild. Both `vercel.json` files pin `bunVersion: "1.4.x"`; Vercel builds keep the default `adapter-vercel`.
