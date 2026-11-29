@@ -26,7 +26,7 @@ Two local env files are used: the root `.env` for Compose interpolation and `bun
 
 > **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains only PostgreSQL. It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
 
-To inspect verification and reset links locally, start the optional Mailpit overlay with `bun run mail:up`, set `MAIL_PROVIDER=smtp`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM` in `apps/api/.env`, then open `http://127.0.0.1:8025`. Mailpit captures messages; it never delivers to real recipients. Use `bun run mail:down` to stop it.
+To inspect verification and reset links locally, start the optional Mailpit overlay with `bun run mail:up`, set `MAIL_PROVIDER=smtp`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM` in `apps/api/.env`, then open `http://127.0.0.1:8025`. `REQUIRE_EMAIL_VERIFICATION=true` (the default in `.env.example`) blocks sign-in until the link in Mailpit is opened; the login page can resend it. Set that flag to `false` in production until a real provider is verified. Mailpit captures messages; it never delivers to real recipients. Use `bun run mail:down` to stop it.
 
 ## Commands
 

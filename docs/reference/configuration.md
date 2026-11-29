@@ -8,16 +8,17 @@ Configuration uses two local files, both ignored by Git and both copied from `.e
 
 Root `.env.example`, copied to `apps/api/.env`:
 
-| Variable             | Example                                                                      | Purpose                                                                         |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
-| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
-| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
-| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                                   |
-| `MAIL_PROVIDER`      | `console`                                                                    | Optional; `console` logs links, `smtp` uses local Mailpit, unset skips delivery |
-| `SMTP_HOST`          | `127.0.0.1`                                                                  | Required when `MAIL_PROVIDER=smtp`                                              |
-| `SMTP_PORT`          | `1025`                                                                       | Mailpit SMTP port when `MAIL_PROVIDER=smtp`                                     |
-| `MAIL_FROM`          | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
+| Variable                     | Example                                                                      | Purpose                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `DATABASE_URL`               | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
+| `BETTER_AUTH_SECRET`         | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
+| `BETTER_AUTH_URL`            | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
+| `WEB_ORIGIN`                 | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                                   |
+| `MAIL_PROVIDER`              | `console`                                                                    | Optional; `console` logs links, `smtp` uses local Mailpit, unset skips delivery |
+| `SMTP_HOST`                  | `127.0.0.1`                                                                  | Required when `MAIL_PROVIDER=smtp`                                              |
+| `SMTP_PORT`                  | `1025`                                                                       | Mailpit SMTP port when `MAIL_PROVIDER=smtp`                                     |
+| `MAIL_FROM`                  | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
+| `REQUIRE_EMAIL_VERIFICATION` | `true`                                                                       | Dev only; set `false` in production until a real provider is verified           |
 
 `apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
@@ -45,6 +46,8 @@ Root `.env.example`, copied to `apps/api/.env`:
 `TRUSTED_PROXIES` is a comma-separated list of IPs or CIDR ranges. Better Auth reads `X-Forwarded-For` from those proxies to apply per-client rate limits; clients must not be able to forge that header.
 
 Better Auth uses the cookie prefix `rankedbolt`, treats a session as fresh for 900 seconds, and logs API errors to the server console. These settings are fixed in `auth.ts` and are not environment variables.
+
+`REQUIRE_EMAIL_VERIFICATION=true` is a development gate: users must verify their email before sign-in, and a verification link is sent on every sign-in attempt until then. Keep it `false` in production — without a real provider the mailer fails closed and verified accounts would be impossible to create.
 
 `MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. `docker-compose.mail.yml` is a development-only overlay bound to localhost; Mailpit captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
 

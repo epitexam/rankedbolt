@@ -40,7 +40,7 @@
 │   └── web/
 │       ├── src/
 │       │   ├── app.html         # Google Fonts links and SvelteKit head/body
-│       │   ├── hooks.server.ts  # Session check; redirects to /login outside /login and /register
+│       │   ├── hooks.server.ts  # Session check; redirects to /login outside the public pages
 │       │   ├── env.ts           # Static PUBLIC_API_URL declaration
 │       │   ├── routes/
 │       │   │   ├── +layout.svelte      # Loads theme.css and the favicon
@@ -48,8 +48,10 @@
 │       │   │   ├── (app)/
 │       │   │   │   ├── +layout.svelte  # Authenticated shell with AppNavbar
 │       │   │   │   └── +page.svelte    # Health status, requires a session
-│       │   │   ├── login/+page.svelte     # Public sign-in
-│       │   │   └── register/+page.svelte  # Public sign-up
+│       │   │   ├── login/+page.svelte            # Public sign-in + resend verification
+│       │   │   ├── register/+page.svelte         # Public sign-up
+│       │   │   ├── forgot-password/+page.svelte # Public reset request
+│       │   │   └── reset-password/+page.svelte  # Public new-password form
 │       │   └── lib/
 │       │       ├── auth-client.ts    # Better Auth Svelte client
 │       │       ├── styles/theme.css  # Shared design tokens
@@ -57,7 +59,7 @@
 │       │       ├── components/
 │       │       │   ├── atoms/       # Button, Input, Icon and other primitives
 │       │       │   ├── molecules/   # FormField, PasswordField, NavLink, BrandHeader
-│       │       │   └── organisms/   # LoginForm, RegisterForm, AppNavbar
+│       │       │   └── organisms/   # LoginForm, RegisterForm, ForgotPasswordForm, ResetPasswordForm, AppNavbar
 │       │       └── templates/       # AuthTemplate page template
 │       ├── vite.config.ts       # adapter-vercel or adapter-bun (DEPLOY_TARGET)
 │       ├── .env.example
@@ -88,7 +90,7 @@
 ## Reading the tree
 
 - `packages/api-contract/src/app.ts` never calls `listen`; `apps/api/src/app.ts` re-exports it for Vercel's entrypoint detection while `main.ts` runs it as a local server.
-- `apps/web/src/hooks.server.ts` protects every route except `/login` and `/register`; `(app)` is the authenticated route group. The API owns authentication; the web app only forwards cookies to it.
+- `apps/web/src/hooks.server.ts` protects every route except the public pages `/login`, `/register`, `/forgot-password` and `/reset-password`; `(app)` is the authenticated route group. The API owns authentication; the web app only forwards cookies to it.
 - The API is a modular monolith: one deployable, one folder per bounded context under `packages/api-contract/src/modules/`, each exposing only `index.ts`.
 - Each bounded context is strictly layered; `health/` is the example to copy and `identity/` holds the auth port so no auth library reaches the core. `identity/interface/` publishes the `AuthenticatedPrincipal` DTO; the domain `Principal` stays inside the context.
 - `bun run arch` and the architecture tests enforce those layers; `bun run check` runs the arch check first and CI requires it.
