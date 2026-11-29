@@ -35,6 +35,7 @@ This README is the entry point. All detail lives in a self-contained documentati
 ## Quick start
 
 ```bash
+cp .env.example .env
 cp .env.example apps/api/.env
 bun install
 bun run db:up
@@ -42,9 +43,9 @@ bun run db:generate
 bun run dev
 ```
 
-The API answers at `http://localhost:3000/health`; the web app runs on port 5173. PostgreSQL is exposed on host port 5433 because 5432 was already in use on the development machine. Adjust both the compose file and the connection string if you need the default port.
+The API answers at `http://localhost:3000/health`; the web app runs on port 5173. `bun run db:up` starts only PostgreSQL from `docker-compose.dev.yml`, on host port 5433 because 5432 was already in use. Adjust that file and the connection string if you need the default port.
 
-> **Note** - The `.env` file lives in `apps/api`: Bun loads it from the workspace's current directory. See [Configuration](docs/reference/configuration.md).
+> **Note** - Two local env files are used: root `.env` for Compose and `bun run` scripts, `apps/api/.env` when the API runs from its workspace. Keep them in sync. See [Configuration](docs/reference/configuration.md).
 
 ## Deployment
 
@@ -53,16 +54,15 @@ Two targets are supported: Vercel (two projects, with the Bun runtime in beta) a
 To run everything locally in containers:
 
 ```bash
-docker compose up --build
+bun run stack:up
 ```
 
-The API answers on port 3000 and the web app on port 4173; PostgreSQL keeps its usual host port 5433. See [Getting started](docs/guides/getting-started.md) for the non-container workflow.
+`docker-compose.yml` is the full-stack context: PostgreSQL, one-shot migrations, API and web. The API answers on port 3000 and the web app on port 4173; PostgreSQL keeps its usual host port 5433. See [Getting started](docs/guides/getting-started.md) for the Bun-on-host workflow.
 
 A ready-to-use same-origin setup is available as an **optional** Compose overlay with Caddy; it is not required:
 
 ```bash
-DOMAIN=example.com docker compose \
-  -f docker-compose.yml -f docker-compose.caddy.yml up --build
+DOMAIN=example.com bun run stack:caddy
 ```
 
 The web app is then served at `https://<domain>/` and its API calls go to `/api`. Without the overlay, nothing changes.

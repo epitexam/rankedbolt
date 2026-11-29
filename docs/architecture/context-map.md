@@ -2,10 +2,12 @@
 
 [Architecture overview](overview.md) - living document. Keep it small and current: update it when ownership, a contract or a dependency direction changes.
 
-| Context    | Subdomain type | Relationship      | Direction                   | Translation                  |
-| ---------- | -------------- | ----------------- | --------------------------- | ---------------------------- |
-| `health`   | supporting     | standalone        | —                           | none                         |
-| `identity` | generic        | Open Host Service | upstream for other contexts | ACL in the consuming context |
+| Context    | Subdomain type | Relationship      | Direction                   | Translation                                                                     |
+| ---------- | -------------- | ----------------- | --------------------------- | ------------------------------------------------------------------------------- |
+| `health`   | supporting     | standalone        | —                           | none                                                                            |
+| `identity` | generic        | Open Host Service | upstream for other contexts | ACL in `identity/infrastructure` for Better Auth; ACL in consumers for identity |
+
+`identity` is also **downstream of an external system**: Better Auth owns `/api/auth/*` and its own persistence. The adapter in `identity/infrastructure/better-auth/` translates `session.user` into the domain `Principal`, so no auth library type enters `application/` or `domain/`.
 
 `health/` uses the full layered template as the golden source for agents, not because health is the core domain. Its classification is supporting.
 

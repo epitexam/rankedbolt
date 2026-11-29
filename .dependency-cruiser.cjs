@@ -102,5 +102,6 @@ module.exports = {
   options: {
     tsPreCompilationDeps: true,
     doNotFollow: { path: "node_modules" },
+    exclude: { path: "^packages/api-contract/src/generated" },
   },
 };

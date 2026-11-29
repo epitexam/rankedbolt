@@ -50,8 +50,9 @@ The normal sequence is **design → scaffold → review → tests → commit**. 
 
 ```bash
 bun install
-bun run db:up          # PostgreSQL only
+bun run db:up          # PostgreSQL only, from docker-compose.dev.yml
 bun run dev            # API on :3000, web on :5173
+bun run stack:up       # Full container stack from docker-compose.yml
 bun run lint           # Biome
 bun run arch           # dependency-cruiser rules
 bun run arch:graph     # dependency graph (mermaid)
