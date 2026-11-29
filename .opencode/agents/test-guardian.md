@@ -27,7 +27,8 @@ Check that:
 - tests in `domain/` import no framework, ORM or HTTP type;
 - the architecture tests are intact or were deliberately extended;
 - mocks replace ports, not domain objects;
-- no test disables or skips an architecture rule.
+- no test disables or skips an architecture rule;
+- the published contract of a context is tested through the interface mapping, and no published type is a domain entity, value object or application port.
 
 Return exactly this shape:
 

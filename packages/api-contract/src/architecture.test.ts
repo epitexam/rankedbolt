@@ -19,6 +19,7 @@ function typescriptFiles(directory: string): string[] {
 
 const forbiddenImport =
   /\bfrom\s+["'](?:elysia|@elysia\/[^"']*|@prisma\/[^"']*|prisma|prismabox|better-auth|pg)(?:["'])/;
+const contextMap = readFileSync(join(source, "../../../docs/architecture/context-map.md"), "utf8");
 
 describe("architecture", () => {
   it("gives every bounded context the strict layer layout", () => {
@@ -33,6 +34,42 @@ describe("architecture", () => {
           `${context.name} must expose ${layer}`,
         ).toBe(true);
       }
+    }
+  });
+
+  it("registers every bounded context in the context map", () => {
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      expect(
+        contextMap.includes(`\`${context.name}\``),
+        `${context.name} must appear in docs/architecture/context-map.md`,
+      ).toBe(true);
+    }
+  });
+
+  it("keeps server startup out of bounded contexts", () => {
+    const startup = /\blisten\s*\(|Bun\.serve\s*\(/;
+    const misplaced = typescriptFiles(modules).filter((file) =>
+      startup.test(readFileSync(file, "utf8")),
+    );
+
+    expect(misplaced).toEqual([]);
+  });
+
+  it("publishes DTOs, not domain or application types, from context indexes", () => {
+    const internalExport =
+      /\bexport\s+(?:type\s+)?\{[^}]*\}\s+from\s+["']\.\/(?:domain|application)\//;
+
+    for (const context of readdirSync(modules, { withFileTypes: true })) {
+      if (!context.isDirectory()) continue;
+
+      const indexFile = join(modules, context.name, "index.ts");
+
+      expect(
+        internalExport.test(readFileSync(indexFile, "utf8")),
+        `${indexFile} re-exports an internal type`,
+      ).toBe(false);
     }
   });
 

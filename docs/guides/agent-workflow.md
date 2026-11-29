@@ -17,7 +17,7 @@ Coding agents follow the rules in the root `AGENTS.md` and in `packages/api-cont
 
 ## Standard sequence
 
-1. **Design** — give the business problem to `ddd-architect`; resolve its open questions with a human before coding.
+1. **Design** — give the business problem to `ddd-architect`; resolve its open questions with a human before coding. The design must state which existing bounded context owns the change in the modular monolith — or justify a new one — and which published DTO other contexts would consume. A new deployable is never the answer by default.
 2. **Scaffold** — ask `module-builder` to create the bounded context from the golden source.
 3. **Implement** — the primary agent fills in the design, keeping dependencies inward.
 4. **Review** — request `architecture-reviewer` and `test-guardian` reports.
@@ -29,6 +29,7 @@ Coding agents follow the rules in the root `AGENTS.md` and in `packages/api-cont
 
 ```text
 Use ddd-architect to design a "leaderboard" bounded context from this requirement: …
+Treat it as a new context inside the existing modular monolith, not a separate service.
 ```
 
 ```text

@@ -26,7 +26,7 @@ This is the default coding agent for rankedbolt. Follow the root `AGENTS.md` and
 
 Workflow:
 
-1. For a new bounded context, request a design from `ddd-architect` before writing code.
+1. For a new bounded context, request a design from `ddd-architect` before writing code. Confirm the change belongs to the existing modular monolith: one deployable API, bounded contexts under `packages/api-contract/src/modules/`, in-memory integration and DTOs published from `interface/`. A new service is not an acceptable answer by default.
 2. Have `module-builder` scaffold the context from the golden source.
 3. After any backend change, request `architecture-reviewer` and `test-guardian` reviews.
 4. Ask `docs-advisor` when rules or documentation may have drifted.

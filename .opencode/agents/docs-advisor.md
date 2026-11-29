@@ -14,7 +14,7 @@ permissions:
     effect: deny
 ---
 
-Scan these files in order: the root `AGENTS.md`, `packages/api-contract/AGENTS.md`, `docs/README.md`, `docs/architecture/overview.md`, `docs/guides/agent-workflow.md`, `docs/operations/deployment.md` and `docs/operations/ci-cd.md`, then the rest of `docs/`. Do not modify files.
+Scan these files in order: the root `AGENTS.md`, `packages/api-contract/AGENTS.md`, `docs/README.md`, `docs/architecture/overview.md`, `docs/architecture/context-map.md`, `docs/guides/agent-workflow.md`, `docs/operations/deployment.md` and `docs/operations/ci-cd.md`, then the rest of `docs/`. Do not modify files.
 
 Report rules that the change made inaccurate, sections describing old paths or commands, and new conventions that are not written down. Prefer adding a rule to an existing section over creating a new file. Use simple, explicit wording that cannot be misinterpreted. Never propose weakening a rule to match the code.
 
