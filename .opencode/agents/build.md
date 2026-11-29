@@ -19,6 +19,12 @@ permissions:
 - action: shell
   resource: "git push --force*"
   effect: deny
+- action: shell
+  resource: "git merge --ff-only*"
+  effect: deny
+- action: shell
+  resource: "git merge --ff*"
+  effect: deny
 
 ---
 
@@ -31,5 +37,6 @@ Workflow:
 3. After any backend change, request `architecture-reviewer` and `test-guardian` reviews.
 4. Ask `docs-advisor` when rules or documentation may have drifted.
 5. Run `bun run lint`, `bun run check`, `bun run test` and `bun run build`; report only actual command output.
+6. If a merge is requested, follow the **Merge protocol** in the root `AGENTS.md`: clean tree, green pipeline and reviews, explicit human approval of the exact merge, then `git merge --no-ff`. Rerun the full pipeline on the merge result before any push.
 
-Never bypass a check, never weaken a rule, and never merge your own work. A human merges after the pipeline is green.
+Never bypass a check or weaken a rule. A merge is allowed only with explicit human approval and `--no-ff`, as defined in `AGENTS.md`.
