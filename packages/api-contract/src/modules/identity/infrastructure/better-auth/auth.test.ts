@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
 
+// The auth instance builds a Prisma adapter at import time but never connects in this test.
+process.env.DATABASE_URL ??= "postgresql://unused:unused@localhost:5432/unused?schema=public";
+process.env.BETTER_AUTH_URL ??= "http://localhost:3000";
 process.env.WEB_ORIGIN ??= "http://localhost:5173";
 
 const { auth } = await import("./auth");
