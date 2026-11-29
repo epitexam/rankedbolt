@@ -30,6 +30,8 @@ Root `.env.example`, copied to `apps/api/.env`:
 
 `PUBLIC_API_URL` is static in `apps/web/src/env.ts`: it is fixed at build time and changing it requires rebuilding the web image. Docker builds select `adapter-bun` with `DEPLOY_TARGET=docker` inside the Dockerfile.
 
+`WEB_ORIGIN` is used twice: by the CORS plugin with `credentials: true`, and by Better Auth's `trustedOrigins` so browser requests with an `Origin` header (notably `sign-out`) are not rejected as CSRF.
+
 `docker-compose.dev.yml` has only the `postgres` service, so none of these auth variables are needed for `bun run db:up`. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
 
 ### Optional Caddy overlay
