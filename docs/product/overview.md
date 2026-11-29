@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md) - [Roadmap](roadmap.md)
 
-rankedbolt is a Bun monorepo organized around a modular backend and a typed frontend. It is a skeleton today: the structure and both deployment paths (Docker and Vercel) are in place, but no business module has been implemented yet.
+rankedbolt is a Bun monorepo organized around a modular backend and a typed frontend. It is still a skeleton: the structure and both deployment paths (Docker and Vercel) are in place, with a first identity module implemented.
 
 ## Stack
 
@@ -30,11 +30,11 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 - A GitHub Actions workflow that runs lint, architecture checks, typecheck, tests and builds, with Dependabot keeping actions current.
 - Executable Clean Architecture/DDD rules (dependency-cruiser, architecture tests and `AGENTS.md` files) enforced in CI.
 
-> **Note** - The health module is the only module. It exists to verify the stack, not as a feature.
+> **Note** - The health module only verifies the stack; the identity module owns authentication.
 
 ## What this repository is not
 
-- It is not a finished product. There are no models, use cases or domain modules yet.
+- It is not a finished product: there is no mailer, email verification is deferred and no SSO/social provider is configured.
 - It does not bundle a reverse proxy; same-origin `/api` setups need an external proxy in front of the containers.
 - It does not use a second package manager or runtime alongside Bun.
 

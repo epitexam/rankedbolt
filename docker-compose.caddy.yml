@@ -8,6 +8,10 @@
 services:
   api:
     ports: !reset []
+    environment:
+      NODE_ENV: production
+      BETTER_AUTH_URL: https://${DOMAIN:-localhost}
+      WEB_ORIGIN: https://${DOMAIN:-localhost}
   web:
     ports: !reset []
     build:

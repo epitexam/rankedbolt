@@ -28,7 +28,7 @@ Key details:
 - `PUBLIC_API_URL` is a **build argument** for the web image: it is a static `PUBLIC_*` variable and is baked into the bundle. Pass a browser-reachable URL (`http://localhost:3000` in local Compose, the public API URL in production) — a Docker service name such as `api:3000` would not resolve in the browser.
 - The `api` service waits for `migrate` to complete successfully, then exposes a `/health` healthcheck.
 - Better Auth rate limiting is stored in the `rateLimit` table (created by the `auth-hardening` migration), with tighter limits on `/sign-in/email` and `/sign-up/email`.
-- Authentication requires `BETTER_AUTH_SECRET` (supplied from the host environment), `BETTER_AUTH_URL` and `WEB_ORIGIN`. The CORS plugin uses `WEB_ORIGIN` explicitly with `credentials: true` so the web app can send cookies.
+- Authentication requires `BETTER_AUTH_SECRET` (supplied from the host environment), `BETTER_AUTH_URL` and `WEB_ORIGIN`; all three are mandatory. The CORS plugin uses `WEB_ORIGIN` explicitly with `credentials: true` so the web app can send cookies. `BETTER_AUTH_SECRETS` is optional and only used during a rotation.
 - The Caddy overlay keeps `/api/auth/*` intact: Better Auth owns that path. Other `/api/*` requests still have the prefix stripped.
 - `apps/api/prisma/migrations/20261128000000_init` is the committed baseline; it contains no models yet, but gives `migrate deploy` a real migration history.
 
@@ -63,6 +63,8 @@ Use `deploy/caddy.env.example` if you prefer an env file (`--env-file deploy/cad
 ```
 
 `DOMAIN` defaults to `localhost`, so the overlay can be tested locally without DNS. For a real domain, point DNS at the host and open ports 80/443; Caddy obtains the certificate automatically. `API_UPSTREAM` and `WEB_UPSTREAM` default to the Compose service names and can be overridden if the services live elsewhere.
+
+The overlay sets `NODE_ENV=production` on the `api` service so Better Auth issues `Secure` cookies, and derives `BETTER_AUTH_URL` and `WEB_ORIGIN` from `DOMAIN` so links and CSRF checks use the public HTTPS origin. Without `NODE_ENV=production`, Better Auth treats the container as a development instance even behind HTTPS.
 
 This is one option, not a requirement: keeping the default Compose file and calling the API through an absolute `PUBLIC_API_URL` (as on Vercel) works just as well, and any other reverse proxy can replace Caddy. The CORS plugin stays enabled for that case.
 

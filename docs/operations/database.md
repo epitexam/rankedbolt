@@ -38,4 +38,4 @@ Generated files are gitignored. On a fresh clone, run `bun run db:generate` befo
 
 ## Adding models
 
-The schema currently has no model, which Prisma 7.10 accepts. When business models are added, keep the URL out of `schema.prisma`, regenerate the client, and use `PrismaPg` with a connection string from the environment. See [Architecture overview](../architecture/overview.md) and the [Roadmap](../product/roadmap.md).
+The schema defines the Better Auth models (`User`, `Session`, `Account`, `Verification`, `RateLimit`). When adding business models, keep the URL out of `schema.prisma`, regenerate the client, and use `PrismaPg` with a connection string from the environment. See [Architecture overview](../architecture/overview.md) and the [Roadmap](../product/roadmap.md).

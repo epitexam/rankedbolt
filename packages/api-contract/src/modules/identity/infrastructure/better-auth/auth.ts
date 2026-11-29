@@ -37,6 +37,7 @@ export const auth = betterAuth({
   session: {
     expiresIn: 86400,
     updateAge: 3600,
+    freshAge: 900,
   },
   rateLimit: {
     enabled: true,
@@ -52,6 +53,7 @@ export const auth = betterAuth({
     storeIdentifier: "hashed",
   },
   advanced: {
+    cookiePrefix: "rankedbolt",
     database: {
       validateSchema: true,
     },
@@ -61,5 +63,13 @@ export const auth = betterAuth({
   },
   logger: {
     level: "warn",
+  },
+  onAPIError: {
+    onError: (error) => {
+      console.error(
+        "[better-auth] API error",
+        error instanceof Error ? error.message : "unknown error",
+      );
+    },
   },
 });
