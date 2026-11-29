@@ -46,7 +46,20 @@ Project agents live in `.opencode/agents/`. The built-in `build` agent is overri
 | `test-guardian`         | After any backend change; test coverage of each layer                                               |
 | `docs-advisor`          | When a change may make `AGENTS.md` or `docs/` drift; proposes diffs without editing                 |
 
-The normal sequence is **design → scaffold → review → tests → commit**. An agent never merges its own work.
+The normal sequence is **design → scaffold → review → tests → commit → approved `no-ff` merge**. An agent may merge only under the merge protocol below.
+
+## Merge protocol
+
+An agent may merge branches only when all of the following hold:
+
+1. The working tree is clean and every change is committed.
+2. The full pipeline has run on the current head and each command passed — `bun run lint`, `bun run check`, `bun run test`, `bun run build`. Report the actual output.
+3. The required reviews are green for the work being merged.
+4. The user has explicitly approved the exact merge in the current session, after seeing the branches, the commit range and the pipeline output. An approval for a chain must name each merge.
+5. The merge uses `git merge --no-ff <branch> -m "..."`. Fast-forward merges, `--no-verify`, `SKIP_SIMPLE_GIT_HOOKS`, changes to `core.hooksPath`, skipped checks and forced pushes remain forbidden.
+6. After the merge, rerun the full pipeline on the result. Push only if it is green.
+
+A human may still merge manually. An agent never merges without the explicit approval above.
 
 ## Commands
 
@@ -74,7 +87,7 @@ SvelteKit 3 configuration lives in `apps/web/vite.config.ts`, not in `svelte.con
 
 ## Definition of done
 
-Before claiming a task is complete, run `bun run lint`, `bun run check`, `bun run test` and `bun run build` and fix every failure. Report results from the actual command output. Do not use `git commit --no-verify`, do not change `core.hooksPath`, and do not merge your own work — open a change and let the pipeline and a human decide.
+Before claiming a task is complete, run `bun run lint`, `bun run check`, `bun run test` and `bun run build` and fix every failure. Report results from the actual command output. Do not use `git commit --no-verify`, do not change `core.hooksPath`, and follow the merge protocol above if a merge is requested.
 
 ## Style
 

@@ -24,6 +24,7 @@
 ├── Dockerfile                   # Multi-stage: deps, build, migrate, api, web
 ├── .dockerignore
 ├── docker-compose.dev.yml       # Dev context: PostgreSQL only
+├── docker-compose.mail.yml      # Dev overlay: local Mailpit SMTP sink
 ├── docker-compose.yml           # Full stack: PostgreSQL, migrate, api and web
 ├── docker-compose.caddy.yml     # Optional overlay: Caddy on a single origin
 ├── .env.example                 # Template for the root .env and apps/api/.env
@@ -71,7 +72,7 @@
 │   │       └── modules/
 │   │           ├── health/      # Golden source: domain/application/infrastructure/interface
 │   │           ├── identity/    # Principal, AuthProvider port, Better Auth ACL and published DTO
-│   │           └── mailing/     # MailSender port, SendMail use case, console/unconfigured adapters
+│   │           └── mailing/     # MailSender port, SendMail use case, console/SMTP/unconfigured adapters
 │   └── api-client/              # Eden client typed from App
 ├── deploy/                      # Optional Caddy overlay assets
 │   ├── Caddyfile                # Same-origin /api routing

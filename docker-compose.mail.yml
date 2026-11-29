@@ -1,0 +1,15 @@
+# Development-only overlay: local SMTP sink for auth emails.
+# Usage:
+#   bun run mail:up     # starts Mailpit from the dev context
+#   bun run mail:down
+#
+# The API runs on the host with `bun run dev`, so SMTP and UI ports are bound to
+# 127.0.0.1 only. Mailpit captures messages; it never delivers to real recipients.
+
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"

@@ -20,7 +20,7 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 
 - A composition root in `packages/api-contract/src/app.ts` that assembles credentialed CORS, the health module and the identity module.
 - An identity context with a `Principal` domain type, an `AuthProvider` port and a Better Auth anti-corruption adapter mounted at `/api/auth/*`.
-- A mailing context with a `MailSender` port, a `SendMail` use case and a fail-closed provider adapter; it publishes `MailRequest` and `sendMail` to identity.
+- A mailing context with a `MailSender` port, a `SendMail` use case, console and SMTP adapters and a fail-closed default; it publishes `MailRequest` and `sendMail` to identity.
 - A server entry point in `apps/api/src/main.ts` that calls `listen`; Vercel imports the app directly instead.
 - A Prisma configuration with no URL in the schema; the connection string comes from `apps/api/.env`.
 - An Eden client package that imports only the `App` type from the API contract package.
@@ -39,7 +39,7 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 
 ## What this repository is not
 
-- It is not a finished product: no real mail provider is configured (only a local `console` sink and a fail-closed adapter), sign-up sends verification links but `requireEmailVerification` stays off, and no SSO/social provider is configured.
+- It is not a finished product: no real mail provider is configured (only local `console`/Mailpit sinks and a fail-closed adapter), sign-up sends verification links but `requireEmailVerification` stays off, and no SSO/social provider is configured.
 - It does not bundle a reverse proxy; same-origin `/api` setups need an external proxy in front of the containers.
 - It does not use a second package manager or runtime alongside Bun.
 
