@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, mock } from "bun:test";
 
 const request = {
   to: "user@example.com",
@@ -41,6 +41,49 @@ describe("mailing public surface", () => {
       expect(JSON.stringify(calls)).toContain(request.link);
     } finally {
       console.info = original;
+    }
+  });
+
+  it("selects SMTP from the environment configuration", async () => {
+    const original = {
+      provider: process.env.MAIL_PROVIDER,
+      host: process.env.SMTP_HOST,
+      port: process.env.SMTP_PORT,
+      from: process.env.MAIL_FROM,
+    };
+    const sent: Array<{ config: unknown; options: unknown }> = [];
+
+    mock.module("nodemailer", () => ({
+      createTransport: (config: unknown) => ({
+        sendMail: async (options: unknown) => {
+          sent.push({ config, options });
+
+          return { messageId: "mocked" };
+        },
+      }),
+    }));
+
+    process.env.MAIL_PROVIDER = "smtp";
+    process.env.SMTP_HOST = "mailpit";
+    process.env.SMTP_PORT = "2525";
+    process.env.MAIL_FROM = "from@example.com";
+
+    try {
+      const suffix = "smtp-env";
+      const { sendMail } = await import(`./index?provider=${suffix}`);
+
+      expect(await sendMail(request)).toEqual({ ok: true });
+      expect(sent[0]?.config).toMatchObject({ host: "mailpit", port: 2525 });
+      expect(sent[0]?.options).toMatchObject({ from: "from@example.com", to: request.to });
+    } finally {
+      for (const [key, value] of Object.entries(original)) {
+        if (value === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = value;
+        }
+      }
+      mock.restore();
     }
   });
 

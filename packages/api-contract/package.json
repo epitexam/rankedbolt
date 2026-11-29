@@ -16,10 +16,12 @@
     "@better-auth/prisma-adapter": "catalog:",
     "@elysia/cors": "catalog:",
     "better-auth": "catalog:",
-    "elysia": "catalog:"
+    "elysia": "catalog:",
+    "nodemailer": "catalog:"
   },
   "devDependencies": {
     "@types/bun": "catalog:",
+    "@types/nodemailer": "catalog:",
     "typescript": "catalog:"
   }
 }
