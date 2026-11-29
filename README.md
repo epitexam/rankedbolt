@@ -24,8 +24,10 @@ This README is the entry point. All detail lives in a self-contained documentati
 | Product      | [Overview](docs/product/overview.md)                     | Scope, stack and current state                |
 | Product      | [Roadmap](docs/product/roadmap.md)                       | Work planned for the business logic           |
 | Architecture | [Overview](docs/architecture/overview.md)                | Workspaces, backend and frontend conventions  |
+| Architecture | [Context map](docs/architecture/context-map.md)          | Bounded-context relationships                 |
 | Architecture | [AGENTS.md](AGENTS.md)                                   | Strict Clean Architecture/DDD and agent rules |
 | Guides       | [Getting started](docs/guides/getting-started.md)        | Local setup and commands                      |
+| Guides       | [Agent workflow](docs/guides/agent-workflow.md)          | Project agents and review sequence            |
 | Operations   | [Deployment](docs/operations/deployment.md)              | Vercel projects and Docker images             |
 | Operations   | [CI/CD](docs/operations/ci-cd.md)                        | GitHub Actions quality checks                 |
 | Operations   | [Database](docs/operations/database.md)                  | PostgreSQL, migrations, seed and Studio       |

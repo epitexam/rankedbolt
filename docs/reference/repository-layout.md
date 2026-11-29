@@ -26,7 +26,7 @@
 ├── docker-compose.dev.yml       # Dev context: PostgreSQL only
 ├── docker-compose.yml           # Full stack: PostgreSQL, migrate, api and web
 ├── docker-compose.caddy.yml     # Optional overlay: Caddy on a single origin
-├── .env.example                 # Root template, copied into apps/api/.env
+├── .env.example                 # Template for the root .env and apps/api/.env
 ├── apps/
 │   ├── api/
 │   │   ├── src/

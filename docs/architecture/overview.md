@@ -79,6 +79,7 @@ Nothing is generated for the client itself: the type crosses the workspace bound
 
 ## Boundaries to preserve
 
+- The proxy-independent deployment contract is documented in [Deployment](../operations/deployment.md); no module depends on Caddy, Docker or Vercel.
 - Application code never mentions a public hostname or a deployment target.
 - The only cross-origin concern today is the CORS plugin in `app.ts`, needed on Vercel where the API and web live on different origins.
 - Cross-workspace imports must go from an app to a package, never from a package to an app. Biome and the typecheck keep this direction explicit.
