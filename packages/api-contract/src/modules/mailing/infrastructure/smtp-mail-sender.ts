@@ -4,6 +4,8 @@ import type { MailSender } from "../application/ports/mail-sender";
 import type { MailDelivery } from "../application/results/mail-delivery";
 import type { MailMessage } from "../domain/mail-message";
 
+import { renderMailHtml } from "./html-mail-template";
+
 export type SmtpConfig = Readonly<{
   host: string;
   port: number;
@@ -16,6 +18,7 @@ export type SmtpOutgoingMail = Readonly<{
   to: string;
   subject: string;
   text: string;
+  html: string;
 }>;
 
 /** Minimal transport shape so tests never open a socket. */
@@ -36,6 +39,7 @@ export class SmtpMailSender implements MailSender {
       to: message.recipient,
       subject: message.subject,
       text: message.body,
+      html: renderMailHtml(message),
     });
 
     return { ok: true };

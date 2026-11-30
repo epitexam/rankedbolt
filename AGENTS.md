@@ -65,8 +65,9 @@ A human may still merge manually. An agent never merges without the explicit app
 
 ```bash
 bun install
-bun run db:up          # PostgreSQL only, from docker-compose.dev.yml
+bun run db:up          # PostgreSQL from docker-compose.dev.yml (mail:up starts Mailpit in the same file)
 bun run dev            # API on :3000, web on :5173
+bun run mail:up        # Optional Mailpit SMTP sink from docker-compose.dev.yml (mail:down stops it)
 bun run stack:up       # Full container stack from docker-compose.yml
 bun run lint           # Biome
 bun run arch           # dependency-cruiser rules

@@ -14,7 +14,7 @@ The root `Dockerfile` is multi-stage and produces three targets from the same co
 | `api`     | Standalone bundle `apps/api/dist/main.js`                                  | 3000 |
 | `web`     | Standalone `@sveltejs/adapter-bun` server from `apps/web/build`            | 4173 |
 
-Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` is the **full-stack context**: PostgreSQL, one-shot migrations, API and web. For developing with Bun on the host, use `docker-compose.dev.yml` via `bun run db:up` instead — it contains only PostgreSQL.
+Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` is the **full-stack context**: PostgreSQL, one-shot migrations, API and web. For developing with Bun on the host, use `docker-compose.dev.yml` via `bun run db:up` instead — it contains PostgreSQL and an optional Mailpit service (`bun run mail:up`).
 
 ```bash
 bun run stack:up
@@ -66,7 +66,7 @@ Use `deploy/caddy.env.example` if you prefer an env file (`--env-file deploy/cad
 
 The overlay sets `NODE_ENV=production` on the `api` service so Better Auth issues `Secure` cookies, and derives `BETTER_AUTH_URL` and `WEB_ORIGIN` from `DOMAIN` so links and CSRF checks use the public HTTPS origin. Without `NODE_ENV=production`, Better Auth treats the container as a development instance even behind HTTPS.
 
-This is one option, not a requirement: keeping the default Compose file and calling the API through an absolute `PUBLIC_API_URL` (as on Vercel) works just as well, and any other reverse proxy can replace Caddy. The CORS plugin stays enabled for that case.
+This is one option, not a requirement: keeping the default Compose file and calling the API through an absolute `PUBLIC_API_URL` (as on Vercel) works just as well, and any other reverse proxy can replace Caddy. The CORS plugin stays enabled for that case. When using the **base Compose file in production**, set `NODE_ENV=production` in the host environment — the file defaults to `development` for local `stack:up`. Vercel sets `NODE_ENV=production` automatically.
 
 ## Vercel
 

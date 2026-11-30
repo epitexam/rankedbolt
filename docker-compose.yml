@@ -32,6 +32,7 @@ services:
       target: api
     environment:
       DATABASE_URL: postgresql://rankedbolt:rankedbolt@postgres:5432/rankedbolt?schema=public
+      NODE_ENV: ${NODE_ENV:-development}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in your environment}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:?set BETTER_AUTH_URL in your environment}
       BETTER_AUTH_SECRETS: ${BETTER_AUTH_SECRETS:-}

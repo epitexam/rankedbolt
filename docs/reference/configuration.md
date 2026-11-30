@@ -8,16 +8,20 @@ Configuration uses two local files, both ignored by Git and both copied from `.e
 
 Root `.env.example`, copied to `apps/api/.env`:
 
-| Variable             | Example                                                                      | Purpose                                                                         |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `DATABASE_URL`       | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
-| `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
-| `BETTER_AUTH_URL`    | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
-| `WEB_ORIGIN`         | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                                   |
-| `MAIL_PROVIDER`      | `console`                                                                    | Optional; `console` logs links, `smtp` uses local Mailpit, unset skips delivery |
-| `SMTP_HOST`          | `127.0.0.1`                                                                  | Required when `MAIL_PROVIDER=smtp`                                              |
-| `SMTP_PORT`          | `1025`                                                                       | Mailpit SMTP port when `MAIL_PROVIDER=smtp`                                     |
-| `MAIL_FROM`          | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
+| Variable                     | Example                                                                      | Purpose                                                                         |
+| ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `NODE_ENV`                   | `development`                                                                | Enables Better Auth's localhost IP fallback; production must set `production`   |
+| `DATABASE_URL`               | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
+| `BETTER_AUTH_SECRET`         | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
+| `BETTER_AUTH_URL`            | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
+| `WEB_ORIGIN`                 | `http://localhost:5173`                                                      | Explicit CORS origin allowed with credentials                                   |
+| `MAIL_PROVIDER`              | `console`                                                                    | Optional; `console` logs links, `smtp` uses local Mailpit, unset skips delivery |
+| `SMTP_HOST`                  | `127.0.0.1`                                                                  | Required when `MAIL_PROVIDER=smtp`                                              |
+| `SMTP_PORT`                  | `1025`                                                                       | Mailpit SMTP port when `MAIL_PROVIDER=smtp`                                     |
+| `MAIL_FROM`                  | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
+| `REQUIRE_EMAIL_VERIFICATION` | `true`                                                                       | Dev only; set `false` in production until a real provider is verified           |
+
+`NODE_ENV=development` matters for Better Auth rate limiting: when no trusted proxy supplies `X-Forwarded-For`, dev/test mode falls back to `127.0.0.1` instead of logging an unresolved-client-IP warning. `TRUSTED_PROXIES` remains the correct setting behind a real proxy.
 
 `apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
@@ -26,6 +30,7 @@ Root `.env.example`, copied to `apps/api/.env`:
 | Variable              | Where                        | Notes                                                                         |
 | --------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
 | `DATABASE_URL`        | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433                |
+| `NODE_ENV`            | `api` service                | Defaults to `development`; the Caddy overlay overrides it with `production`   |
 | `BETTER_AUTH_SECRET`  | `api` service                | Must be supplied from the host environment                                    |
 | `BETTER_AUTH_URL`     | `api` service                | Required; public base URL of the API, HTTPS in production                     |
 | `BETTER_AUTH_SECRETS` | `api` service                | Optional; versioned secrets used only during a rotation                       |
@@ -46,7 +51,9 @@ Root `.env.example`, copied to `apps/api/.env`:
 
 Better Auth uses the cookie prefix `rankedbolt`, treats a session as fresh for 900 seconds, and logs API errors to the server console. These settings are fixed in `auth.ts` and are not environment variables.
 
-`MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. `docker-compose.mail.yml` is a development-only overlay bound to localhost; Mailpit captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
+`REQUIRE_EMAIL_VERIFICATION=true` is a development gate: users must verify their email before sign-in, and a verification link is sent on every sign-in attempt until then. Keep it `false` in production — without a real provider the mailer fails closed and verified accounts would be impossible to create.
+
+`MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. Mailpit is a service in `docker-compose.dev.yml`, bound to localhost; it captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
 
 ### Secret rotation
 
@@ -58,7 +65,7 @@ BETTER_AUTH_SECRETS="2:new-random-secret,1:previous-random-secret"
 
 The first entry encrypts new data; the others decrypt existing data. Keep `BETTER_AUTH_SECRET` set to the previous value as a legacy fallback. Once every instance uses the new key, remove the old version and leave `BETTER_AUTH_SECRETS` unset. An empty or unset value is ignored, so no code change is needed for normal operation.
 
-`docker-compose.dev.yml` has only the `postgres` service, so none of these auth variables are needed for `bun run db:up`. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
+`docker-compose.dev.yml` has `postgres` and an optional `mailpit` service; `bun run db:up` starts only `postgres`, so none of these auth variables are needed for it. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
 
 ### Optional Caddy overlay
 

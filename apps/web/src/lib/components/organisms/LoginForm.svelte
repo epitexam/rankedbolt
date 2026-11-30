@@ -11,16 +11,22 @@
     busy = false,
     message = "",
     messageKind = "info",
+    verificationPending = false,
+    resendBusy = false,
     onsubmit,
+    onresend,
   }: {
     busy?: boolean;
     message?: string;
     messageKind?: "info" | "error";
+    verificationPending?: boolean;
+    resendBusy?: boolean;
     onsubmit: (credentials: {
       email: string;
       password: string;
       rememberMe: boolean;
     }) => Promise<void>;
+    onresend?: () => Promise<void>;
   } = $props();
 
   let email = $state("");
@@ -36,6 +42,14 @@
 <form class="form-frame" onsubmit={submit}>
   {#if message}
     <Diagnostic {message} kind={messageKind} />
+  {/if}
+
+  {#if verificationPending && onresend}
+    <div class="resend">
+      <Button compact variant="secondary" disabled={resendBusy} onclick={onresend}>
+        {resendBusy ? "[ENVOI...]" : "[RENVOYER LE LIEN]"}
+      </Button>
+    </div>
   {/if}
 
   <FormField
@@ -60,9 +74,10 @@
     <Icon name="arrow-right" />
   </Button>
 
-  <ActionLink href="/register" class="center" icon="arrow-right">
-    [CRÉER UN COMPTE]
-  </ActionLink>
+  <div class="links">
+    <ActionLink href="/forgot-password" icon="arrow-right">[MOT DE PASSE OUBLIÉ]</ActionLink>
+    <ActionLink href="/register" icon="arrow-right">[CRÉER UN COMPTE]</ActionLink>
+  </div>
 </form>
 
 <style>
@@ -73,10 +88,18 @@
     text-align: left;
   }
 
-  :global(.center) {
+  .resend {
+    margin: -0.5rem 0 1.25rem;
+  }
+
+  .links {
     display: flex;
-    justify-content: center;
-    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dotted var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

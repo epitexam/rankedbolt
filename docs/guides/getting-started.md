@@ -22,11 +22,11 @@ bun run dev
 - Auth: `http://localhost:3000/api/auth/*`
 - Web: `http://localhost:5173`
 
-Two local env files are used: the root `.env` for Compose interpolation and `bun run` scripts, and `apps/api/.env` when the API is started from its own workspace. Both come from `.env.example`; generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32` and keep both files in sync. See [Configuration](../reference/configuration.md).
+Two local env files are used: the root `.env` for Compose interpolation and `bun run` scripts, and `apps/api/.env` when the API is started from its own workspace. Both come from `.env.example`; keep `NODE_ENV=development`, generate a real `BETTER_AUTH_SECRET` with `openssl rand -base64 32`, and keep both files in sync. `NODE_ENV=development` lets Better Auth resolve the local client as `127.0.0.1` for rate limiting; Vercel and the Caddy overlay use `production`. See [Configuration](../reference/configuration.md).
 
-> **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains only PostgreSQL. It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
+> **Note** - `bun run db:up` uses `docker-compose.dev.yml`, which contains PostgreSQL and an optional Mailpit service (started with `bun run mail:up`). It is published on host port 5433 because 5432 was already occupied. If you change the port, update both that file and `DATABASE_URL`.
 
-To inspect verification and reset links locally, start the optional Mailpit overlay with `bun run mail:up`, set `MAIL_PROVIDER=smtp`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM` in `apps/api/.env`, then open `http://127.0.0.1:8025`. Mailpit captures messages; it never delivers to real recipients. Use `bun run mail:down` to stop it.
+To inspect verification and reset links locally, start the optional Mailpit service from the dev Compose file with `bun run mail:up`, set `MAIL_PROVIDER=smtp`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM` in `apps/api/.env`, then open `http://127.0.0.1:8025`. `REQUIRE_EMAIL_VERIFICATION=true` (the default in `.env.example`) blocks sign-in until the link in Mailpit is opened; the login page can resend it. Set that flag to `false` in production until a real provider is verified. Mailpit captures messages; it never delivers to real recipients. Use `bun run mail:down` to stop it.
 
 ## Commands
 

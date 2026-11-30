@@ -25,8 +25,9 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 - A Prisma configuration with no URL in the schema; the connection string comes from `apps/api/.env`.
 - An Eden client package that imports only the `App` type from the API contract package.
 - A SvelteKit app whose API base URL is a static, build-time variable, with a global stylesheet at `src/lib/styles/theme.css` loaded in the root layout.
-- Email login and register pages at `/login` and `/register`, backed by the Better Auth Svelte client in `src/lib/auth-client.ts`.
-- A server hook (`src/hooks.server.ts`) that requires a session on every route except `/login` and `/register` and redirects anonymous requests to `/login?next=…`.
+- Email login and register pages at `/login` and `/register`, plus public password reset pages at `/forgot-password` and `/reset-password`, backed by the Better Auth Svelte client in `src/lib/auth-client.ts`.
+- Email verification is required in development, with a resend action on the login page; auto sign-in happens after a successful verification.
+- A server hook (`src/hooks.server.ts`) that requires a session on every route except the public pages `/login`, `/register`, `/forgot-password` and `/reset-password`, and redirects anonymous requests to `/login?next=…`.
 - An authenticated `(app)` route group with a shared navbar, plus an error page at `src/routes/+error.svelte`.
 - An Atomic Design component library under `src/lib/components/` (`atoms/`, `molecules/`, `organisms/`) and page templates under `src/lib/templates/`.
 - A multi-stage Dockerfile and a Compose file for API, web, migrations and PostgreSQL.
@@ -39,7 +40,7 @@ rankedbolt is a Bun monorepo organized around a modular backend and a typed fron
 
 ## What this repository is not
 
-- It is not a finished product: no real mail provider is configured (only local `console`/Mailpit sinks and a fail-closed adapter), sign-up sends verification links but `requireEmailVerification` stays off, and no SSO/social provider is configured.
+- It is not a finished product: no real mail provider is configured (only local `console`/Mailpit sinks and a fail-closed adapter), email verification is gated in development by `REQUIRE_EMAIL_VERIFICATION=true` but stays off in production until a real provider is configured, and no SSO/social provider is configured.
 - It does not bundle a reverse proxy; same-origin `/api` setups need an external proxy in front of the containers.
 - It does not use a second package manager or runtime alongside Bun.
 
