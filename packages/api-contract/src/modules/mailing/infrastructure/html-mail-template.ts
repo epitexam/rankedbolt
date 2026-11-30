@@ -19,30 +19,28 @@ export function escapeHtml(value: string): string {
 }
 
 /**
- * Renders a branded HTML email from the domain message. This stays in the
- * infrastructure layer so it works with any provider, not just Mailpit.
+ * Renders a branded HTML email using only the markup and inline properties
+ * that reach 100% support in Mailpit's caniemail-based checker: no <body>,
+ * no width/background/border/margin/padding CSS, no display or word-break.
+ * The frame is drawn with monospaced characters instead of borders.
  */
 export function renderMailHtml(message: MailMessage): string {
   const isVerification = message.purpose === "email-verification";
-  const tag = isVerification ? "[VÉRIFICATION]" : "[RÉINITIALISATION]";
+  const tag = isVerification ? "VÉRIFICATION" : "RÉINITIALISATION";
   const title = isVerification
     ? "Vérifiez votre adresse email"
     : "Réinitialisez votre mot de passe";
   const recipient = escapeHtml(message.recipient);
   const link = escapeHtml(message.body);
+  const frame = "+----------------------------------------+";
 
-  return `<!doctype html>
-<html lang="fr">
-  <body style="margin:0;padding:24px;background:#e8ebe1;font-family:Arial,sans-serif;color:#191d17;">
-    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;margin:0 auto;border:1px dashed #747871;background:#f8fbf0;">
-      <tr><td style="padding:24px;">
-        <p style="margin:0 0 16px;font-family:monospace;font-size:11px;letter-spacing:0.12em;color:#365314;">RANKED-BOLT // ${tag}</p>
-        <h1 style="margin:0 0 16px;font-size:26px;line-height:32px;color:#1a2619;">${title}</h1>
-        <p style="margin:0 0 16px;font-size:14px;line-height:22px;">Compte : ${recipient}</p>
-        <p style="margin:0 0 24px;"><a href="${link}" style="display:inline-block;padding:12px 18px;border:1px solid #1a2619;background:#1a2619;color:#f4f6f0;font-family:monospace;font-size:12px;text-decoration:none;">OUVRIR LE LIEN</a></p>
-        <p style="margin:0;font-family:monospace;font-size:11px;word-break:break-all;color:#444842;">${link}</p>
-      </td></tr>
-    </table>
-  </body>
-</html>`;
+  return `<table role="presentation" align="center" cellpadding="24" cellspacing="0"><tr><td style="font-family:Arial,sans-serif;color:#191d17;">
+  <p style="font-family:monospace;font-size:11px;color:#365314;">${frame}</p>
+  <p style="font-family:monospace;font-size:11px;color:#365314;">RANKED-BOLT // [${tag}]</p>
+  <p style="font-family:monospace;font-size:11px;color:#365314;">${frame}</p>
+  <h1 style="font-family:Arial,sans-serif;font-size:26px;color:#1a2619;">${title}</h1>
+  <p style="font-size:14px;color:#444842;">Compte : ${recipient}</p>
+  <p><a href="${link}" style="font-family:monospace;font-size:12px;color:#1a2619;">>> [ OUVRIR LE LIEN ]</a></p>
+  <p style="font-family:monospace;font-size:11px;color:#444842;">${link}</p>
+</td></tr></table>`;
 }

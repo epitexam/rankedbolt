@@ -36,4 +36,27 @@ describe("HTML mail template", () => {
   it("escapes the five HTML-sensitive characters", () => {
     expect(escapeHtml(`&<>"'`)).toBe("&amp;&lt;&gt;&quot;&#39;");
   });
+
+  it("keeps a clickable escaped CTA link", () => {
+    const link = "https://example.com/verify?token=SECRET&next=%3Cscript%3E";
+    const html = renderMailHtml(
+      MailMessage.forPurpose("email-verification", "user@example.com", link),
+    );
+
+    expect(html).toContain(`<a href="${escapeHtml(link)}"`);
+    expect(html).toContain("OUVRIR LE LIEN");
+  });
+
+  it("rejects hyphenated low-support CSS longhands", () => {
+    const html = renderMailHtml(
+      MailMessage.forPurpose("email-verification", "user@example.com", "https://example.com"),
+    );
+
+    const lowSupport =
+      /(?:^|[;"'{\s>])(?:margin|padding|background|border|width|max-width|display|word-break|line-height|letter-spacing|text-decoration|font-weight)(?:-[\w-]+)?\s*:/i;
+
+    expect(lowSupport.test(html)).toBe(false);
+    expect(lowSupport.test('<a style="margin:0;background-color:#fff">x</a>')).toBe(true);
+    expect(html.toLowerCase()).not.toContain("<body");
+  });
 });
