@@ -10,6 +10,7 @@ Root `.env.example`, copied to `apps/api/.env`:
 
 | Variable                     | Example                                                                      | Purpose                                                                         |
 | ---------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `NODE_ENV`                   | `development`                                                                | Enables Better Auth's localhost IP fallback; production must set `production`   |
 | `DATABASE_URL`               | `postgresql://rankedbolt:rankedbolt@localhost:5433/rankedbolt?schema=public` | Local PostgreSQL connection                                                     |
 | `BETTER_AUTH_SECRET`         | output of `openssl rand -base64 32`                                          | Better Auth signing/encryption secret (≥ 32 characters)                         |
 | `BETTER_AUTH_URL`            | `http://localhost:3000`                                                      | Public base URL of the API                                                      |
@@ -20,6 +21,8 @@ Root `.env.example`, copied to `apps/api/.env`:
 | `MAIL_FROM`                  | `RANKED-BOLT <no-reply@ranked-bolt.local>`                                   | Sender address required when `MAIL_PROVIDER=smtp`                               |
 | `REQUIRE_EMAIL_VERIFICATION` | `true`                                                                       | Dev only; set `false` in production until a real provider is verified           |
 
+`NODE_ENV=development` matters for Better Auth rate limiting: when no trusted proxy supplies `X-Forwarded-For`, dev/test mode falls back to `127.0.0.1` instead of logging an unresolved-client-IP warning. `TRUSTED_PROXIES` remains the correct setting behind a real proxy.
+
 `apps/web/.env.example` contains `PUBLIC_API_URL=http://localhost:3000`, the default for direct browser access to the API during development. Never commit a real `BETTER_AUTH_SECRET`.
 
 ## Docker Compose
@@ -27,6 +30,7 @@ Root `.env.example`, copied to `apps/api/.env`:
 | Variable              | Where                        | Notes                                                                         |
 | --------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
 | `DATABASE_URL`        | `api` and `migrate` services | Uses the internal host `postgres:5432`, not the published 5433                |
+| `NODE_ENV`            | `api` service                | Defaults to `development`; the Caddy overlay overrides it with `production`   |
 | `BETTER_AUTH_SECRET`  | `api` service                | Must be supplied from the host environment                                    |
 | `BETTER_AUTH_URL`     | `api` service                | Required; public base URL of the API, HTTPS in production                     |
 | `BETTER_AUTH_SECRETS` | `api` service                | Optional; versioned secrets used only during a rotation                       |
