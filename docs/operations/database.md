@@ -11,7 +11,7 @@ bun run db:up
 bun run db:down
 ```
 
-`docker-compose.dev.yml` defines **only** `postgres`, with a healthcheck and the named volume `rankedbolt_postgres_data`. It uses the distinct Compose project `rankedbolt-dev`, so it cannot recreate services or networks from the full-stack project. `db:up` and `db:down` use that file, so they never start the API or web containers and do not require `BETTER_AUTH_SECRET`. The full stack in `docker-compose.yml` shares the same named volume, so both contexts see the same data, but they are alternatives — never run them at the same time (port 5433). The default credentials are in `docker-compose.dev.yml` and the matching URL is in `.env.example`.
+`docker-compose.dev.yml` defines `postgres`, with a healthcheck and the named volume `rankedbolt_postgres_data`, plus an optional `mailpit` service started by `bun run mail:up`. It uses the distinct Compose project `rankedbolt-dev`, so it cannot recreate services or networks from the full-stack project. `db:up` and `db:down` use that file, so they never start the API or web containers and do not require `BETTER_AUTH_SECRET`. The two projects use distinct prefixed volumes (`rankedbolt-dev_rankedbolt_postgres_data` and `rankedbolt_rankedbolt_postgres_data`), so they do not share data; both publish port 5433 and are alternative contexts — never run them at the same time. The default credentials are in `docker-compose.dev.yml` and the matching URL is in `.env.example`.
 
 > **Warning** - The default password is suitable for local development only. Vercel uses a managed database with its own credentials; see [Deployment](deployment.md).
 

@@ -14,7 +14,7 @@ The root `Dockerfile` is multi-stage and produces three targets from the same co
 | `api`     | Standalone bundle `apps/api/dist/main.js`                                  | 3000 |
 | `web`     | Standalone `@sveltejs/adapter-bun` server from `apps/web/build`            | 4173 |
 
-Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` is the **full-stack context**: PostgreSQL, one-shot migrations, API and web. For developing with Bun on the host, use `docker-compose.dev.yml` via `bun run db:up` instead — it contains only PostgreSQL.
+Docker builds select the Bun adapter with `DEPLOY_TARGET=docker` in `apps/web/vite.config.ts`; Vercel remains the default. `docker-compose.yml` is the **full-stack context**: PostgreSQL, one-shot migrations, API and web. For developing with Bun on the host, use `docker-compose.dev.yml` via `bun run db:up` instead — it contains PostgreSQL and an optional Mailpit service (`bun run mail:up`).
 
 ```bash
 bun run stack:up

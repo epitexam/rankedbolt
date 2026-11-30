@@ -53,7 +53,7 @@ Better Auth uses the cookie prefix `rankedbolt`, treats a session as fresh for 9
 
 `REQUIRE_EMAIL_VERIFICATION=true` is a development gate: users must verify their email before sign-in, and a verification link is sent on every sign-in attempt until then. Keep it `false` in production — without a real provider the mailer fails closed and verified accounts would be impossible to create.
 
-`MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. `docker-compose.mail.yml` is a development-only overlay bound to localhost; Mailpit captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
+`MAIL_PROVIDER=console` prints verification and reset links in the API console. `MAIL_PROVIDER=smtp` sends them through the SMTP adapter to a local Mailpit sink: run `bun run mail:up`, open `http://127.0.0.1:8025` and set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025` and `MAIL_FROM`. Mailpit is a service in `docker-compose.dev.yml`, bound to localhost; it captures messages and never delivers to real recipients. With any other value, including unset or incomplete SMTP settings, the `mailing` context uses an unconfigured adapter that skips delivery and logs a generic warning without the recipient, link or token. No real provider is configured yet.
 
 ### Secret rotation
 
@@ -65,7 +65,7 @@ BETTER_AUTH_SECRETS="2:new-random-secret,1:previous-random-secret"
 
 The first entry encrypts new data; the others decrypt existing data. Keep `BETTER_AUTH_SECRET` set to the previous value as a legacy fallback. Once every instance uses the new key, remove the old version and leave `BETTER_AUTH_SECRETS` unset. An empty or unset value is ignored, so no code change is needed for normal operation.
 
-`docker-compose.dev.yml` has only the `postgres` service, so none of these auth variables are needed for `bun run db:up`. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
+`docker-compose.dev.yml` has `postgres` and an optional `mailpit` service; `bun run db:up` starts only `postgres`, so none of these auth variables are needed for it. They are required by `bun run stack:up`, which uses `docker-compose.yml`.
 
 ### Optional Caddy overlay
 
