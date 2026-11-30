@@ -1,9 +1,10 @@
-# Development context: PostgreSQL only.
-# Use with `bun run db:up` while running the API and web app with `bun run dev`.
+# Development context: PostgreSQL and the optional Mailpit SMTP sink.
+# Use `bun run db:up` for PostgreSQL only, and `bun run mail:up` for Mailpit,
+# while running the API and web app with `bun run dev`.
 # A distinct Compose project name prevents this file from recreating services
 # or networks belonging to the full-stack context in docker-compose.yml.
-# Both share the same named volume, so they see the same data, but they cannot
-# run at the same time because both publish port 5433.
+# Each project gets its own prefixed PostgreSQL volume, so they do not share
+# data. They cannot run at the same time because both publish port 5433.
 
 name: rankedbolt-dev
 
@@ -24,6 +25,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   rankedbolt_postgres_data:
