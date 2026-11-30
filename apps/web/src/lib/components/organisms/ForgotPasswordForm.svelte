@@ -47,7 +47,9 @@
     <Icon name="arrow-right" />
   </Button>
 
-  <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+  <div class="links">
+    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+  </div>
 </form>
 
 <style>
@@ -56,6 +58,12 @@
     background: var(--surface-container);
     padding: 1.75rem;
     text-align: left;
+  }
+
+  .links {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dotted var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

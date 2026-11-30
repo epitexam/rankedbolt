@@ -97,7 +97,9 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-top: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dotted var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

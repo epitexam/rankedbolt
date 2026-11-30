@@ -69,7 +69,7 @@
     tag="AES"
     autocomplete="new-password"
     placeholder="12 caractères minimum"
-    minlength={8}
+    minlength={12}
     bind:value={password}
   />
 
@@ -79,7 +79,7 @@
     tag="OK"
     autocomplete="new-password"
     placeholder="Répéter le mot de passe"
-    minlength={8}
+    minlength={12}
     bind:value={confirm}
   />
 
@@ -88,23 +88,31 @@
     <Icon name="arrow-right" />
   </Button>
 
-  <ActionLink href="/login" class="center" icon="arrow-left">
-    [RETOUR CONNEXION]
-  </ActionLink>
+  <div class="links">
+    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+  </div>
 </form>
 
 <style>
   .form-frame {
     border: 1px dashed var(--outline-variant);
     background: var(--surface-container);
-    padding: 1.5rem;
+    padding: 1.75rem;
     text-align: left;
   }
 
-  :global(.center) {
+  .links {
     display: flex;
     justify-content: center;
-    margin-top: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dotted var(--outline-variant);
+  }
+
+  @media (max-width: 1023px) {
+    .form-frame {
+      padding: 1.5rem;
+    }
   }
 
   @media (max-width: 767px) {
