@@ -37,6 +37,16 @@ describe("HTML mail template", () => {
     expect(escapeHtml(`&<>"'`)).toBe("&amp;&lt;&gt;&quot;&#39;");
   });
 
+  it("uses the site theme colours through bgcolor attributes", () => {
+    const html = renderMailHtml(
+      MailMessage.forPurpose("email-verification", "user@example.com", "https://example.com"),
+    );
+
+    expect(html).toContain('bgcolor="#f2f5eb"');
+    expect(html).toContain('bgcolor="#1a2619"');
+    expect(html).toContain("color:#f4f6f0");
+  });
+
   it("keeps a clickable escaped CTA link", () => {
     const link = "https://example.com/verify?token=SECRET&next=%3Cscript%3E";
     const html = renderMailHtml(

@@ -19,10 +19,10 @@ export function escapeHtml(value: string): string {
 }
 
 /**
- * Renders a branded HTML email using only the markup and inline properties
- * that reach 100% support in Mailpit's caniemail-based checker: no <body>,
- * no width/background/border/margin/padding CSS, no display or word-break.
- * The frame is drawn with monospaced characters instead of borders.
+ * Renders a light, branded HTML email. Layout uses only fully supported
+ * markup; the two theme colour fills use the `bgcolor` HTML attribute, which
+ * costs about 0.6% in Mailpit's caniemail-based check (99.4% instead of 100%).
+ * No CSS width, background, border, margin, padding, display or word-break.
  */
 export function renderMailHtml(message: MailMessage): string {
   const isVerification = message.purpose === "email-verification";
@@ -32,15 +32,14 @@ export function renderMailHtml(message: MailMessage): string {
     : "Réinitialisez votre mot de passe";
   const recipient = escapeHtml(message.recipient);
   const link = escapeHtml(message.body);
-  const frame = "+----------------------------------------+";
+  const separator = "+----------------------------------------+";
 
   return `<table role="presentation" align="center" cellpadding="24" cellspacing="0"><tr><td style="font-family:Arial,sans-serif;color:#191d17;">
-  <p style="font-family:monospace;font-size:11px;color:#365314;">${frame}</p>
-  <p style="font-family:monospace;font-size:11px;color:#365314;">RANKED-BOLT // [${tag}]</p>
-  <p style="font-family:monospace;font-size:11px;color:#365314;">${frame}</p>
+  <table role="presentation" cellpadding="12" cellspacing="0"><tr><td bgcolor="#f2f5eb" style="font-family:monospace;font-size:11px;color:#365314;">RANKED-BOLT // [${tag}]</td></tr></table>
+  <p style="font-family:monospace;font-size:11px;color:#747871;">${separator}</p>
   <h1 style="font-family:Arial,sans-serif;font-size:26px;color:#1a2619;">${title}</h1>
   <p style="font-size:14px;color:#444842;">Compte : ${recipient}</p>
-  <p><a href="${link}" style="font-family:monospace;font-size:12px;color:#1a2619;">>> [ OUVRIR LE LIEN ]</a></p>
+  <table role="presentation" cellpadding="12" cellspacing="0"><tr><td bgcolor="#1a2619"><a href="${link}" style="font-family:monospace;font-size:12px;color:#f4f6f0;">>> [ OUVRIR LE LIEN ]</a></td></tr></table>
   <p style="font-family:monospace;font-size:11px;color:#444842;">${link}</p>
 </td></tr></table>`;
 }
