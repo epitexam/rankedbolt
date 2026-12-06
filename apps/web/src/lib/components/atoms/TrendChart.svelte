@@ -4,30 +4,34 @@
   let {
     points,
     labels,
-    height = 220,
   }: {
     points: number[];
     labels?: string[];
-    height?: number;
   } = $props();
 
   let plot = $state<HTMLElement | null>(null);
   let width = $state(0);
+  let height = $state(0);
 
-  const padTop = 14;
-  const padBottom = 10;
-  const padX = 10;
-  const plotHeight = $derived(height - padTop - padBottom);
-  const yMax = $derived(Math.max(...points) * 1.1 || 1);
+  const padX = 36;
+  const padY = 14;
+
+  const yMin = $derived(Math.min(...points));
+  const yMax = $derived(Math.max(...points));
+  const span = $derived(yMax - yMin || 1);
+  const lo = $derived(yMin - span * 0.08);
+  const hi = $derived(yMax + span * 0.08);
 
   const coords = $derived.by(() => {
-    if (width === 0) return [];
+    if (width === 0 || height === 0) return [];
+
+    const plotHeight = height - padY * 2;
     const step = points.length > 1 ? (width - padX * 2) / (points.length - 1) : 0;
-    return points.map((value, i) => {
-      const x = padX + i * step;
-      const y = padTop + (1 - value / yMax) * plotHeight;
-      return { x, y, value };
-    });
+    return points.map((value, i) => ({
+      x: padX + i * step,
+      y: padY + (1 - (value - lo) / (hi - lo)) * plotHeight,
+      value,
+    }));
   });
 
   const linePath = $derived(
@@ -37,22 +41,25 @@
       .curve(curveMonotoneX)(coords) ?? "",
   );
 
+  const baselineY = $derived(height - padY);
+
   const areaPath = $derived(
     d3Area<{ x: number; y: number }>()
       .x((c) => c.x)
       .y1((c) => c.y)
-      .y0(padTop + plotHeight)
+      .y0(baselineY)
       .curve(curveMonotoneX)(coords) ?? "",
   );
 
   const last = $derived(coords[coords.length - 1]);
-  const gridLevels = $derived([0.25, 0.5, 0.75]);
+  const gridLevels = $derived([0, 1 / 3, 2 / 3, 1]);
   const chipLeft = $derived(last ? Math.min(Math.max(last.x, 34), width - 34) : 0);
 
   function measure() {
     if (!plot) return;
 
     width = plot.clientWidth;
+    height = plot.clientHeight;
   }
 
   $effect(() => {
@@ -67,20 +74,20 @@
 </script>
 
 <div class="trend">
-  <div class="frame" bind:this={plot} style:height="{height}px">
-    {#if width > 0}
-      <svg class="plot" viewBox="0 0 {width} {height}" width={width} height={height} role="img" aria-label="Trend chart">
+  <div class="plot" bind:this={plot}>
+    {#if width > 0 && height > 0}
+      <svg viewBox="0 0 {width} {height}" width={width} height={height} role="img" aria-label="Trend chart">
         {#each gridLevels as level (level)}
           <line
             class="grid"
             x1={0}
             x2={width}
-            y1={padTop + level * plotHeight}
-            y2={padTop + level * plotHeight}
+            y1={padY + level * (height - padY * 2)}
+            y2={padY + level * (height - padY * 2)}
           />
         {/each}
         <path class="area" d={areaPath} />
-        <line class="baseline" x1={0} x2={width} y1={padTop + plotHeight} y2={padTop + plotHeight} />
+        <line class="baseline" x1={0} x2={width} y1={baselineY} y2={baselineY} />
         <path class="line" d={linePath} />
         {#each coords as c, i (i)}
           {#if i < coords.length - 1}
@@ -92,12 +99,12 @@
         {/if}
       </svg>
       {#if last}
-        <span class="readout" style:left="{chipLeft}px" style:top="{Math.max(last.y - 30, 2)}px">
+        <span class="readout" style:left="{chipLeft}px" style:top="{Math.max(last.y - 30, 0)}px">
           {Math.round(last.value)}
         </span>
       {/if}
-      <span class="axis max">{Math.round(yMax)}</span>
-      <span class="axis min">0</span>
+      <span class="axis max">{Math.round(hi)}</span>
+      <span class="axis min">{Math.round(lo)}</span>
     {/if}
   </div>
   {#if labels}
@@ -114,41 +121,19 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 0;
+    min-height: 200px;
     gap: 0.4rem;
   }
 
-  .frame {
-    position: relative;
-    border: 1px dashed var(--outline-variant);
-    background: var(--surface-container);
-  }
-
-  .frame::before,
-  .frame::after {
-    content: "";
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    pointer-events: none;
-  }
-
-  .frame::before {
-    top: 0;
-    left: 0;
-    border-top: 2px solid var(--outline);
-    border-left: 2px solid var(--outline);
-  }
-
-  .frame::after {
-    right: 0;
-    bottom: 0;
-    border-right: 2px solid var(--outline);
-    border-bottom: 2px solid var(--outline);
-  }
-
   .plot {
-    display: block;
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .plot svg {
+    position: absolute;
+    inset: 0;
   }
 
   .grid {
@@ -159,11 +144,11 @@
 
   .baseline {
     stroke: var(--outline);
-    stroke-width: 1;
+    stroke-width: 2;
   }
 
   .area {
-    fill: rgb(220 228 192 / 60%);
+    fill: rgb(220 228 192 / 35%);
   }
 
   .line {
@@ -173,7 +158,7 @@
   }
 
   .node {
-    fill: var(--surface-container);
+    fill: var(--surface-highest);
     stroke: var(--primary);
     stroke-width: 1.5;
   }
@@ -196,7 +181,7 @@
 
   .axis {
     position: absolute;
-    left: 0.35rem;
+    left: 0;
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
@@ -205,11 +190,11 @@
   }
 
   .axis.max {
-    top: 0.25rem;
+    top: 0;
   }
 
   .axis.min {
-    bottom: 0.25rem;
+    bottom: 0;
   }
 
   .labels {
