@@ -5,6 +5,7 @@
   import Icon from "#lib/components/atoms/Icon.svelte";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
+  import ViewLink from "#lib/components/atoms/ViewLink.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import { timeToInsightTrend, upcomingWeek } from "#lib/mocks/charts.js";
@@ -34,6 +35,9 @@
     { value: "04", label: "HIGH RISK", tone: "sage" as const },
     { value: "02", label: "NORMAL", tone: "plain" as const },
   ];
+
+  const readyCount = String(readyForReview.length).padStart(2, "0");
+  const highRiskCount = String(highRiskPatients.length).padStart(2, "0");
 </script>
 
 <svelte:head>
@@ -65,13 +69,13 @@
     </ul>
   </Panel>
 
-  <Panel title="READY FOR REVIEW" count="05">
+  <Panel title="READY FOR REVIEW" count={readyCount}>
     <ul class="rows">
       {#each readyForReview as item (item.slug)}
         <li>
           <ListRow title={item.name} href={`/patients/${item.slug}`}>
             {#snippet trailing()}
-              <span class="view">VIEW <Icon name="arrow-right" size={11} /></span>
+              <ViewLink />
             {/snippet}
           </ListRow>
         </li>
@@ -79,13 +83,13 @@
     </ul>
   </Panel>
 
-  <Panel title="HIGH-RISK PATIENTS" count="03">
+  <Panel title="HIGH-RISK PATIENTS" count={highRiskCount}>
     <ul class="rows">
       {#each highRiskPatients as item (item.slug)}
         <li>
           <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
             {#snippet trailing()}
-              <span class="view">VIEW <Icon name="arrow-right" size={11} /></span>
+              <ViewLink />
             {/snippet}
           </ListRow>
         </li>
@@ -266,24 +270,11 @@
     flex: 1;
   }
 
-  .view {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--primary);
-    white-space: nowrap;
-  }
-
-  .view :global(svg) {
+  .rows li :global(.view svg) {
     transition: transform 120ms ease;
   }
 
-  li:hover .view :global(svg) {
+  .rows li:hover :global(.view svg) {
     transform: translateX(2px);
   }
 

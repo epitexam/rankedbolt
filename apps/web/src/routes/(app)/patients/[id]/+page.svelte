@@ -8,6 +8,7 @@
   import Button from "#lib/components/atoms/Button.svelte";
   import Input from "#lib/components/atoms/Input.svelte";
   import DataTable from "#lib/components/molecules/DataTable.svelte";
+  import SubNav from "#lib/components/molecules/SubNav.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { findPatient, type Entry } from "#lib/mocks/patients.js";
 
@@ -28,6 +29,10 @@
     "NOTES & ORDERS",
   ];
 
+  function meterTone(tone: "high" | "caution" | "normal"): "high" | "caution" | "default" {
+    return tone === "normal" ? "default" : tone;
+  }
+
   const riskDrivers = [
     { label: "AGE", value: "72%" },
     { label: "ALDEHYDE LEVELS", value: "15%" },
@@ -40,11 +45,7 @@
   <title>{patient.name} — RANKEDBOLT</title>
 </svelte:head>
 
-<nav class="subnav" aria-label="Patient sections">
-  {#each subnav as section, index (section)}
-    <a class="subnav-link" class:active={index === 0} href="#overview">{section}</a>
-  {/each}
-</nav>
+<SubNav sections={subnav} activeIndex={0} label="Patient sections" />
 
 <div class="strip">
   <span>SAMPLE: <strong>{patient.sample}</strong></span>
@@ -87,8 +88,8 @@
       <div class="meters">
         {#each patient.risk as item (item.label)}
           <div class="meter-row">
-            <Meter label="{item.label}: {item.level}" value={item.value} caption="{item.value}% OF 100%" tone={item.tone === "high" ? "high" : item.tone === "caution" ? "caution" : "default"} />
-            <StatusChip tone={item.tone === "high" ? "high" : item.tone === "caution" ? "caution" : "normal"}>{item.level}</StatusChip>
+            <Meter label="{item.label}: {item.level}" value={item.value} caption="{item.value}% OF 100%" tone={meterTone(item.tone)} />
+            <StatusChip tone={item.tone}>{item.level}</StatusChip>
           </div>
         {/each}
       </div>
@@ -153,38 +154,6 @@
 </div>
 
 <style>
-  .subnav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 0.25rem 0;
-  }
-
-  .subnav-link {
-    padding: 0.3rem 0.75rem;
-    border-radius: var(--radius-pill);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--on-surface-variant);
-    transition:
-      background-color 120ms linear,
-      color 120ms linear;
-  }
-
-  .subnav-link:hover {
-    background: var(--accent);
-    color: var(--primary);
-  }
-
-  .subnav-link.active {
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-
   .strip {
     display: flex;
     flex-wrap: wrap;

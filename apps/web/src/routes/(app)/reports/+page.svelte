@@ -3,6 +3,7 @@
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
+  import SubNav from "#lib/components/molecules/SubNav.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import {
     aldehydeTrend,
@@ -26,11 +27,7 @@
   <title>RANKEDBOLT — Deep Dive Analytics</title>
 </svelte:head>
 
-<nav class="subnav" aria-label="Analytics sections">
-  {#each subnav as section, index (section)}
-    <a class="subnav-link" class:active={index === 3} href="#analytics">{section}</a>
-  {/each}
-</nav>
+<SubNav sections={subnav} activeIndex={3} label="Analytics sections" />
 
 <div class="head">
   <h1>Deep Dive Analytics</h1>
@@ -65,38 +62,6 @@
 </div>
 
 <style>
-  .subnav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 0.25rem 0;
-  }
-
-  .subnav-link {
-    padding: 0.3rem 0.75rem;
-    border-radius: var(--radius-pill);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--on-surface-variant);
-    transition:
-      background-color 120ms linear,
-      color 120ms linear;
-  }
-
-  .subnav-link:hover {
-    background: var(--accent);
-    color: var(--primary);
-  }
-
-  .subnav-link.active {
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-
   .head {
     display: flex;
     align-items: center;
