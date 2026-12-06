@@ -15,9 +15,9 @@
 
 <style>
   .page {
-    width: 100%;
+    width: min(100%, 1920px);
     margin: 0 auto;
-    padding: 1.5rem var(--gutter-desktop) 3rem;
+    padding: 1.5rem clamp(2rem, 2.5vw, 3.5rem) 3rem;
   }
 
   .shell {
