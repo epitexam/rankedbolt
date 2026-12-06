@@ -43,7 +43,7 @@
     padding: 0.4rem 0.75rem 0.5rem;
     border-bottom: 1px solid var(--outline-variant);
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -55,7 +55,7 @@
   .table-wrap :global(td) {
     padding: 0.6rem 0.75rem;
     border-bottom: 1px solid var(--outline-variant);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--on-surface);
   }
 

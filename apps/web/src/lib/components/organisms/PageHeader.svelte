@@ -40,7 +40,7 @@
   .eyebrow {
     margin: 0 0 0.35rem;
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -59,7 +59,7 @@
 
   .description {
     margin: 0.35rem 0 0;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--on-surface-variant);
   }
 

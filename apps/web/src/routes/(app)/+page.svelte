@@ -156,7 +156,7 @@
 
   .greeting {
     margin: 0.4rem 0 0;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--on-surface-variant);
   }
 
@@ -173,7 +173,7 @@
     padding: 0.4rem 0.9rem;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -218,7 +218,7 @@
     gap: 0.6rem;
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--outline-variant);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -236,7 +236,7 @@
     height: 20px;
     border-radius: var(--radius-pill);
     background: rgb(244 247 236 / 14%);
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .rows {
@@ -246,7 +246,7 @@
   }
 
   .view {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -255,7 +255,7 @@
   }
 
   .insight-aside {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -272,7 +272,7 @@
   }
 
   .insight-value span {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 0.06em;
     color: var(--on-surface-variant);
   }
@@ -297,7 +297,7 @@
   .schedule li {
     padding: 0.55rem 0;
     border-bottom: 1px dotted var(--outline);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--on-surface);
   }
@@ -311,7 +311,7 @@
     padding: 0.45rem 0.9rem;
     border-radius: var(--radius-pill);
     background: var(--accent-strong);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.04em;
   }
@@ -325,7 +325,7 @@
     display: flex;
     justify-content: space-around;
     margin-top: 0.5rem;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--on-surface-variant);
@@ -366,7 +366,7 @@
   }
 
   .result-label {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;

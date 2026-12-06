@@ -58,7 +58,7 @@
   .eyebrow {
     margin: 0 0 0.75rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.1em;
     color: var(--on-surface-variant);
     text-transform: uppercase;
@@ -75,7 +75,7 @@
 
   .subtitle {
     margin: 0 0 2rem;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 22px;
     color: var(--on-surface-variant);
   }
@@ -83,7 +83,7 @@
   .canvas-caption {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.12em;
     color: var(--on-surface-variant);
     text-align: center;
@@ -111,7 +111,7 @@
     }
 
     .eyebrow {
-      font-size: 9px;
+      font-size: 11px;
     }
 
     h1 {
@@ -120,12 +120,12 @@
     }
 
     .subtitle {
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 1.25rem;
     }
 
     .canvas-caption {
-      font-size: 9px;
+      font-size: 11px;
     }
   }
 </style>

@@ -65,14 +65,14 @@
 
   .title {
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--on-surface);
   }
 
   .detail {
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

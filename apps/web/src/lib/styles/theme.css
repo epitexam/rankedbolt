@@ -7,7 +7,7 @@
   --surface-high: #e9eed3;
   --surface-highest: #dfe7be;
   --on-surface: #1d231a;
-  --on-surface-variant: #70766a;
+  --on-surface-variant: #5c6257;
   --outline: #cfd0c4;
   --outline-variant: #e6e6dd;
   --primary: #253716;
@@ -27,9 +27,9 @@
   --on-band: #f4f7ec;
   --on-band-variant: #b9c4a4;
 
-  --caution: #8a6a1f;
+  --caution: #6e5417;
   --caution-container: #f4e9c8;
-  --positive: #3c6b34;
+  --positive: #33592c;
   --positive-container: #dcead0;
 
   --radius-sm: 6px;

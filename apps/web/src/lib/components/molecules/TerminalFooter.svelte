@@ -8,7 +8,7 @@
     border-top: 1px solid var(--outline-variant);
     padding: 1rem 1.5rem;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     color: var(--on-surface-variant);
     text-align: left;
@@ -27,7 +27,7 @@
   @media (max-width: 767px) {
     .terminal-footer {
       padding: 0.75rem 1rem;
-      font-size: 9px;
+      font-size: 11px;
     }
   }
 </style>

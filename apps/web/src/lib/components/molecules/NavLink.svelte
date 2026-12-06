@@ -29,7 +29,7 @@
     padding: 0.4rem 0.9rem;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-decoration: none;

@@ -164,7 +164,7 @@
   .subnav-link {
     padding: 0.3rem 0.75rem;
     border-radius: var(--radius-pill);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -192,7 +192,7 @@
     padding: 0.7rem 1.1rem;
     border-radius: var(--radius-md);
     background: var(--surface);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -232,7 +232,7 @@
     gap: 0.75rem;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--outline-variant);
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -260,7 +260,7 @@
 
   .steps p {
     margin: 0 0 0.5rem;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -284,7 +284,7 @@
   }
 
   .integrity {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -293,7 +293,7 @@
 
   .heatmap-title {
     margin: 0 0 0.6rem;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -302,7 +302,7 @@
 
   .session {
     margin: 0.75rem 0 0;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -311,7 +311,7 @@
 
   .note {
     margin: 0.5rem 0 0;
-    font-size: 12px;
+    font-size: 13px;
     font-style: italic;
     line-height: 1.5;
     color: var(--on-surface-variant);
@@ -319,7 +319,7 @@
 
   .drivers-title {
     margin: 0 0 0.5rem;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -338,7 +338,7 @@
     justify-content: space-between;
     padding: 0.35rem 0;
     border-bottom: 1px dotted var(--outline);
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -352,7 +352,7 @@
     padding: 0.7rem 0.9rem;
     border: 1px solid var(--outline-variant);
     border-radius: var(--radius-sm);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--on-surface);
   }
@@ -362,14 +362,14 @@
     padding: 0.7rem 0.9rem;
     border-radius: var(--radius-sm);
     background: var(--caution-container);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--caution);
   }
 
   .finding-title {
     margin: 0.9rem 0 0.25rem;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -378,14 +378,14 @@
 
   .finding {
     margin: 0 0 0.9rem;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--on-surface);
   }
 
   .assistant-question {
     margin: 0 0 0.75rem;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;

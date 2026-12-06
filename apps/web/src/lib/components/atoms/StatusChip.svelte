@@ -20,7 +20,7 @@
     border-radius: var(--radius-pill);
     background: var(--surface-container);
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     line-height: 1.6;

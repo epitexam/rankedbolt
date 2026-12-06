@@ -47,7 +47,7 @@
     align-items: center;
     gap: 0.35rem;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;

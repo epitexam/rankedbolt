@@ -76,7 +76,7 @@
   .subnav-link {
     padding: 0.3rem 0.75rem;
     border-radius: var(--radius-pill);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -139,7 +139,7 @@
 
   .note {
     margin: 0 0 0.9rem;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--on-surface);
   }

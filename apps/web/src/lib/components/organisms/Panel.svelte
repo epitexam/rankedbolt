@@ -48,7 +48,7 @@
   h2 {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;

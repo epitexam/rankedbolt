@@ -14,7 +14,7 @@
     border-radius: var(--radius-sm);
     background: var(--surface-container);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;

@@ -23,7 +23,7 @@
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
   }
 

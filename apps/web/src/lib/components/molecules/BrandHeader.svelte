@@ -22,7 +22,7 @@
   .brand {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: -0.02em;
     color: var(--on-band);
   }
@@ -30,7 +30,7 @@
   .brand span {
     font-family: var(--font-mono);
     font-weight: 500;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--on-band-variant);
@@ -42,11 +42,11 @@
     }
 
     .brand {
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .brand span {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 </style>

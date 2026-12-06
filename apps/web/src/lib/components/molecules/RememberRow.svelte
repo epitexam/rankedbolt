@@ -12,6 +12,6 @@
   .options {
     margin: 0.25rem 0 1.25rem;
     font-family: var(--font-body);
-    font-size: 13px;
+    font-size: 14px;
   }
 </style>

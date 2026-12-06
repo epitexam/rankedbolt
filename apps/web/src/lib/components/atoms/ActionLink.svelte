@@ -27,7 +27,7 @@
     align-items: center;
     gap: 0.35rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -43,7 +43,7 @@
 
   @media (max-width: 767px) {
     .action {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 </style>

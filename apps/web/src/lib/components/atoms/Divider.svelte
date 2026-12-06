@@ -11,7 +11,7 @@
     gap: 0.75rem;
     margin: 1rem 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     color: var(--on-surface-variant);
     text-transform: uppercase;
   }

@@ -32,7 +32,7 @@
     gap: 0.5rem;
     padding: 0.55rem 0.9rem;
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -73,14 +73,14 @@
     width: auto;
     min-height: 32px;
     padding: 0.3rem 0.75rem;
-    font-size: 11px;
+    font-size: 13px;
     white-space: nowrap;
     border-radius: var(--radius-pill);
   }
 
   @media (max-width: 767px) {
     .button {
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 0.04em;
       white-space: normal;
     }
