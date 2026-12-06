@@ -20,6 +20,6 @@
   .divider::after {
     content: "";
     flex: 1;
-    border-top: 1px dotted var(--outline);
+    border-top: 1px solid var(--outline);
   }
 </style>

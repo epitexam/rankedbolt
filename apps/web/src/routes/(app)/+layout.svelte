@@ -15,23 +15,25 @@
 
 <style>
   .page {
-    width: min(100%, 1320px);
+    width: min(100%, 1400px);
     margin: 0 auto;
-    padding: 2rem 1rem;
+    padding: 1.5rem var(--gutter-desktop) 3rem;
   }
 
   .shell {
-    background: var(--surface);
-    border: 1px solid var(--outline);
-    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (max-width: 1023px) {
+    .page {
+      padding: 1rem 1.5rem 2rem;
+    }
   }
 
   @media (max-width: 767px) {
     .page {
-      padding: 1rem;
-    }
-
-    .shell {
       padding: 1rem;
     }
   }

@@ -63,7 +63,7 @@
 
   .soft {
     background: var(--surface-container);
-    border: 1px dashed var(--outline);
+    border: 1px solid var(--outline);
   }
 
   .soft:hover {

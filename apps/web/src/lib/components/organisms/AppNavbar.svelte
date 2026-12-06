@@ -32,7 +32,7 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">RANKED-BOLT</a>
+    <a class="brand" href="/">RANKED-BOLT <span>/ ANALYTIQUE</span></a>
 
     <div class="search">
       <Input id="nav-search" icon="search" placeholder="RECHERCHER..." compact bind:value={query} />
@@ -72,8 +72,8 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    background: var(--surface);
-    border-bottom: 1px dashed var(--outline);
+    background: var(--band);
+    border-bottom: 2px solid var(--accent);
   }
 
   .row-inner {
@@ -87,7 +87,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 52px;
+    min-height: 56px;
     padding-block: 0.5rem;
   }
 
@@ -97,9 +97,17 @@
     font-size: 15px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--on-surface);
+    color: var(--on-band);
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  .brand span {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--on-band-variant);
   }
 
   .search {
@@ -115,6 +123,38 @@
     flex: none;
     flex-wrap: wrap;
     justify-content: flex-end;
+    --on-surface: var(--on-band);
+    --on-surface-variant: var(--on-band-variant);
+  }
+
+  .primary :global(.nav-link.solid) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+  }
+
+  .primary :global(.nav-link.soft) {
+    background: transparent;
+    border: 1px solid var(--on-band-variant);
+    color: var(--on-band);
+  }
+
+  .primary :global(.nav-link.soft:hover) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
+  }
+
+  .primary :global(.button.secondary) {
+    background: transparent;
+    border: 1px solid var(--on-band-variant);
+    color: var(--on-band);
+  }
+
+  .primary :global(.button.secondary:hover) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--primary);
   }
 
   .menu-toggle {
@@ -124,9 +164,9 @@
     width: 32px;
     height: 32px;
     flex: none;
-    border: 1px solid var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
+    border: 1px solid var(--on-band-variant);
+    background: transparent;
+    color: var(--on-band);
   }
 
   @media (max-width: 1279px) {
@@ -170,8 +210,8 @@
       max-width: calc(100% - 2 * var(--gutter));
       padding: 0.75rem;
       margin: 0;
-      background: var(--surface);
-      border: 1px dashed var(--outline);
+      background: var(--band);
+      border: 1px solid var(--accent);
       z-index: 20;
     }
 

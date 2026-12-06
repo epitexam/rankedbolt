@@ -39,13 +39,13 @@
     justify-content: center;
     gap: 2.5rem;
     padding: 3rem 1.25rem;
-    background: var(--canvas-secure);
   }
 
   .terminal {
     width: min(100%, 680px);
     background: var(--surface);
     border: 1px solid var(--outline);
+    box-shadow: 0 2px 0 var(--band);
   }
 
   .terminal-body {
@@ -83,7 +83,7 @@
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.12em;
-    color: var(--accent);
+    color: var(--on-surface-variant);
     text-align: center;
     text-transform: uppercase;
   }

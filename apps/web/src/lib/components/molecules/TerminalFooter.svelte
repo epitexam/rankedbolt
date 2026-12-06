@@ -5,14 +5,15 @@
 
 <style>
   .terminal-footer {
-    border-top: 1px dashed var(--outline);
+    border-top: 1px solid var(--outline-variant);
     padding: 1rem 1.5rem;
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.08em;
-    color: var(--on-surface);
+    color: var(--on-surface-variant);
     text-align: left;
     text-transform: uppercase;
+    background: var(--surface-low);
   }
 
   .terminal-footer p {

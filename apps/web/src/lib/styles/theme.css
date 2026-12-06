@@ -1,38 +1,39 @@
 :root {
-  --surface: #f8fbf0;
-  --surface-dim: #d8dbd1;
-  --surface-low: #f2f5eb;
-  --surface-container: #ecefe5;
-  --surface-high: #e6e9df;
-  --surface-highest: #e1e4da;
-  --on-surface: #191d17;
-  --on-surface-variant: #444842;
-  --outline: #747871;
-  --outline-variant: #8d9981;
-  --primary: #1a2619;
-  --primary-hover: #162215;
-  --on-primary: #f4f6f0;
-  --accent: #c8dba3;
-  --accent-strong: #d4e7ae;
-  --focus-ink: #365314;
-  --error: #ba1a1a;
-  --error-container: #ffdad6;
-  --error-ink: #93000a;
-  --field: #edf0e8;
-  /* Pale bone-sage canvas used by the application templates. */
-  --canvas-base: #e8ebe1;
-  --grid-dot: rgb(125 138 112 / 15%);
+  --surface: #fcfbf5;
+  --surface-dim: #e3e0d2;
+  --surface-low: #f4f2e7;
+  --surface-container: #edeadd;
+  --surface-high: #e7e4d6;
+  --surface-highest: #e0ddcd;
+  --on-surface: #20261e;
+  --on-surface-variant: #5f6455;
+  --outline: #8f947f;
+  --outline-variant: #c9cbb8;
+  --primary: #1e392a;
+  --primary-hover: #152b1f;
+  --on-primary: #f2f4ea;
+  --accent: #c6d6a4;
+  --accent-strong: #d4e0b2;
+  --focus-ink: #33511f;
+  --error: #b3261e;
+  --error-container: #f6dcd4;
+  --error-ink: #8c1d18;
+  --field: #f1efe2;
+  /* Cream biotech canvas used by the application templates. */
+  --canvas-base: #efeadd;
+  --grid-dot: rgb(94 104 82 / 14%);
 
-  /* Dark terminal canvas reserved for login, register and error pages. */
-  --canvas-center: #5a6549;
-  --canvas-mid: #3b4433;
-  --canvas-edge: #292e25;
-  --canvas-secure: radial-gradient(
-    circle at 50% 35%,
-    var(--canvas-center) 0%,
-    var(--canvas-mid) 45%,
-    var(--canvas-edge) 100%
-  );
+  /* Deep forest band color for header bars, panel headers and footers. */
+  --band: #1e392a;
+  --band-hover: #152b1f;
+  --on-band: #e9eddc;
+  --on-band-variant: #a8b598;
+
+  /* Status colors used by result chips and risk levels. */
+  --caution: #9a6b1a;
+  --caution-container: #f1e2bd;
+  --positive: #3c6b34;
+  --positive-container: #ddeacd;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Hanken Grotesk", sans-serif;

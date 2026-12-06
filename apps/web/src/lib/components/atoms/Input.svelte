@@ -55,7 +55,7 @@
     width: 100%;
     height: 42px;
     padding: 0 0.75rem;
-    border: 1px dashed var(--outline);
+    border: 1px solid var(--outline);
     background: var(--field);
     color: var(--on-surface);
     font-family: var(--font-mono);

@@ -82,7 +82,7 @@
 
 <style>
   .form-frame {
-    border: 1px dashed var(--outline-variant);
+    border: 1px solid var(--outline-variant);
     background: var(--surface-container);
     padding: 1.75rem;
     text-align: left;
@@ -99,7 +99,7 @@
     gap: 0.75rem;
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px solid var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

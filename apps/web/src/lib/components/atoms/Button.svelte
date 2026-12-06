@@ -61,7 +61,7 @@
   }
 
   .secondary {
-    border: 1px dashed var(--outline);
+    border: 1px solid var(--outline);
     background: var(--accent-strong);
     color: var(--primary);
   }

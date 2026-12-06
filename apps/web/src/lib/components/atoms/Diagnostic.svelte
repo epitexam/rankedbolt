@@ -11,7 +11,7 @@
   .diagnostic {
     margin: 0 0 1.25rem;
     padding: 0.5rem 0.75rem;
-    border: 1px dotted var(--outline);
+    border: 1px solid var(--outline);
     background: var(--surface-high);
     font-family: var(--font-mono);
     font-size: 11px;
