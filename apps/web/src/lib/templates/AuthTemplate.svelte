@@ -27,7 +27,7 @@
     </div>
     <TerminalFooter />
   </section>
-  <p class="canvas-caption">TERMINAL SÉCURISÉ RANKED-BOLT <span>•</span> NODE EU-WEST-01</p>
+  <p class="canvas-caption">RANKEDBOLT SECURE TERMINAL <span>•</span> NODE EU-WEST-01</p>
 </main>
 
 <style>

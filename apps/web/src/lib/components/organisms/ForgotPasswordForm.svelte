@@ -32,10 +32,10 @@
 
   <FormField
     id="forgot-email"
-    label="EMAIL DU COMPTE"
-    hint="COMPTE"
+    label="ACCOUNT EMAIL"
+    hint="ACCOUNT"
     type="email"
-    placeholder="utilisateur@ranked-bolt.io"
+    placeholder="user@rankedbolt.io"
     icon="mail"
     autocomplete="email"
     required
@@ -43,12 +43,12 @@
   />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[ENVOI...]" : "[ENVOYER LE LIEN]"}</span>
+    <span>{busy ? "[SENDING...]" : "[SEND LINK]"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+    <ActionLink href="/login" icon="arrow-left">[BACK TO SIGN IN]</ActionLink>
   </div>
 </form>
 

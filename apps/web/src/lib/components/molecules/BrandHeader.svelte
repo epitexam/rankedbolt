@@ -3,7 +3,7 @@
 </script>
 
 <header class="terminal-header">
-  <div class="brand">RANKED-BOLT <span>/ {product}</span></div>
+  <div class="brand">RANKEDBOLT <span>/ {product}</span></div>
 </header>
 
 <style>

@@ -47,19 +47,19 @@
   {#if verificationPending && onresend}
     <div class="resend">
       <Button compact variant="secondary" disabled={resendBusy} onclick={onresend}>
-        {resendBusy ? "[ENVOI...]" : "[RENVOYER LE LIEN]"}
+        {resendBusy ? "[SENDING...]" : "[RESEND LINK]"}
       </Button>
     </div>
   {/if}
 
   <FormField
     id="email"
-    label="IDENTIFIANT OU EMAIL"
-    hint="COMPTE"
+    label="EMAIL OR USERNAME"
+    hint="ACCOUNT"
     type="email"
-    placeholder="utilisateur@ranked-bolt.io"
+    placeholder="user@rankedbolt.io"
     icon="mail"
-    tag="VALIDÉ"
+    tag="VALIDATED"
     autocomplete="username"
     required
     bind:value={email}
@@ -70,13 +70,13 @@
   <RememberRow bind:checked={remember} />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[AUTHENTIFICATION...]" : "SE CONNECTER AU TABLEAU DE BORD"}</span>
+    <span>{busy ? "[AUTHENTICATING...]" : "SIGN IN TO DASHBOARD"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/forgot-password" icon="arrow-right">[MOT DE PASSE OUBLIÉ]</ActionLink>
-    <ActionLink href="/register" icon="arrow-right">[CRÉER UN COMPTE]</ActionLink>
+    <ActionLink href="/forgot-password" icon="arrow-right">[FORGOT PASSWORD]</ActionLink>
+    <ActionLink href="/register" icon="arrow-right">[CREATE ACCOUNT]</ActionLink>
   </div>
 </form>
 

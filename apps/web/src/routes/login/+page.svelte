@@ -16,11 +16,11 @@
   const next = safeNext(page.url.searchParams.get("next"));
 
   if (page.url.searchParams.get("registered") === "1") {
-    message = "[COMPTE_CREE] Connectez-vous pour continuer";
+    message = "[ACCOUNT_CREATED] Sign in to continue";
   }
 
   if (page.url.searchParams.get("reset") === "1") {
-    message = "[MOT_DE_PASSE_MODIFIE] Connectez-vous pour continuer";
+    message = "[PASSWORD_UPDATED] Sign in to continue";
   }
 
   async function signIn(credentials: {
@@ -39,7 +39,7 @@
 
       if (status === 403) {
         messageKind = "error";
-        message = "[VERIFICATION_REQUIRED] Vérifiez votre email avant de continuer";
+        message = "[VERIFICATION_REQUIRED] Verify your email before continuing";
         verificationEmail = credentials.email;
         verificationPending = true;
         return;
@@ -51,7 +51,7 @@
     }
 
     messageKind = "info";
-    message = "[SESSION_OK] Redirection en cours...";
+    message = "[SESSION_OK] Redirecting...";
     await goto(next);
   }
 
@@ -72,20 +72,20 @@
     }
 
     messageKind = "info";
-    message = "[LIEN_ENVOYE] Consultez votre boîte mail";
+    message = "[LINK_SENT] Check your inbox";
   }
 
 </script>
 
 <svelte:head>
-  <title>Connexion — Ranked-Bolt</title>
-  <meta name="description" content="Terminal d'analyse compétitive Ranked-Bolt" />
+  <title>Sign In — RANKEDBOLT</title>
+  <meta name="description" content="RANKEDBOLT competitive analysis terminal" />
 </svelte:head>
 
 <AuthTemplate
-  eyebrow="ESPACE RANKED-BOLT"
-  title="Connexion"
-  subtitle="Accédez à votre espace RANKED-BOLT."
+  eyebrow="RANKEDBOLT ACCESS"
+  title="Sign In"
+  subtitle="Access your RANKEDBOLT account."
 >
   <LoginForm
     {busy}

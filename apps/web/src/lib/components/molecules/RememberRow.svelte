@@ -5,7 +5,7 @@
 </script>
 
 <div class="options">
-  <Checkbox bind:checked>Se souvenir de ce poste</Checkbox>
+  <Checkbox bind:checked>Remember this device</Checkbox>
 </div>
 
 <style>

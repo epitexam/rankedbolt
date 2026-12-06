@@ -33,7 +33,7 @@
 
   <PasswordField
     id="new-password"
-    label="NOUVEAU MOT DE PASSE"
+    label="NEW PASSWORD"
     placeholder="••••••••••••••••"
     autocomplete="new-password"
     minlength={12}
@@ -42,7 +42,7 @@
 
   <PasswordField
     id="confirm-password"
-    label="CONFIRMER LE MOT DE PASSE"
+    label="CONFIRM PASSWORD"
     placeholder="••••••••••••••••"
     autocomplete="new-password"
     minlength={12}
@@ -50,12 +50,12 @@
   />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[MODIFICATION...]" : "[MODIFIER LE MOT DE PASSE]"}</span>
+    <span>{busy ? "[UPDATING...]" : "[UPDATE PASSWORD]"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+    <ActionLink href="/login" icon="arrow-left">[BACK TO SIGN IN]</ActionLink>
   </div>
 </form>
 

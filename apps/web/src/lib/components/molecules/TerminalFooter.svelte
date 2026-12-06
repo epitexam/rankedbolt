@@ -1,6 +1,6 @@
 <footer class="terminal-footer">
-  <p>RANKED-BOLT <span>•</span> RANKED-BOLT SAS © 2026</p>
-  <p>CHIFFREMENT 256-BIT AES <span>•</span> SESSIONS CHIFFRÉES</p>
+  <p>RANKED-BOLT <span>•</span> RANKEDBOLT © 2026</p>
+  <p>256-BIT AES ENCRYPTION <span>•</span> ENCRYPTED SESSIONS</p>
 </footer>
 
 <style>

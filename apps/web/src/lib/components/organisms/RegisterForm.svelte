@@ -41,9 +41,9 @@
 
   <FormField
     id="name"
-    label="NOM D'UTILISATEUR"
-    hint="IDENTITÉ"
-    placeholder="Camille Martin"
+    label="USERNAME"
+    hint="IDENTITY"
+    placeholder="Alex Martin"
     icon="user"
     tag="ID"
     autocomplete="name"
@@ -54,11 +54,11 @@
   <FormField
     id="email"
     label="EMAIL"
-    hint="COMPTE"
+    hint="ACCOUNT"
     type="email"
-    placeholder="utilisateur@ranked-bolt.io"
+    placeholder="user@rankedbolt.io"
     icon="mail"
-    tag="VALIDÉ"
+    tag="VALIDATED"
     autocomplete="username"
     required
     bind:value={email}
@@ -68,28 +68,28 @@
     id="password"
     tag="AES"
     autocomplete="new-password"
-    placeholder="12 caractères minimum"
+    placeholder="12 characters minimum"
     minlength={12}
     bind:value={password}
   />
 
   <PasswordField
     id="confirm"
-    label="CONFIRMER LE MOT DE PASSE"
+    label="CONFIRM PASSWORD"
     tag="OK"
     autocomplete="new-password"
-    placeholder="Répéter le mot de passe"
+    placeholder="Repeat password"
     minlength={12}
     bind:value={confirm}
   />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[ENREGISTREMENT...]" : "CRÉER LE COMPTE UTILISATEUR"}</span>
+    <span>{busy ? "[REGISTERING...]" : "CREATE USER ACCOUNT"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+    <ActionLink href="/login" icon="arrow-left">[BACK TO SIGN IN]</ActionLink>
   </div>
 </form>
 
