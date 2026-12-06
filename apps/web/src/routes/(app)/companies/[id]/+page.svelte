@@ -101,12 +101,20 @@
           </div>
         {/each}
       </dl>
+      <div class="confidence">
+        <div class="confidence-head">
+          <span>DATA CONFIDENCE</span>
+          <strong>{company.confidence}</strong>
+        </div>
+        <div class="confidence-bar"><span style:width="{company.confidence}"></span></div>
+      </div>
       <div class="spark-block">
         <div class="spark-head">
           <span class="spark-label">AI SCORE — 90D</span>
           <strong class="spark-value">{lastScore}/100</strong>
         </div>
         <div class="spark-plot"><Sparkline points={company.trend} /></div>
+        <p class="ov-foot">LAST IMPORT: NOV 28 · NEXT RE-MODERATION: DEC 12</p>
       </div>
     </Panel>
 
@@ -258,13 +266,9 @@
   }
 
   .side :global(.panel),
+  .center :global(.panel),
   .right :global(.panel) {
-    flex: 1 1 auto;
-  }
-
-  .center :global(.panel:nth-child(1)),
-  .center :global(.panel:nth-child(3)) {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
   }
 
   .stat-duo {
@@ -339,8 +343,48 @@
     overflow-wrap: anywhere;
   }
 
+  .confidence {
+    margin-top: 1.1rem;
+  }
+
+  .confidence-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .confidence-head span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
+  .confidence-head strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--on-band);
+  }
+
+  .confidence-bar {
+    height: 10px;
+    border: 1px solid rgb(248 248 244 / 30%);
+    background: rgb(248 248 244 / 8%);
+  }
+
+  .confidence-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+
   .spark-block {
-    margin-top: auto;
+    margin-top: 1.1rem;
     padding-top: 0.9rem;
     border-top: 1px dashed rgb(248 248 244 / 30%);
   }
@@ -373,10 +417,18 @@
     color: var(--accent);
   }
 
+  .ov-foot {
+    margin: 0.8rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
   .steps {
     display: flex;
     flex-direction: column;
-    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -421,7 +473,7 @@
   }
 
   .steps-foot {
-    margin-top: auto;
+    margin-top: 0.9rem;
     padding-top: 0.85rem;
     border-top: 1px dashed var(--outline-variant);
     font-family: var(--font-mono);
