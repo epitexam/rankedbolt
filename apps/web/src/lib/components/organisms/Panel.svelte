@@ -5,13 +5,13 @@
     title,
     count,
     aside,
-    tone = "plain",
+    tone = "paper",
     children,
   }: {
     title: string;
-    count?: string | number;
+    count?: string;
     aside?: Snippet;
-    tone?: "plain" | "accent" | "ink";
+    tone?: "paper" | "ink" | "sage";
     children: Snippet;
   } = $props();
 </script>
@@ -33,34 +33,34 @@
   .panel {
     display: flex;
     flex-direction: column;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     background: var(--surface);
     overflow: hidden;
   }
 
   .panel-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.6rem;
-    padding: 1rem 1.1rem 0.5rem;
+    padding: 0.9rem 1.1rem 0.4rem;
   }
 
   h2 {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--on-surface);
   }
 
   .count {
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1;
-    color: var(--primary);
+    color: var(--on-surface);
   }
 
   .head-aside {
@@ -75,20 +75,12 @@
     padding: 0.25rem 1.1rem 1rem;
   }
 
-  .accent {
-    background: var(--accent);
-  }
-
-  .accent .count {
-    color: var(--primary);
-  }
-
   .ink {
     background: var(--band);
     --on-surface: var(--on-band);
     --on-surface-variant: var(--on-band-variant);
-    --outline-variant: rgb(246 248 242 / 22%);
-    --surface-container: rgb(246 248 242 / 10%);
+    --outline-variant: rgb(244 247 236 / 22%);
+    --surface-container: rgb(244 247 236 / 10%);
   }
 
   .ink h2 {
@@ -107,14 +99,18 @@
   }
 
   .ink :global(.button.secondary:hover) {
-    background: rgb(246 248 242 / 12%);
+    background: rgb(244 247 236 / 12%);
     border-color: var(--on-band);
     color: var(--on-band);
   }
 
+  .sage {
+    background: var(--accent-strong);
+  }
+
   @media (max-width: 767px) {
     .panel-head {
-      padding: 0.85rem 0.9rem 0.4rem;
+      padding: 0.8rem 0.9rem 0.35rem;
     }
 
     .panel-body {

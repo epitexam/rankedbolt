@@ -1,43 +1,40 @@
 :root {
-  --surface: #ffffff;
-  --surface-dim: #e3e3db;
+  /* Palette sampled from the PULMIFY dashboard and BIOTECH sheet templates. */
+  --surface: #fdfdfd;
+  --surface-dim: #e6e6dd;
   --surface-low: #f4f5ee;
-  --surface-container: #eff0e8;
-  --surface-high: #e9ecdc;
-  --surface-highest: #c9d8c0;
-  --on-surface: #1d231c;
-  --on-surface-variant: #5c6157;
-  --outline: #c9c9c0;
-  --outline-variant: #e0e0d8;
-  --primary: #2e4a3d;
-  --primary-hover: #243b30;
-  --on-primary: #f6f8f2;
-  --accent: #c9d8c0;
-  --accent-strong: #d9e4cf;
-  --focus-ink: #2e4a3d;
+  --surface-container: #eff0e6;
+  --surface-high: #e9eed3;
+  --surface-highest: #dfe7be;
+  --on-surface: #1d231a;
+  --on-surface-variant: #70766a;
+  --outline: #cfd0c4;
+  --outline-variant: #e6e6dd;
+  --primary: #253716;
+  --primary-hover: #1c2a11;
+  --on-primary: #f4f7ec;
+  --accent: #dfe7be;
+  --accent-strong: #e9eed3;
+  --focus-ink: #253716;
   --error: #b3261e;
-  --error-container: #f6dcd4;
+  --error-container: #f8dcd7;
   --error-ink: #8c1d18;
   --field: #f2f3ea;
-  /* Pale sage-beige canvas used by the application templates. */
-  --canvas-base: #f0f1e7;
-  --grid-dot: rgb(94 104 82 / 12%);
+  --canvas-base: #f7f8f1;
 
-  /* Deep forest tone for quick-access panels and emphasised pills. */
-  --band: #2e4a3d;
-  --band-hover: #243b30;
-  --on-band: #f6f8f2;
-  --on-band-variant: #b8c8b4;
+  --band: #253716;
+  --band-hover: #1c2a11;
+  --on-band: #f4f7ec;
+  --on-band-variant: #b9c4a4;
 
-  /* Status colors used by result chips and risk levels. */
   --caution: #8a6a1f;
-  --caution-container: #f1e6c4;
+  --caution-container: #f4e9c8;
   --positive: #3c6b34;
   --positive-container: #dcead0;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
   --font-display: "Space Grotesk", sans-serif;
@@ -46,8 +43,6 @@
 
   --gutter: 1.25rem;
   --gutter-desktop: 2rem;
-  --margin: 1rem;
-  --margin-desktop: 3rem;
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -62,8 +57,6 @@
 body {
   margin: 0;
   background-color: var(--canvas-base);
-  background-image: radial-gradient(var(--grid-dot) 0.6px, transparent 0.6px);
-  background-size: 24px 24px;
   color: var(--on-surface);
   font-family: var(--font-body);
 }

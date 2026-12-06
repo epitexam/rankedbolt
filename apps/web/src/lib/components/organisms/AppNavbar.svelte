@@ -1,7 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import Button from "../atoms/Button.svelte";
   import Icon from "../atoms/Icon.svelte";
   import Input from "../atoms/Input.svelte";
   import NavLink from "../molecules/NavLink.svelte";
@@ -11,10 +10,10 @@
   let menuOpen = $state(false);
 
   const primary = [
-    { label: "TABLEAU DE BORD", href: "/" },
-    { label: "CLASSEMENTS", href: "/classements" },
-    { label: "RAPPORTS", href: "/rapports" },
-    { label: "COMPTE", href: "/compte" },
+    { label: "DASHBOARD", href: "/" },
+    { label: "PATIENT LIST", href: "/patients" },
+    { label: "REPORTS", href: "/reports" },
+    { label: "ACCOUNT", href: "/account" },
   ];
 
   function isActive(href: string): boolean {
@@ -22,8 +21,6 @@
       ? page.url.pathname === "/"
       : page.url.pathname.startsWith(href);
   }
-
-  // Secondary navigation is deferred until the backend exposes the matching routes.
 
   async function signOut() {
     await authClient.signOut();
@@ -39,13 +36,13 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">RANKED-BOLT</a>
+    <a class="brand" href="/">PULMIFY</a>
 
     <div class="search">
-      <Input id="nav-search" icon="search" placeholder="RECHERCHER..." compact bind:value={query} />
+      <Input id="nav-search" icon="search" placeholder="SEARCH PATIENTS..." compact bind:value={query} />
     </div>
 
-    <nav class="primary" aria-label="Navigation principale">
+    <nav class="primary" aria-label="Main navigation">
       {#each primary as item (item.href)}
         <NavLink
           href={item.href}
@@ -56,13 +53,13 @@
           {item.label}
         </NavLink>
       {/each}
-      <Button compact variant="secondary" onclick={signOut}>DÉCONNEXION</Button>
+      <button class="sign-out" type="button" onclick={signOut}>SIGN OUT</button>
     </nav>
 
     <button
       class="menu-toggle"
       type="button"
-      aria-label="Afficher le menu"
+      aria-label="Show menu"
       aria-expanded={menuOpen}
       onclick={() => (menuOpen = !menuOpen)}
     >
@@ -77,8 +74,6 @@
     top: 0;
     z-index: 10;
     width: 100%;
-    max-width: none;
-    margin: 0;
     background: var(--surface);
     border-bottom: 1px solid var(--outline-variant);
   }
@@ -101,9 +96,9 @@
   .brand {
     flex: none;
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--primary);
     text-decoration: none;
@@ -113,7 +108,7 @@
   .search {
     flex: 1 1 auto;
     min-width: 0;
-    max-width: 560px;
+    max-width: 520px;
   }
 
   .primary {
@@ -123,6 +118,25 @@
     flex: none;
     flex-wrap: wrap;
     justify-content: flex-end;
+  }
+
+  .sign-out {
+    min-height: 32px;
+    padding: 0.3rem 0.9rem;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: none;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    transition: color 120ms linear;
+  }
+
+  .sign-out:hover {
+    color: var(--primary);
   }
 
   .menu-toggle {
@@ -163,7 +177,7 @@
     }
 
     .search {
-      max-width: 420px;
+      max-width: 360px;
     }
 
     .primary {
@@ -175,14 +189,14 @@
       flex-direction: column;
       align-items: stretch;
       gap: 0.4rem;
-      min-width: 260px;
+      min-width: 240px;
       max-width: calc(100% - 2 * var(--gutter));
       padding: 0.75rem;
       margin: 0;
       background: var(--surface);
       border: 1px solid var(--outline-variant);
       border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgb(29 35 28 / 12%);
+      box-shadow: 0 8px 24px rgb(29 35 26 / 12%);
       z-index: 20;
     }
 
@@ -203,7 +217,7 @@
     }
 
     .search {
-      max-width: 240px;
+      max-width: 200px;
     }
 
     .primary {
