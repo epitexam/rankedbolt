@@ -43,7 +43,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 1rem 1.1rem 0.5rem;
+    padding: 1.05rem 1.1rem 0.6rem;
   }
 
   h2 {
@@ -76,7 +76,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    padding: 0.5rem 1.1rem 1.1rem;
+    padding: 0.65rem 1.1rem 1.2rem;
   }
 
   .ink {

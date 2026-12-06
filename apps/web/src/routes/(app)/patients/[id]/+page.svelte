@@ -273,13 +273,14 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    gap: 0.9rem;
+    gap: 1.25rem;
   }
 
   .steps p {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.6rem;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.5;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -290,7 +291,7 @@
     flex-direction: column;
     flex: 1;
     justify-content: space-evenly;
-    gap: 0.9rem;
+    gap: 1.1rem;
   }
 
   .meter-row {
@@ -312,7 +313,7 @@
   }
 
   .heatmap-title {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.75rem;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -321,7 +322,7 @@
   }
 
   .session {
-    margin: 0.75rem 0 0;
+    margin: 1rem 0 0;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -330,15 +331,15 @@
   }
 
   .note {
-    margin: 0.5rem 0 0;
+    margin: 0.75rem 0 0;
     font-size: 13px;
     font-style: italic;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--on-surface-variant);
   }
 
   .drivers-title {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.65rem;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -360,7 +361,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0.5rem 0;
+    padding: 0.65rem 0;
     border-bottom: 1px dotted var(--outline);
     font-size: 13px;
     letter-spacing: 0.04em;
@@ -372,27 +373,27 @@
   }
 
   .rationale-box {
-    margin: 0.9rem 0 0;
-    padding: 0.7rem 0.9rem;
+    margin: 1.15rem 0 0;
+    padding: 0.9rem 1rem;
     border: 1px solid var(--outline-variant);
     border-radius: var(--radius-sm);
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--on-surface);
   }
 
   .rationale-warning {
-    margin: 0.6rem 0 0;
-    padding: 0.7rem 0.9rem;
+    margin: 0.8rem 0 0;
+    padding: 0.9rem 1rem;
     border-radius: var(--radius-sm);
     background: var(--caution-container);
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--caution);
   }
 
   .finding-title {
-    margin: 0.9rem 0 0.25rem;
+    margin: 1.15rem 0 0.35rem;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -401,16 +402,17 @@
   }
 
   .finding {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1.1rem;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--on-surface);
   }
 
   .assistant-question {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.9rem;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.5;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--on-surface);

@@ -143,9 +143,9 @@
   }
 
   .note {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1.15rem;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--on-surface);
   }
 

@@ -321,7 +321,7 @@
     display: flex;
     flex: 1;
     align-items: center;
-    padding: 0.55rem 0;
+    padding: 0.7rem 0;
     border-bottom: 1px dotted var(--outline);
     font-family: var(--font-mono);
     font-size: 13px;

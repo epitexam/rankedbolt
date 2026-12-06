@@ -39,7 +39,7 @@
     justify-content: space-between;
     gap: 0.75rem;
     width: 100%;
-    padding: 0.6rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid var(--outline-variant);
     text-decoration: none;
     color: inherit;
@@ -59,7 +59,7 @@
   .text {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.25rem;
     min-width: 0;
   }
 
@@ -67,12 +67,14 @@
     font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.4;
     color: var(--on-surface);
   }
 
   .detail {
     font-family: var(--font-mono);
     font-size: 13px;
+    line-height: 1.4;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
