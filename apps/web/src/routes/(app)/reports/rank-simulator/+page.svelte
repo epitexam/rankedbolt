@@ -1,5 +1,6 @@
 <script lang="ts">
   import Checkbox from "#lib/components/atoms/Checkbox.svelte";
+  import ChartSplit from "#lib/components/molecules/ChartSplit.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
   import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
@@ -75,10 +76,15 @@
   </Panel>
 
   <Panel title="AI SCORE: 90-DAY TREND" index="03">
-    <StatStrip stats={scoreStats} />
-    <div class="plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={scoreStats} />
+        <p class="note">
+          HISTORICAL 90-DAY TRAJECTORY USED AS THE SIMULATION BASELINE.
+        </p>
+      {/snippet}
       <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
-    </div>
+    </ChartSplit>
   </Panel>
 </div>
 
@@ -88,14 +94,6 @@
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
-  }
-
-  .plot {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 130px;
-    margin-top: 1.1rem;
   }
 
   .scenarios {

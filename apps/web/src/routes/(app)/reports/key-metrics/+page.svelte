@@ -1,5 +1,6 @@
 <script lang="ts">
   import BarsChart from "#lib/components/atoms/BarsChart.svelte";
+  import ChartSplit from "#lib/components/molecules/ChartSplit.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
   import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
@@ -18,6 +19,12 @@
       { label: "HIGH", value: String(stats.high) },
     ];
   })();
+
+  const snapshotStats = [
+    { label: "SALARY INDEX", value: "74%" },
+    { label: "MARKET THRESHOLD", value: "80%" },
+    { label: "GAP", value: "-6 PTS", direction: "down" as const },
+  ];
 </script>
 
 <svelte:head>
@@ -32,21 +39,29 @@
 
 <div class="layout">
   <Panel title="METRICS SNAPSHOT" index="01">
-    <BarsChart items={keyMetricsSnapshot} />
-    <p class="note">
-      SALARY INDEX REMAINS BELOW THE 80% MARKET THRESHOLD, CONSISTENT WITH A MODERATE PAY GAP.
-    </p>
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={snapshotStats} />
+        <p class="note">
+          SALARY INDEX REMAINS BELOW THE 80% MARKET THRESHOLD, CONSISTENT WITH A MODERATE PAY GAP.
+          BENEFITS COVERAGE AND ENGAGEMENT HOLD ABOVE TARGET.
+        </p>
+      {/snippet}
+      <BarsChart items={keyMetricsSnapshot} />
+    </ChartSplit>
   </Panel>
 
   <Panel title="SCORE TREND (12M)" index="02">
-    <StatStrip stats={trendStatsRow} />
-    <div class="plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={trendStatsRow} />
+        <p class="note">
+          STEADY +16 PT RECOVERY SINCE JANUARY. PROGRESSION STALLED IN Q3 DURING THE RESTRUCTURING
+          WINDOW.
+        </p>
+      {/snippet}
       <TrendChart points={scoreTrend12m.points} labels={scoreTrend12m.labels} />
-    </div>
-    <p class="note">
-      STEADY +16 PT RECOVERY SINCE JANUARY. PROGRESSION STALLED IN Q3 DURING THE RESTRUCTURING
-      WINDOW.
-    </p>
+    </ChartSplit>
   </Panel>
 
   <Panel title="GOAL TRACKING" index="03">
@@ -64,14 +79,6 @@
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
-  }
-
-  .plot {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 130px;
-    margin-top: 1.1rem;
   }
 
   .goals {

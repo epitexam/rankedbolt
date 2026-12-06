@@ -137,13 +137,15 @@
           <li><span>{driver.label}</span><strong>{driver.value}</strong></li>
         {/each}
       </ul>
-      <p class="rationale-box">
-        AI CONCLUDES THAT THE REVIEW VOLUME SPIKE AND OVERTIME REPORTS ARE THE PRIMARY DRIVERS OF THE
-        CURRENT LOW RANKEDBOLT SCORE.
-      </p>
-      <p class="rationale-warning">
-        BASED ON THIS ANALYSIS, A RE-MODERATION OF THE PROFILE IN 2 WEEKS IS RECOMMENDED.
-      </p>
+      <div class="boxes">
+        <p class="rationale-box">
+          AI CONCLUDES THAT THE REVIEW VOLUME SPIKE AND OVERTIME REPORTS ARE THE PRIMARY DRIVERS OF
+          THE CURRENT LOW RANKEDBOLT SCORE.
+        </p>
+        <p class="rationale-warning">
+          BASED ON THIS ANALYSIS, A RE-MODERATION OF THE PROFILE IN 2 WEEKS IS RECOMMENDED.
+        </p>
+      </div>
     </Panel>
 
     <Panel title="AI SCORE: 90-DAY TREND" index="07">
@@ -155,7 +157,22 @@
 
     <Panel title="AI ASSISTANT" index="08" tone="sage">
       <p class="assistant-question">WHAT WOULD YOU LIKE TO EXPLORE FURTHER?</p>
-      <Input id="assistant-input" placeholder="GIVE ME A BREAKDOWN OF THE PAY & BENEFITS TREND." />
+      <div class="assistant-log">
+        <p class="log-line user">[YOU] BREAKDOWN OF THE PAY &amp; BENEFITS TREND.</p>
+        <p class="log-line ai">
+          [AI] PAY SENTIMENT IS DOWN 4 PTS OVER 30 DAYS. 62% OF FLAGGED REVIEWS CITE OVERTIME.
+          CONFIDENCE: HIGH.
+        </p>
+      </div>
+      <div class="assistant-chips">
+        <button class="chip" type="button">TURNOVER DRIVERS</button>
+        <button class="chip" type="button">REVIEW ANOMALIES</button>
+        <button class="chip" type="button">SECTOR POSITION</button>
+      </div>
+      <div class="assistant-row">
+        <Input id="assistant-input" placeholder="ASK A QUESTION ABOUT THIS COMPANY..." />
+        <Button variant="primary" compact>ASK</Button>
+      </div>
     </Panel>
   </div>
 </div>
@@ -453,6 +470,73 @@
     color: var(--on-surface);
   }
 
+  .assistant-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .log-line {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+  }
+
+  .log-line.user {
+    color: var(--on-band-variant);
+  }
+
+  .log-line.ai {
+    color: var(--on-band);
+  }
+
+  .assistant-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .chip {
+    padding: 0.4rem 0.75rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-band-variant);
+    transition:
+      border-color 120ms linear,
+      color 120ms linear;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .assistant-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .assistant-row > :global(.input-wrap) {
+    flex: 1;
+  }
+
+  .boxes {
+    display: flex;
+    flex-direction: column;
+  }
+
   .cell-name {
     font-weight: 600;
   }
@@ -471,6 +555,39 @@
   @media (max-width: 1279px) {
     .sheet {
       grid-template-columns: 1fr;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      column-gap: 1.5rem;
+    }
+
+    .profile li:last-child {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .drivers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      column-gap: 1.5rem;
+      align-content: space-evenly;
+    }
+
+    .drivers li:last-child {
+      border-bottom: 1px dotted var(--outline);
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .rationale-box,
+    .rationale-warning {
+      margin: 0;
     }
   }
 </style>

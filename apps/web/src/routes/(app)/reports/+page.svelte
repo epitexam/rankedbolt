@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from "#lib/components/atoms/Icon.svelte";
+  import ChartSplit from "#lib/components/molecules/ChartSplit.svelte";
   import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
@@ -44,10 +45,15 @@
 
 <div class="layout">
   <Panel title="AI SCORE: 90-DAY TREND" index="01">
-    <StatStrip stats={scoreStats} />
-    <div class="trend-plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={scoreStats} />
+        <p class="note">
+          MOMENTUM ACCELERATED OVER THE LAST 30 DAYS AS PUBLISHED REVIEW VOLUME RECOVERED.
+        </p>
+      {/snippet}
       <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
-    </div>
+    </ChartSplit>
   </Panel>
 
   <Panel title="LEADING INDICATORS" index="02">
@@ -207,14 +213,6 @@
     font-size: 13px;
     line-height: 1.65;
     color: var(--on-surface-variant);
-  }
-
-  .trend-plot {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 130px;
-    margin-top: 1.25rem;
   }
 
   .section-grid {

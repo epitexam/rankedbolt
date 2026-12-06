@@ -127,7 +127,9 @@
   </Panel>
 
   <Panel title="UPCOMING WEEK" index="06">
-    <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} rowLabels={upcomingWeek.rowLabels} />
+    <div class="week-plot">
+      <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} rowLabels={upcomingWeek.rowLabels} />
+    </div>
     <div class="day-labels">
       {#each days as day (day)}
         <span>{day}</span>
@@ -360,6 +362,13 @@
   .slot.active {
     background: var(--primary);
     color: var(--on-primary);
+  }
+
+  .week-plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 240px;
   }
 
   .day-labels {

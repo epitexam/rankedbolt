@@ -1,5 +1,6 @@
 <script lang="ts">
   import BarsChart from "#lib/components/atoms/BarsChart.svelte";
+  import ChartSplit from "#lib/components/molecules/ChartSplit.svelte";
   import ComparisonBars from "#lib/components/atoms/ComparisonBars.svelte";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import Icon from "#lib/components/atoms/Icon.svelte";
@@ -108,12 +109,16 @@
   </Panel>
 
   <Panel title="RATING TREND" index="02" tone="sage">
-    <StatStrip stats={ratingTrendStats} />
-    <p class="note">
-      SIGNIFICANT DOWNWARD TREND SINCE Q3 CORRELATES WITH THE LAYOFF ANNOUNCEMENT, SUGGESTING A
-      RESTRUCTURING TRIGGER.
-    </p>
-    <BarsChart items={ratingTrend} />
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={ratingTrendStats} />
+        <p class="note">
+          SIGNIFICANT DOWNWARD TREND SINCE Q3 CORRELATES WITH THE LAYOFF ANNOUNCEMENT, SUGGESTING A
+          RESTRUCTURING TRIGGER.
+        </p>
+      {/snippet}
+      <BarsChart items={ratingTrend} />
+    </ChartSplit>
   </Panel>
 
   <Panel title="RATING VOLATILITY" index="03">
@@ -134,18 +139,21 @@
   </Panel>
 
   <Panel title="CORR. PAY &amp; TURNOVER" index="04">
-    <StatStrip stats={corrStats} />
-    <div class="scatter-plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={corrStats} />
+        <p class="note">
+          CORRELATION (R=0.82) SUGGESTS PAY SENTIMENT DRIVES TURNOVER SIGNAL. EACH DOT IS ONE
+          AGGREGATED REVIEW WINDOW.
+        </p>
+      {/snippet}
       <ScatterChart
-      points={payTurnoverScatter.points}
-      xLabel={payTurnoverScatter.xLabel}
-      yLabel={payTurnoverScatter.yLabel}
-      domain={payTurnoverScatter.domain}
-    />
-    </div>
-    <p class="note">
-      CORRELATION (R=0.82) SUGGESTS PAY SENTIMENT DRIVES TURNOVER SIGNAL.
-    </p>
+        points={payTurnoverScatter.points}
+        xLabel={payTurnoverScatter.xLabel}
+        yLabel={payTurnoverScatter.yLabel}
+        domain={payTurnoverScatter.domain}
+      />
+    </ChartSplit>
   </Panel>
 
   <Panel title="SIDE-BY-SIDE COMPARISON" index="05">
@@ -156,17 +164,27 @@
   </Panel>
 
   <Panel title="AI SCORE: 90-DAY TREND" index="06">
-    <StatStrip stats={scoreStats} />
-    <div class="trend-plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={scoreStats} />
+        <p class="note">
+          DIPS IN THE TRAJECTORY CORRELATE WITH MODERATION WAVES AND REVIEW SPIKES.
+        </p>
+      {/snippet}
       <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
-    </div>
+    </ChartSplit>
   </Panel>
 
   <Panel title="REVIEWS BY TENURE" index="07">
-    <StatStrip stats={tenureStats} />
-    <div class="tenure-plot">
+    <ChartSplit>
+      {#snippet aside()}
+        <StatStrip stats={tenureStats} />
+        <p class="note">
+          REVIEW ACTIVITY PEAKS IN THE 3-5Y BAND, WHERE EMPLOYMENT EXPECTATIONS ARE MOST STABLE.
+        </p>
+      {/snippet}
       <BarsChart items={reviewsByTenure} />
-    </div>
+    </ChartSplit>
   </Panel>
 </div>
 
@@ -321,14 +339,11 @@
     color: var(--on-surface-variant);
   }
 
-  .trend-plot,
-  .tenure-plot,
-  .scatter-plot,
   .heatmap-plot {
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 0;
+    min-height: 320px;
     margin-top: 1.1rem;
   }
 

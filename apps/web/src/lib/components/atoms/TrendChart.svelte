@@ -55,7 +55,7 @@
 
   .plot {
     flex: 1;
-    min-height: 130px;
+    min-height: 210px;
   }
 
   .labels {

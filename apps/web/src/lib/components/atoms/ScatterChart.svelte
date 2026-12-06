@@ -39,7 +39,7 @@
 
   .plot {
     flex: 1;
-    min-height: 220px;
+    min-height: 320px;
   }
 
   .axis-labels {
