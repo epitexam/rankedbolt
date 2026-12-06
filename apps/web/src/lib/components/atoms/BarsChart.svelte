@@ -40,11 +40,14 @@
   .bars {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-height: 0;
     gap: 0.3rem;
   }
 
   .plot {
-    height: 120px;
+    flex: 1;
+    min-height: 120px;
   }
 
   .labels {
@@ -60,7 +63,7 @@
 
   @media (max-width: 767px) {
     .plot {
-      height: 90px;
+      min-height: 90px;
     }
   }
 </style>

@@ -68,11 +68,15 @@
   .heatmap {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-height: 0;
     gap: 4px;
   }
 
   .row {
     display: flex;
+    flex: 1;
+    min-height: 0;
     gap: 4px;
   }
 

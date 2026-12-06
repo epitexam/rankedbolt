@@ -127,7 +127,7 @@
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   .pair {
@@ -135,6 +135,11 @@
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
+  }
+
+  .pair :global(.panel) {
+    flex: 1;
+    min-height: 0;
   }
 
   .note {

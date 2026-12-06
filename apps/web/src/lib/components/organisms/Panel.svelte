@@ -43,7 +43,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.9rem 1.1rem 0.4rem;
+    padding: 1rem 1.1rem 0.5rem;
   }
 
   h2 {
@@ -72,8 +72,11 @@
   }
 
   .panel-body {
+    display: flex;
+    flex-direction: column;
     flex: 1;
-    padding: 0.25rem 1.1rem 1rem;
+    min-height: 0;
+    padding: 0.5rem 1.1rem 1.1rem;
   }
 
   .ink {
@@ -111,11 +114,11 @@
 
   @media (max-width: 767px) {
     .panel-head {
-      padding: 0.8rem 0.9rem 0.35rem;
+      padding: 0.85rem 0.9rem 0.4rem;
     }
 
     .panel-body {
-      padding: 0.25rem 0.9rem 0.85rem;
+      padding: 0.4rem 0.9rem 0.95rem;
     }
   }
 </style>

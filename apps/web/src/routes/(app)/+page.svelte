@@ -199,7 +199,7 @@
 
   .columns {
     display: grid;
-    grid-template-columns: 1.1fr 1fr 1.1fr 1fr;
+    grid-template-columns: 1fr 1.2fr 1.2fr 1.3fr;
     gap: 1rem;
     align-items: stretch;
   }
@@ -209,6 +209,9 @@
   }
 
   .quick {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -216,6 +219,7 @@
 
   .quick li {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 0.6rem;
     padding: 0.6rem 0;
@@ -243,9 +247,17 @@
   }
 
   .rows {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .rows li {
+    display: flex;
+    flex: 1;
   }
 
   .view {
@@ -297,12 +309,18 @@
   }
 
   .schedule {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .schedule li {
+    display: flex;
+    flex: 1;
+    align-items: center;
     padding: 0.55rem 0;
     border-bottom: 1px dotted var(--outline);
     font-family: var(--font-mono);
@@ -347,16 +365,18 @@
   }
 
   .results {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
     gap: 0.6rem;
   }
 
   .result {
     display: flex;
+    flex: 1;
     align-items: center;
     gap: 0.9rem;
     padding: 0.7rem 0.9rem;

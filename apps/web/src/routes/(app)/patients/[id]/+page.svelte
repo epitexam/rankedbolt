@@ -207,7 +207,7 @@
     display: grid;
     grid-template-columns: 280px 1fr 300px;
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
   }
 
   .side,
@@ -219,7 +219,22 @@
     min-width: 0;
   }
 
+  .side :global(.panel),
+  .right :global(.panel) {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .center :global(.panel:nth-child(1)),
+  .center :global(.panel:nth-child(3)) {
+    flex: 1;
+    min-height: 0;
+  }
+
   .profile {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -227,7 +242,8 @@
 
   .profile li {
     display: flex;
-    align-items: baseline;
+    flex: 1;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.5rem 0;
@@ -250,11 +266,13 @@
   }
 
   .steps {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
     margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
     gap: 0.9rem;
   }
 
@@ -270,6 +288,8 @@
   .meters {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
     gap: 0.9rem;
   }
 
@@ -327,6 +347,10 @@
   }
 
   .drivers {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -336,7 +360,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0.35rem 0;
+    padding: 0.5rem 0;
     border-bottom: 1px dotted var(--outline);
     font-size: 13px;
     letter-spacing: 0.04em;

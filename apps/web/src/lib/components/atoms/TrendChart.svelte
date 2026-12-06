@@ -48,11 +48,14 @@
   .trend {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-height: 0;
     gap: 0.4rem;
   }
 
   .plot {
-    height: 90px;
+    flex: 1;
+    min-height: 90px;
   }
 
   .labels {
