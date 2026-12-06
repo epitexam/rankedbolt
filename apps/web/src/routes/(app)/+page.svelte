@@ -9,7 +9,7 @@
   import Panel from "#lib/components/organisms/Panel.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import { timeToInsightTrend, upcomingWeek } from "#lib/mocks/charts.js";
-  import { highRiskPatients, readyForReview } from "#lib/mocks/patients.js";
+  import { lowRatedCompanies, pendingModeration } from "#lib/mocks/companies.js";
 
   const api = createApiClient(PUBLIC_API_URL);
   let status = $state("loading...");
@@ -20,10 +20,10 @@
   });
 
   const quickAccess: { icon: "plus" | "chevrons-right"; label: string }[] = [
-    { icon: "plus", label: "NEW APPOINTMENT" },
-    { icon: "chevrons-right", label: "ALL PATIENTS" },
+    { icon: "plus", label: "ADD COMPANY" },
+    { icon: "chevrons-right", label: "ALL COMPANIES" },
     { icon: "chevrons-right", label: "GENERATE REPORT" },
-    { icon: "chevrons-right", label: "ORDER KITS" },
+    { icon: "chevrons-right", label: "IMPORT REVIEWS" },
   ];
 
   const schedule = ["01:00 PM", "02:15 PM", "03:10 PM", "04:20 PM"];
@@ -31,13 +31,13 @@
   const days = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 
   const results = [
-    { value: "01", label: "CAUTION", tone: "plain" as const },
-    { value: "04", label: "HIGH RISK", tone: "sage" as const },
-    { value: "02", label: "NORMAL", tone: "plain" as const },
+    { value: "01", label: "FLAGGED", tone: "plain" as const },
+    { value: "04", label: "LOW-RATED", tone: "sage" as const },
+    { value: "02", label: "NOMINAL", tone: "plain" as const },
   ];
 
-  const readyCount = String(readyForReview.length).padStart(2, "0");
-  const highRiskCount = String(highRiskPatients.length).padStart(2, "0");
+  const readyCount = String(pendingModeration.length).padStart(2, "0");
+  const lowRatedCount = String(lowRatedCompanies.length).padStart(2, "0");
 </script>
 
 <svelte:head>
@@ -47,11 +47,11 @@
 <div class="overview">
   <div>
     <h1>Today's Overview</h1>
-    <p class="greeting">Hello, Dr. Chen! You have 3 high-risk alerts.</p>
+    <p class="greeting">Hello, Moderator! You have 3 low-rated alerts.</p>
   </div>
   <div class="chips">
-    <span class="chip sage">3 HIGH-RISK ALERTS</span>
-    <span class="chip sage">7 NEW RESULTS READY</span>
+    <span class="chip sage">3 LOW-RATED ALERTS</span>
+    <span class="chip sage">7 NEW REVIEWS READY</span>
     <span class="chip ink">TODAY <Icon name="chevron-down" size={11} /></span>
     <span class="chip plain">API: {status}</span>
   </div>
@@ -69,11 +69,11 @@
     </ul>
   </Panel>
 
-  <Panel title="READY FOR REVIEW" index="02" count={readyCount}>
+  <Panel title="PENDING MODERATION" index="02" count={readyCount}>
     <ul class="rows">
-      {#each readyForReview as item (item.slug)}
+      {#each pendingModeration as item (item.slug)}
         <li>
-          <ListRow title={item.name} href={`/patients/${item.slug}`}>
+          <ListRow title={item.name} href={`/companies/${item.slug}`}>
             {#snippet trailing()}
               <ViewLink />
             {/snippet}
@@ -83,11 +83,11 @@
     </ul>
   </Panel>
 
-  <Panel title="HIGH-RISK PATIENTS" index="03" count={highRiskCount}>
+  <Panel title="LOW-RATED COMPANIES" index="03" count={lowRatedCount}>
     <ul class="rows">
-      {#each highRiskPatients as item (item.slug)}
+      {#each lowRatedCompanies as item (item.slug)}
         <li>
-          <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
+          <ListRow title={item.name} detail={item.detail} href={`/companies/${item.slug}`}>
             {#snippet trailing()}
               <ViewLink />
             {/snippet}
@@ -107,7 +107,7 @@
 </div>
 
 <div class="bottom">
-  <Panel title="TODAY'S SCHEDULE" index="05">
+  <Panel title="TODAY'S PIPELINE" index="05">
     <ul class="schedule">
       <li>
         <span class="slot active">10:00 AM – 10:30 AM</span>

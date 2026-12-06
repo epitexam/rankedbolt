@@ -2,22 +2,22 @@
   import ViewLink from "#lib/components/atoms/ViewLink.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { patientDirectory as patients } from "#lib/mocks/patients.js";
+  import { companyDirectory as companies } from "#lib/mocks/companies.js";
 
-  const count = String(patients.length).padStart(2, "0");
+  const count = String(companies.length).padStart(2, "0");
 </script>
 
 <svelte:head>
-  <title>RANKEDBOLT — Patient List</title>
+  <title>RANKEDBOLT — Company List</title>
 </svelte:head>
 
-<h1 class="title">Patient List</h1>
+<h1 class="title">Company List</h1>
 
-<Panel title="ALL PATIENTS" index="01" count={count}>
+<Panel title="ALL COMPANIES" index="01" count={count}>
   <ul class="rows">
-    {#each patients as item (item.slug)}
+    {#each companies as item (item.slug)}
       <li>
-        <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
+        <ListRow title={item.name} detail={item.detail} href={`/companies/${item.slug}`}>
           {#snippet trailing()}
             <ViewLink />
           {/snippet}

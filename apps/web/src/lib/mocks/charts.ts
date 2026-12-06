@@ -19,14 +19,14 @@ export const upcomingWeek = {
     [0, 0, 0, 1, 0, 0, 0],
   ],
   legend: [
-    { label: "AVAILABLE", shade: 0 as Shade },
-    { label: "2 PATIENTS", shade: 1 as Shade },
-    { label: "3 PATIENTS", shade: 2 as Shade },
+    { label: "OPEN", shade: 0 as Shade },
+    { label: "2 REVIEWS", shade: 1 as Shade },
+    { label: "3 REVIEWS", shade: 2 as Shade },
     { label: "FULLY BOOKED", shade: 3 as Shade },
   ],
 };
 
-export const aldehydeTrend = [
+export const ratingTrend = [
   { label: "J", value: 42 },
   { label: "F", value: 46 },
   { label: "M", value: 51 },
@@ -41,7 +41,7 @@ export const aldehydeTrend = [
   { label: "D", value: 97 },
 ];
 
-export const biomarkerVolatility = {
+export const ratingVolatility = {
   matrix: [
     [1, 2, 3, 2, 1, 0, 1],
     [2, 3, 2, 3, 2, 1, 0],
@@ -56,36 +56,36 @@ export const biomarkerVolatility = {
   ],
 };
 
-export const riskScoreTrend = {
+export const scoreTrend = {
   points: [38, 42, 40, 47, 45, 53, 58],
   labels: ["D-90", "D-60", "D-30", "TODAY"],
 };
 
-export const patientVisits = [
-  { label: "18-29", value: 24 },
-  { label: "30-39", value: 46 },
-  { label: "40-49", value: 62 },
-  { label: "50-59", value: 55 },
-  { label: "60+", value: 38 },
+export const reviewsByTenure = [
+  { label: "<1Y", value: 24 },
+  { label: "1-3Y", value: 46 },
+  { label: "3-5Y", value: 62 },
+  { label: "5-10Y", value: 55 },
+  { label: "10Y+", value: 38 },
 ];
 
-export const demographicBenchmark = {
-  subtitle: "PATIENT VS. COHORT AVERAGE [FEMALES] [45-50] [NON-SMOKER]",
-  chartTitle: "LUNG RISK",
+export const sectorBenchmark = {
+  subtitle: "COMPANY VS. SECTOR AVERAGE [TECH] [201-500 EMPLOYEES]",
+  chartTitle: "EMPLOYER SCORE",
   axes: [
-    { label: "LUNG RISK", patient: 72, cohort: 38 },
-    { label: "ONCOLOGY", patient: 29, cohort: 24 },
-    { label: "INFLAMMATORY", patient: 35, cohort: 31 },
-    { label: "METABOLIC", patient: 41, cohort: 36 },
-    { label: "12M HISTORY", patient: 58, cohort: 33 },
+    { label: "PAY & BENEFITS", company: 72, sector: 38 },
+    { label: "MANAGEMENT", company: 29, sector: 24 },
+    { label: "CULTURE", company: 35, sector: 31 },
+    { label: "WORK-LIFE", company: 41, sector: 36 },
+    { label: "12M TREND", company: 58, sector: 33 },
   ],
   legend: [
-    { label: "PATIENT, ANNA K.", series: "patient" as const },
-    { label: "COHORT AVERAGE", series: "cohort" as const },
+    { label: "COMPANY, NOVA SYSTEMS", series: "company" as const },
+    { label: "SECTOR AVERAGE", series: "sector" as const },
   ],
 };
 
-export const aldehydeInflammationScatter = {
+export const payTurnoverScatter = {
   points: [
     { x: 120, y: 90 },
     { x: 210, y: 160 },
@@ -104,31 +104,31 @@ export const aldehydeInflammationScatter = {
     { x: 900, y: 900 },
     { x: 950, y: 870 },
   ],
-  xLabel: "ALDEHYDE LEVELS",
-  yLabel: "INFLAMMATORY SIGNAL",
+  xLabel: "PAY SENTIMENT",
+  yLabel: "TURNOVER SIGNAL",
   domain: [0, 1000] as [number, number],
 };
 
-export const riskAmplification = {
-  subtitle: "ENVIRONMENTAL IMPACT",
-  note: "CRITICAL IMPACT OF AIR POLLUTION: BASELINE LUNG RISK AMPLIFIED BY 53%.",
+export const scoreAmplification = {
+  subtitle: "RESTRUCTURING IMPACT",
+  note: "LAYOFF ANNOUNCEMENT IMPACT: NEGATIVE REVIEW VOLUME AMPLIFIED BY 53%, DRAGGING THE EMPLOYER SCORE DOWN.",
   value: "+53%",
   bars: [
-    { label: "BASELINE LUNG RISK", value: 58, tone: "default" as const },
-    { label: "CURRENT LUNG RISK", value: 89, tone: "high" as const },
+    { label: "BASELINE EMPLOYER SCORE", value: 58, tone: "default" as const },
+    { label: "CURRENT EMPLOYER SCORE", value: 89, tone: "high" as const },
   ],
 };
 
 export const leadingIndicators = [
-  { label: "AI RISK SCORE (90D)", value: "+15%", direction: "up" as const },
-  { label: "PHYSICAL FEV1 (90D)", value: "-4%", direction: "down" as const },
+  { label: "AI SCORE (90D)", value: "+15%", direction: "up" as const },
+  { label: "REVIEW SENTIMENT (90D)", value: "-4%", direction: "down" as const },
 ];
 
 export const sideBySideComparison = [
-  { label: "ACETONE", value: 34 },
-  { label: "ISOPRENE", value: 48 },
-  { label: "ALDEHYDES", value: 82 },
-  { label: "PENTANE", value: 61 },
-  { label: "STYRENE", value: 27 },
-  { label: "AMMONIA", value: 44 },
+  { label: "PAY & BENEFITS", value: 34 },
+  { label: "MANAGEMENT", value: 48 },
+  { label: "CULTURE", value: 82 },
+  { label: "WORK-LIFE", value: 61 },
+  { label: "CAREER GROWTH", value: 27 },
+  { label: "JOB SECURITY", value: 44 },
 ];

@@ -5,25 +5,25 @@
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { biomarkerVolatility, sideBySideComparison } from "#lib/mocks/charts.js";
-  import { biomarkerIndex } from "#lib/mocks/reports.js";
+  import { ratingVolatility, sideBySideComparison } from "#lib/mocks/charts.js";
+  import { ratingIndex } from "#lib/mocks/reports.js";
 </script>
 
 <svelte:head>
-  <title>RANKEDBOLT — Biomarker Details</title>
+  <title>RANKEDBOLT — Rating Details</title>
 </svelte:head>
 
 <PageHeader
-  eyebrow="[REPORT // ANNA K.]"
-  title="Biomarker Details"
-  description="Full breath panel values, 12-month volatility and cohort comparison."
+  eyebrow="[COMPANY // NOVA SYSTEMS]"
+  title="Rating Details"
+  description="Full rating dimensions, 12-month volatility and sector comparison."
 />
 
 <div class="layout">
-  <Panel title="BIOMARKER INDEX" index="01">
+  <Panel title="RATING INDEX" index="01">
     <div class="matrix">
-      {#each biomarkerIndex as entry (entry.label)}
-        <ListRow title={entry.label} detail="{entry.value} — Δ {entry.delta} PPB VS. LAST PANEL">
+      {#each ratingIndex as entry (entry.label)}
+        <ListRow title={entry.label} detail="{entry.value} — Δ {entry.delta} PTS VS. LAST QUARTER">
           {#snippet trailing()}
             <StatusChip tone={entry.tone}>{entry.tone === "normal" ? "NOMINAL" : entry.tone === "caution" ? "DRIFT" : "CRITICAL"}</StatusChip>
           {/snippet}
@@ -32,12 +32,12 @@
     </div>
   </Panel>
 
-  <Panel title="BIOMARKER VOLATILITY" index="02">
+  <Panel title="RATING VOLATILITY" index="02">
     <p class="mini-subtitle">12M HEATMAP</p>
-    <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
+    <Heatmap matrix={ratingVolatility.matrix} legend={ratingVolatility.legend} />
     <p class="note">
-      HEATMAP SHOWS ALDEHYDE/PENTANE SHIFT SINCE Q3, BUT STABLE METABOLIC MARKERS. ISSUE POINTS TO
-      OXIDATIVE STRESS AND INFLAMMATION.
+      HEATMAP SHOWS A MANAGEMENT/CAREER-GROWTH SHIFT SINCE Q3, BUT STABLE PAY MARKERS. ISSUE POINTS
+      TO RESTRUCTURING AND UNCERTAINTY.
     </p>
   </Panel>
 

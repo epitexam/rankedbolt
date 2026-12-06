@@ -6,19 +6,19 @@
   import Meter from "#lib/components/atoms/Meter.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { leadingIndicators, riskAmplification, riskScoreTrend } from "#lib/mocks/charts.js";
+  import { leadingIndicators, scoreAmplification, scoreTrend } from "#lib/mocks/charts.js";
 
   const sections = [
-    { title: "ANALYTICS", detail: "COHORT BENCHMARK, TRENDS & CORRELATIONS", href: "/reports/analytics" },
+    { title: "ANALYTICS", detail: "SECTOR BENCHMARK, TRENDS & CORRELATIONS", href: "/reports/analytics" },
     {
-      title: "BIOMARKER DETAILS",
-      detail: "PANEL VALUES, VOLATILITY & COMPARISON",
-      href: "/reports/biomarker-details",
+      title: "RATING DETAILS",
+      detail: "DIMENSION VALUES, VOLATILITY & COMPARISON",
+      href: "/reports/rating-details",
     },
-    { title: "LUNG FUNCTION", detail: "SPIROMETRY SNAPSHOT & FEV1 TREND", href: "/reports/lung-function" },
-    { title: "RISK SIMULATOR", detail: "WHAT-IF SCENARIOS ON THE RISK SCORE", href: "/reports/risk-simulator" },
-    { title: "PATIENT HISTORY", detail: "SESSIONS, ALERTS & BENCHMARK CHRONOLOGY", href: "/reports/patient-history" },
-    { title: "NOTES & ORDERS", detail: "CLINICAL NOTES AND ACTIVE ORDERS", href: "/reports/notes-orders" },
+    { title: "KEY METRICS", detail: "METRICS SNAPSHOT & SCORE TREND", href: "/reports/key-metrics" },
+    { title: "RANK SIMULATOR", detail: "WHAT-IF SCENARIOS ON THE EMPLOYER SCORE", href: "/reports/rank-simulator" },
+    { title: "COMPANY HISTORY", detail: "IMPORTS, ALERTS & BENCHMARK CHRONOLOGY", href: "/reports/company-history" },
+    { title: "REVIEWS & MODERATION", detail: "ANALYST NOTES AND ACTIVE REQUESTS", href: "/reports/reviews-moderation" },
   ];
 </script>
 
@@ -27,14 +27,14 @@
 </svelte:head>
 
 <PageHeader
-  eyebrow="[REPORT // ANNA K.]"
+  eyebrow="[COMPANY // NOVA SYSTEMS]"
   title="Report Overview"
-  description="Lung risk status, 90-day trajectory and quick access to every report section."
+  description="Employer score status, 90-day trajectory and quick access to every report section."
 />
 
 <div class="layout">
-  <Panel title="AI RISK SCORE: 90-DAY TREND" index="01">
-    <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
+  <Panel title="AI SCORE: 90-DAY TREND" index="01">
+    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
   </Panel>
 
   <Panel title="LEADING INDICATORS" index="02">
@@ -51,22 +51,22 @@
     </ul>
   </Panel>
 
-  <Panel title="RISK AMPLIFICATION" index="03">
+  <Panel title="SCORE AMPLIFICATION" index="03">
     <div class="amp-grid">
       <div class="amp-head">
-        <p class="mini-subtitle">{riskAmplification.subtitle}</p>
+        <p class="mini-subtitle">{scoreAmplification.subtitle}</p>
         <p class="amp-value">
-          {riskAmplification.value}
+          {scoreAmplification.value}
           <Icon name="arrow-up" size={20} />
         </p>
       </div>
       <div class="amp-bars">
-        {#each riskAmplification.bars as bar (bar.label)}
+        {#each scoreAmplification.bars as bar (bar.label)}
           <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
         {/each}
       </div>
     </div>
-    <p class="note">{riskAmplification.note}</p>
+    <p class="note">{scoreAmplification.note}</p>
   </Panel>
 
   <Panel title="REPORT SECTIONS" index="04">

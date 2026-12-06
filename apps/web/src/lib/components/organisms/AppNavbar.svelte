@@ -11,7 +11,7 @@
 
   const primary = [
     { label: "DASHBOARD", href: "/" },
-    { label: "PATIENT LIST", href: "/patients" },
+    { label: "COMPANY LIST", href: "/companies" },
     { label: "REPORTS", href: "/reports" },
     { label: "ACCOUNT", href: "/account" },
   ];
@@ -39,7 +39,7 @@
     <a class="brand" href="/">RANKEDBOLT //</a>
 
     <div class="search">
-      <Input id="nav-search" icon="search" placeholder="SEARCH PATIENTS..." compact bind:value={query} />
+      <Input id="nav-search" icon="search" placeholder="SEARCH COMPANIES..." compact bind:value={query} />
     </div>
 
     <nav class="primary" aria-label="Main navigation">

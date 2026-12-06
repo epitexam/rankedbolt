@@ -8,35 +8,25 @@
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import {
-    aldehydeInflammationScatter,
-    aldehydeTrend,
-    biomarkerVolatility,
-    demographicBenchmark,
-    patientVisits,
-    riskScoreTrend,
+    payTurnoverScatter,
+    ratingTrend,
+    ratingVolatility,
+    reviewsByTenure,
+    scoreTrend,
+    sectorBenchmark,
     sideBySideComparison,
   } from "#lib/mocks/charts.js";
-
-  const subnav = [
-    "OVERVIEW",
-    "BIOMARKER DETAILS",
-    "LUNG FUNCTION",
-    "ANALYTICS",
-    "RISK SIMULATOR",
-    "PATIENT HISTORY",
-    "NOTES & ORDERS",
-  ];
 </script>
 
 <svelte:head>
-  <title>RANKEDBOLT — Deep Dive Analytics</title>
+  <title>RANKEDBOLT — Analytics</title>
 </svelte:head>
 
 <div class="head">
   <h1>Deep Dive Analytics</h1>
   <div class="chips">
-    <StatusChip tone="ink">ALDEHYDE TREND</StatusChip>
-    <StatusChip tone="neutral">12M HISTORY</StatusChip>
+    <StatusChip tone="ink">RATING TREND</StatusChip>
+    <StatusChip tone="neutral">12M TREND</StatusChip>
   </div>
 </div>
 
@@ -53,16 +43,16 @@
 </div>
 
 <div class="layout">
-  <Panel title="DEMOGRAPHIC BENCHMARK" index="01">
+  <Panel title="SECTOR BENCHMARK" index="01">
     <div class="bench-grid">
       <div class="bench-plot">
-        <RadarChart axes={demographicBenchmark.axes} />
+        <RadarChart axes={sectorBenchmark.axes} />
       </div>
       <div class="bench-meta">
-        <p class="bench-title">{demographicBenchmark.chartTitle}</p>
-        <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
+        <p class="bench-title">{sectorBenchmark.chartTitle}</p>
+        <p class="bench-subtitle">{sectorBenchmark.subtitle}</p>
         <div class="legend">
-          {#each demographicBenchmark.legend as item (item.label)}
+          {#each sectorBenchmark.legend as item (item.label)}
             <span class="legend-item">
               <span class="swatch {item.series}"></span>
               {item.label}
@@ -73,32 +63,32 @@
     </div>
   </Panel>
 
-  <Panel title="ALDEHYDE TREND" index="02" tone="sage">
+  <Panel title="RATING TREND" index="02" tone="sage">
     <p class="note">
-      SIGNIFICANT UPWARD TREND SINCE Q3 CORRELATES WITH HIGH LOCAL AIR POLLUTION, SUGGESTING AN
-      ENVIRONMENTAL TRIGGER.
+      SIGNIFICANT DOWNWARD TREND SINCE Q3 CORRELATES WITH THE LAYOFF ANNOUNCEMENT, SUGGESTING A
+      RESTRUCTURING TRIGGER.
     </p>
-    <BarsChart items={aldehydeTrend} />
+    <BarsChart items={ratingTrend} />
   </Panel>
 
-  <Panel title="BIOMARKER VOLATILITY" index="03">
+  <Panel title="RATING VOLATILITY" index="03">
     <p class="mini-subtitle">12M HEATMAP</p>
-    <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
+    <Heatmap matrix={ratingVolatility.matrix} legend={ratingVolatility.legend} />
     <p class="note">
-      HEATMAP SHOWS ALDEHYDE/PENTANE SHIFT SINCE Q3, BUT STABLE METABOLIC MARKERS. ISSUE POINTS TO
-      OXIDATIVE STRESS AND INFLAMMATION.
+      HEATMAP SHOWS A MANAGEMENT/CAREER-GROWTH SHIFT SINCE Q3, BUT STABLE PAY MARKERS. ISSUE POINTS
+      TO RESTRUCTURING AND UNCERTAINTY.
     </p>
   </Panel>
 
-  <Panel title="BIOMARKER CORR. ALDEHYDES &amp; INFLAMMATION" index="04">
+  <Panel title="CORR. PAY &amp; TURNOVER" index="04">
     <ScatterChart
-      points={aldehydeInflammationScatter.points}
-      xLabel={aldehydeInflammationScatter.xLabel}
-      yLabel={aldehydeInflammationScatter.yLabel}
-      domain={aldehydeInflammationScatter.domain}
+      points={payTurnoverScatter.points}
+      xLabel={payTurnoverScatter.xLabel}
+      yLabel={payTurnoverScatter.yLabel}
+      domain={payTurnoverScatter.domain}
     />
     <p class="note">
-      CORRELATION (R=0.82) SUGGESTS INFLAMMATION CAUSES HIGH ALDEHYDE LEVELS.
+      CORRELATION (R=0.82) SUGGESTS PAY SENTIMENT DRIVES TURNOVER SIGNAL.
     </p>
   </Panel>
 
@@ -106,12 +96,12 @@
     <BarsChart items={sideBySideComparison} />
   </Panel>
 
-  <Panel title="AI RISK SCORE: 90-DAY TREND" index="06">
-    <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
+  <Panel title="AI SCORE: 90-DAY TREND" index="06">
+    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
   </Panel>
 
-  <Panel title="PATIENT VISITS [FEMALES]" index="07">
-    <BarsChart items={patientVisits} />
+  <Panel title="REVIEWS BY TENURE" index="07">
+    <BarsChart items={reviewsByTenure} />
   </Panel>
 </div>
 
@@ -248,12 +238,12 @@
     height: 10px;
   }
 
-  .swatch.patient {
+  .swatch.company {
     background: rgb(37 55 22 / 12%);
     border: 2px solid var(--primary);
   }
 
-  .swatch.cohort {
+  .swatch.sector {
     background: rgb(92 98 87 / 14%);
     border: 1.5px dashed var(--on-surface-variant);
   }

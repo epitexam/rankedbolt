@@ -11,13 +11,13 @@
   import DataTable from "#lib/components/molecules/DataTable.svelte";
   import SubNav from "#lib/components/molecules/SubNav.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { findPatient, type Entry } from "#lib/mocks/patients.js";
+  import { findCompany, type Rating } from "#lib/mocks/companies.js";
 
   const slug = page.params.id ?? "";
-  const patient = findPatient(slug);
+  const company = findCompany(slug);
 
-  if (!patient) {
-    error(404, "Patient not found");
+  if (!company) {
+    error(404, "Company not found");
   }
 
 
@@ -25,50 +25,50 @@
     return tone === "normal" ? "default" : tone;
   }
 
-  const riskDrivers = [
-    { label: "AGE", value: "72%" },
-    { label: "ALDEHYDE LEVELS", value: "15%" },
-    { label: "FAMILY HISTORY", value: "8%" },
+  const scoreDrivers = [
+    { label: "REVIEW VOLUME", value: "72%" },
+    { label: "OVERTIME REPORTS", value: "15%" },
+    { label: "TURNOVER DELTA", value: "8%" },
     { label: "OTHER FACTORS", value: "5%" },
   ];
 </script>
 
 <svelte:head>
-  <title>{patient.name} — RANKEDBOLT</title>
+  <title>{company.name} — RANKEDBOLT</title>
 </svelte:head>
 
-<SubNav sections={reportSections} label="Patient sections" />
+<SubNav sections={reportSections} label="Company sections" />
 
 <div class="strip">
-  <span>SAMPLE: <strong>{patient.sample}</strong></span>
-  <span>CONFIDENCE: <strong>{patient.confidence}</strong></span>
-  <span>RISK TREND (30D): <strong>{patient.trend30d}</strong></span>
+  <span>DATA: <strong>{company.dataStatus}</strong></span>
+  <span>CONFIDENCE: <strong>{company.confidence}</strong></span>
+  <span>SCORE TREND (30D): <strong>{company.trend30d}</strong></span>
 </div>
 
 <div class="sheet">
   <div class="side">
-    <Panel title="PATIENT OVERVIEW" index="01" tone="ink">
+    <Panel title="COMPANY OVERVIEW" index="01" tone="ink">
       <ul class="profile">
-        <li><span>NAME:</span><strong>{patient.name}</strong></li>
-        <li><span>AGE:</span><strong>{patient.age}</strong></li>
-        <li><span>GENDER:</span><strong>{patient.gender}</strong></li>
-        <li><span>BMI:</span><strong>{patient.bmi}</strong></li>
-        <li><span>SMOKING STATUS:</span><strong>{patient.smoking}</strong></li>
+        <li><span>NAME:</span><strong>{company.name}</strong></li>
+        <li><span>SECTOR:</span><strong>{company.sector}</strong></li>
+        <li><span>SIZE:</span><strong>{company.size}</strong></li>
+        <li><span>HQ:</span><strong>{company.hq}</strong></li>
+        <li><span>REVIEWS:</span><strong>{company.reviews}</strong></li>
       </ul>
     </Panel>
 
     <Panel title="RECOMMENDED NEXT STEPS" index="02">
       <ol class="steps">
         <li>
-          <p>SCHEDULE A FOLLOW-UP BREATH TEST IN 2 WEEKS</p>
-          <Button variant="primary" compact>SCHEDULE</Button>
+          <p>REQUEST AN OFFICIAL RESPONSE FROM THE EMPLOYER</p>
+          <Button variant="primary" compact>REQUEST</Button>
         </li>
         <li>
-          <p>PREPARE A CONDITIONAL CT SCAN ORDER</p>
-          <Button variant="primary" compact>PREPARE ORDER</Button>
+          <p>PUBLISH THE RATING UPDATE FOR THIS QUARTER</p>
+          <Button variant="primary" compact>PUBLISH</Button>
         </li>
         <li>
-          <p>ADD CLINICAL NOTES TO ENRICH THE PATIENT'S DATA</p>
+          <p>ADD AN ANALYST NOTE TO ENRICH THE COMPANY DATA</p>
           <Button variant="primary" compact>ADD NOTE</Button>
         </li>
       </ol>
@@ -76,9 +76,9 @@
   </div>
 
   <div class="center">
-    <Panel title="AI RISK OVERVIEW" index="03" tone="sage">
+    <Panel title="SCORE OVERVIEW" index="03" tone="sage">
       <div class="meters">
-        {#each patient.risk as item (item.label)}
+        {#each company.scores as item (item.label)}
           <div class="meter-row">
             <Meter label="{item.label}: {item.level}" value={item.value} caption="{item.value}% OF 100%" tone={meterTone(item.tone)} />
             <StatusChip tone={item.tone}>{item.level}</StatusChip>
@@ -87,10 +87,10 @@
       </div>
     </Panel>
 
-    <Panel title="BREATH BIOMARKERS" index="04">
-      <DataTable columns={["ANALYTE", "CURRENT", "BASELINE", "Δ VS BASE", "STATUS"]} items={patient.entries}>
-        {#snippet row(entry: Entry)}
-          <td class="cell-name">{entry.analyte}</td>
+    <Panel title="RATING DIMENSIONS" index="04">
+      <DataTable columns={["DIMENSION", "CURRENT", "SECTOR BASE", "Δ VS SECTOR", "STATUS"]} items={company.ratings}>
+        {#snippet row(entry: Rating)}
+          <td class="cell-name">{entry.dimension}</td>
           <td>{entry.current}</td>
           <td>{entry.baseline}</td>
           <td>{entry.delta}</td>
@@ -99,48 +99,48 @@
       </DataTable>
     </Panel>
 
-    <Panel title="BREATHPRINT ANALYSIS" index="05">
+    <Panel title="REVIEW SENTIMENT" index="05">
       {#snippet aside()}
-        <span class="integrity">TEST INTEGRITY: 98%</span>
+        <span class="integrity">DATA INTEGRITY: 98%</span>
       {/snippet}
-      <p class="heatmap-title">VOC DISTRIBUTION HEATMAP</p>
-      <Heatmap matrix={patient.heatmap} />
-      <p class="session">SESSION DURATION: 3:12 MIN</p>
+      <p class="heatmap-title">REVIEW VOLUME HEATMAP</p>
+      <Heatmap matrix={company.heatmap} />
+      <p class="session">LAST IMPORT: NOV 28</p>
       <p class="note">
-        THE HEATMAP DISPLAYS THE CONCENTRATION OF BIOMARKERS. A DISTINCT PATTERN INDICATES A SPECIFIC
-        METABOLIC PROFILE. A CONCENTRATION OF 256 KEY VOC SIGNAL HAS BEEN IDENTIFIED, EXHIBITING A
-        METABOLIC PATTERN.
+        THE HEATMAP DISPLAYS THE VOLUME OF REVIEWS AGGREGATED PER DAY. A DISTINCT PATTERN INDICATES A
+        SPECIFIC PERCEPTION PROFILE. A CONCENTRATION OF 256 KEY NEGATIVE SIGNALS HAS BEEN IDENTIFIED,
+        EXHIBITING A BURNOUT PATTERN.
       </p>
     </Panel>
   </div>
 
   <div class="right">
-    <Panel title="RISK RATIONALE" index="06">
-      <p class="drivers-title">KEY RISK DRIVERS</p>
+    <Panel title="SCORE RATIONALE" index="06">
+      <p class="drivers-title">KEY SCORE DRIVERS</p>
       <ul class="drivers">
-        {#each riskDrivers as driver (driver.label)}
+        {#each scoreDrivers as driver (driver.label)}
           <li><span>{driver.label}</span><strong>{driver.value}</strong></li>
         {/each}
       </ul>
       <p class="rationale-box">
-        AI CONCLUDES THAT ADVANCED AGE AND ELEVATED ALDEHYDE LEVELS ARE THE PRIMARY DRIVERS FOR THE
-        CURRENT HIGH-RISK SCORE.
+        AI CONCLUDES THAT THE REVIEW VOLUME SPIKE AND OVERTIME REPORTS ARE THE PRIMARY DRIVERS OF THE
+        CURRENT LOW EMPLOYER SCORE.
       </p>
       <p class="rationale-warning">
-        BASED ON THIS RISK ANALYSIS, A FOLLOW-UP TEST IN 2 WEEKS IS RECOMMENDED.
+        BASED ON THIS ANALYSIS, A RE-MODERATION OF THE PROFILE IN 2 WEEKS IS RECOMMENDED.
       </p>
     </Panel>
 
-    <Panel title="AI RISK SCORE: 90-DAY TREND" index="07">
-      <TrendChart points={patient.trend} labels={["D-90", "D-60", "D-30", "TODAY"]} />
+    <Panel title="AI SCORE: 90-DAY TREND" index="07">
+      <TrendChart points={company.trend} labels={["D-90", "D-60", "D-30", "TODAY"]} />
       <p class="finding-title">KEY FINDING:</p>
-      <p class="finding">{patient.finding}</p>
+      <p class="finding">{company.finding}</p>
       <Button variant="primary" compact>EXPLORE FULL HISTORY</Button>
     </Panel>
 
     <Panel title="AI ASSISTANT" index="08" tone="sage">
       <p class="assistant-question">WHAT WOULD YOU LIKE TO EXPLORE FURTHER?</p>
-      <Input id="assistant-input" placeholder="GIVE ME A BREAKDOWN OF THE ALDEHYDE TREND." />
+      <Input id="assistant-input" placeholder="GIVE ME A BREAKDOWN OF THE PAY & BENEFITS TREND." />
     </Panel>
   </div>
 </div>

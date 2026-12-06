@@ -4,22 +4,22 @@
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { riskScoreTrend } from "#lib/mocks/charts.js";
-  import { baselineRisk, simulatorScenarios } from "#lib/mocks/reports.js";
+  import { scoreTrend } from "#lib/mocks/charts.js";
+  import { baselineScore, simulatorScenarios } from "#lib/mocks/reports.js";
 
   let scenarios = $state(simulatorScenarios.map((scenario) => ({ ...scenario })));
 
-  const simulatedRisk = $derived(
+  const simulatedScore = $derived(
     Math.max(
       0,
       Math.min(
         100,
-        baselineRisk + scenarios.reduce((total, scenario) => (scenario.checked ? total + scenario.delta : total), 0),
+        baselineScore + scenarios.reduce((total, scenario) => (scenario.checked ? total + scenario.delta : total), 0),
       ),
     ),
   );
 
-  const riskTone = $derived(simulatedRisk >= 85 ? "high" : simulatedRisk >= 60 ? "caution" : "default");
+  const scoreTone = $derived(simulatedScore >= 85 ? "high" : simulatedScore >= 60 ? "caution" : "default");
 
   function reset() {
     scenarios = simulatorScenarios.map((scenario) => ({ ...scenario, checked: false }));
@@ -27,13 +27,13 @@
 </script>
 
 <svelte:head>
-  <title>RANKEDBOLT — Risk Simulator</title>
+  <title>RANKEDBOLT — Rank Simulator</title>
 </svelte:head>
 
 <PageHeader
-  eyebrow="[REPORT // ANNA K.]"
-  title="Risk Simulator"
-  description="Project the lung risk score under hypothetical exposure and care scenarios."
+  eyebrow="[COMPANY // NOVA SYSTEMS]"
+  title="Rank Simulator"
+  description="Project the employer score under hypothetical company scenarios."
 />
 
 <div class="layout">
@@ -46,24 +46,24 @@
     </div>
   </Panel>
 
-  <Panel title="PROJECTED RISK SCORE" index="02" tone="sage">
+  <Panel title="PROJECTED EMPLOYER SCORE" index="02" tone="sage">
     <div class="result">
       <p class="result-value">
-        {simulatedRisk}
+        {simulatedScore}
         <span class="result-unit">/100</span>
       </p>
       <div class="result-meter">
-        <Meter label="PROJECTED LUNG RISK" value={simulatedRisk} caption="BASELINE {baselineRisk} — SIMULATED {simulatedRisk}" tone={riskTone} />
+        <Meter label="PROJECTED EMPLOYER SCORE" value={simulatedScore} caption="BASELINE {baselineScore} — SIMULATED {simulatedScore}" tone={scoreTone} />
       </div>
     </div>
     <p class="note">
       PROJECTION COMBINES THE CURRENT BASELINE WITH THE SELECTED SCENARIOS. VALUES ARE INDICATIVE
-      AND DO NOT REPLACE CLINICAL ASSESSMENT.
+      AND DO NOT REPLACE FIRST-HAND EMPLOYEE REVIEWS.
     </p>
   </Panel>
 
   <Panel title="AI RISK SCORE: 90-DAY TREND" index="03">
-    <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
+    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
   </Panel>
 </div>
 

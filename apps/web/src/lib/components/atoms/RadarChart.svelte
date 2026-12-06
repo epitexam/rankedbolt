@@ -3,7 +3,7 @@
     axes,
     max = 100,
   }: {
-    axes: { label: string; patient: number; cohort: number }[];
+    axes: { label: string; company: number; sector: number }[];
     max?: number;
   } = $props();
 
@@ -22,7 +22,7 @@
     ];
   };
 
-  const polygonFor = (series: "patient" | "cohort"): string =>
+  const polygonFor = (series: "company" | "sector"): string =>
     axes.map((axis, index) => pointAt(index, axis[series]).join(",")).join(" ");
 
   const rings = [0.25, 0.5, 0.75, 1];
@@ -52,8 +52,8 @@
       {@const [x, y] = pointAt(index, max)}
       <line class="axis" x1={center} y1={center} x2={x} y2={y} />
     {/each}
-    <polygon class="cohort" points={polygonFor("cohort")} />
-    <polygon class="patient" points={polygonFor("patient")} />
+    <polygon class="sector" points={polygonFor("sector")} />
+    <polygon class="company" points={polygonFor("company")} />
     {#each axes as axis, index (axis.label)}
       {@const position = labelPosition(index)}
       <text
@@ -90,14 +90,14 @@
     stroke-width: 1;
   }
 
-  .cohort {
+  .sector {
     fill: rgb(92 98 87 / 14%);
     stroke: var(--on-surface-variant);
     stroke-width: 1.5;
     stroke-dasharray: 4 3;
   }
 
-  .patient {
+  .company {
     fill: rgb(37 55 22 / 12%);
     stroke: var(--primary);
     stroke-width: 2;

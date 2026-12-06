@@ -1,9 +1,9 @@
 export const reportSections = [
   { label: "OVERVIEW", href: "/reports" },
-  { label: "BIOMARKER DETAILS", href: "/reports/biomarker-details" },
-  { label: "LUNG FUNCTION", href: "/reports/lung-function" },
+  { label: "RATING DETAILS", href: "/reports/rating-details" },
+  { label: "KEY METRICS", href: "/reports/key-metrics" },
   { label: "ANALYTICS", href: "/reports/analytics" },
-  { label: "RISK SIMULATOR", href: "/reports/risk-simulator" },
-  { label: "PATIENT HISTORY", href: "/reports/patient-history" },
-  { label: "NOTES & ORDERS", href: "/reports/notes-orders" },
+  { label: "RANK SIMULATOR", href: "/reports/rank-simulator" },
+  { label: "COMPANY HISTORY", href: "/reports/company-history" },
+  { label: "REVIEWS & MODERATION", href: "/reports/reviews-moderation" },
 ];

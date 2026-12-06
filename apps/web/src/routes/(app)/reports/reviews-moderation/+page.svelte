@@ -3,7 +3,7 @@
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-  import { activeOrders, clinicalNotes } from "#lib/mocks/reports.js";
+  import { activeRequests, analystNotes } from "#lib/mocks/reports.js";
 </script>
 
 <svelte:head>
@@ -17,17 +17,17 @@
 />
 
 <div class="layout">
-  <Panel title="CLINICAL NOTES" index="01" tone="sage">
+  <Panel title="ANALYST NOTES" index="01" tone="sage">
     <div class="notes">
-      {#each clinicalNotes as note (note.date + note.title)}
+      {#each analystNotes as note (note.date + note.title)}
         <ListRow title="{note.title} — {note.author}" detail="{note.date} — {note.detail}" />
       {/each}
     </div>
   </Panel>
 
-  <Panel title="ACTIVE ORDERS" index="02">
+  <Panel title="ACTIVE REQUESTS" index="02">
     <div class="orders">
-      {#each activeOrders as order (order.title)}
+      {#each activeRequests as order (order.title)}
         <ListRow title={order.title} detail={order.detail}>
           {#snippet trailing()}
             <StatusChip tone={order.tone}>{order.status}</StatusChip>
