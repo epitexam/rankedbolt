@@ -80,7 +80,7 @@ export const demographicBenchmark = {
     { label: "12M HISTORY", patient: 58, cohort: 33 },
   ],
   legend: [
-    { label: "PATIENT", series: "patient" as const },
+    { label: "PATIENT, ANNA K.", series: "patient" as const },
     { label: "COHORT AVERAGE", series: "cohort" as const },
   ],
 };

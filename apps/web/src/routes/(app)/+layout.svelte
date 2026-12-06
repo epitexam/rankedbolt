@@ -1,5 +1,4 @@
 <script lang="ts">
-  import AppFooter from "#lib/components/organisms/AppFooter.svelte";
   import AppNavbar from "#lib/components/organisms/AppNavbar.svelte";
   import type { LayoutProps } from "./$types";
 
@@ -13,8 +12,6 @@
     {@render children()}
   </div>
 </main>
-
-<AppFooter />
 
 <style>
   .page {

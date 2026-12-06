@@ -59,91 +59,88 @@
 </div>
 
 <div class="layout">
-  <div class="col">
-    <Panel title="DEMOGRAPHIC BENCHMARK">
-      <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
-      <p class="bench-title">{demographicBenchmark.chartTitle}</p>
-      <RadarChart axes={demographicBenchmark.axes} />
-      <div class="legend">
-        {#each demographicBenchmark.legend as item (item.label)}
-          <span class="legend-item">
-            <span class="swatch {item.series}"></span>
-            {item.label}
+  <Panel title="DEMOGRAPHIC BENCHMARK">
+    <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
+    <p class="bench-title">{demographicBenchmark.chartTitle}</p>
+    <RadarChart axes={demographicBenchmark.axes} />
+    <div class="legend">
+      {#each demographicBenchmark.legend as item (item.label)}
+        <span class="legend-item">
+          <span class="swatch {item.series}"></span>
+          {item.label}
+        </span>
+      {/each}
+    </div>
+  </Panel>
+
+  <Panel title="ALDEHYDE TREND" tone="sage">
+    <p class="note">
+      SIGNIFICANT UPWARD TREND SINCE Q3 CORRELATES WITH HIGH LOCAL AIR POLLUTION, SUGGESTING AN
+      ENVIRONMENTAL TRIGGER.
+    </p>
+    <BarsChart items={aldehydeTrend} />
+  </Panel>
+
+  <Panel title="BIOMARKER VOLATILITY">
+    <p class="mini-subtitle">12M HEATMAP</p>
+    <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
+    <p class="note">
+      HEATMAP SHOWS ALDEHYDE/PENTANE SHIFT SINCE Q3, BUT STABLE METABOLIC MARKERS. ISSUE POINTS TO
+      OXIDATIVE STRESS AND INFLAMMATION.
+    </p>
+  </Panel>
+
+  <Panel title="BIOMARKER CORR. ALDEHYDES &amp; INFLAMMATION">
+    <ScatterChart
+      points={aldehydeInflammationScatter.points}
+      xLabel={aldehydeInflammationScatter.xLabel}
+      yLabel={aldehydeInflammationScatter.yLabel}
+      domain={aldehydeInflammationScatter.domain}
+    />
+    <p class="note">
+      CORRELATION (R=0.82) SUGGESTS INFLAMMATION CAUSES HIGH ALDEHYDE LEVELS.
+    </p>
+  </Panel>
+
+  <Panel title="RISK AMPLIFICATION">
+    <p class="mini-subtitle">{riskAmplification.subtitle}</p>
+    <p class="amp-value">
+      {riskAmplification.value}
+      <Icon name="arrow-up" size={20} />
+    </p>
+    <div class="amp-bars">
+      {#each riskAmplification.bars as bar (bar.label)}
+        <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
+      {/each}
+    </div>
+    <p class="note">{riskAmplification.note}</p>
+  </Panel>
+
+  <Panel title="LEADING INDICATORS">
+    <ul class="indicators">
+      {#each leadingIndicators as indicator (indicator.label)}
+        <li>
+          <span class="indicator-label">{indicator.label}</span>
+          <span class="indicator-value {indicator.direction}">
+            {indicator.value}
+            <Icon name={indicator.direction === "up" ? "arrow-up" : "arrow-down"} size={13} />
           </span>
-        {/each}
-      </div>
-    </Panel>
+        </li>
+      {/each}
+    </ul>
+  </Panel>
 
-    <Panel title="ALDEHYDE TREND" tone="sage">
-      <p class="note">
-        SIGNIFICANT UPWARD TREND SINCE Q3 CORRELATES WITH HIGH LOCAL AIR POLLUTION, SUGGESTING AN
-        ENVIRONMENTAL TRIGGER.
-      </p>
-      <BarsChart items={aldehydeTrend} />
-    </Panel>
+  <Panel title="SIDE-BY-SIDE COMPARISON">
+    <BarsChart items={sideBySideComparison} />
+  </Panel>
 
-    <Panel title="BIOMARKER CORR. ALDEHYDES &amp; INFLAMMATION">
-      <ScatterChart
-        points={aldehydeInflammationScatter.points}
-        xLabel={aldehydeInflammationScatter.xLabel}
-        yLabel={aldehydeInflammationScatter.yLabel}
-        domain={aldehydeInflammationScatter.domain}
-      />
-      <p class="note">
-        CORRELATION (R=0.82) SUGGESTS INFLAMMATION CAUSES HIGH ALDEHYDE LEVELS.
-      </p>
-    </Panel>
+  <Panel title="AI RISK SCORE: 90-DAY TREND">
+    <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
+  </Panel>
 
-    <Panel title="SIDE-BY-SIDE COMPARISON">
-      <BarsChart items={sideBySideComparison} />
-    </Panel>
-  </div>
-
-  <div class="col">
-    <Panel title="RISK AMPLIFICATION">
-      <p class="mini-subtitle">{riskAmplification.subtitle}</p>
-      <p class="amp-value">
-        {riskAmplification.value}
-        <Icon name="arrow-up" size={20} />
-      </p>
-      <div class="amp-bars">
-        {#each riskAmplification.bars as bar (bar.label)}
-          <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
-        {/each}
-      </div>
-      <p class="note">{riskAmplification.note}</p>
-    </Panel>
-
-    <Panel title="BIOMARKER VOLATILITY">
-      <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
-      <p class="note">
-        HEATMAP SHOWS ALDEHYDE/PENTANE SHIFT SINCE Q3, BUT STABLE METABOLIC MARKERS. ISSUE POINTS TO
-        OXIDATIVE STRESS AND INFLAMMATION.
-      </p>
-    </Panel>
-
-    <Panel title="LEADING INDICATORS">
-      <ul class="indicators">
-        {#each leadingIndicators as indicator (indicator.label)}
-          <li>
-            <span class="indicator-label">{indicator.label}</span>
-            <span class="indicator-value {indicator.direction}">
-              {indicator.value}
-              <Icon name={indicator.direction === "up" ? "arrow-up" : "arrow-down"} size={13} />
-            </span>
-          </li>
-        {/each}
-      </ul>
-    </Panel>
-
-    <Panel title="AI RISK SCORE: 90-DAY TREND">
-      <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
-    </Panel>
-
-    <Panel title="PATIENT VISITS [FEMALES]">
-      <BarsChart items={patientVisits} />
-    </Panel>
-  </div>
+  <Panel title="PATIENT VISITS [FEMALES]">
+    <BarsChart items={patientVisits} />
+  </Panel>
 </div>
 
 <style>
@@ -206,22 +203,10 @@
   }
 
   .layout {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 1rem;
-    align-items: stretch;
-  }
-
-  .col {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
-  }
-
-  .col :global(.panel) {
-    flex: 1;
-    min-height: 0;
   }
 
   .bench-subtitle {
@@ -286,10 +271,6 @@
     font-size: 13px;
     line-height: 1.65;
     color: var(--on-surface-variant);
-  }
-
-  .sage-note {
-    color: var(--on-surface);
   }
 
   .mini-subtitle {
