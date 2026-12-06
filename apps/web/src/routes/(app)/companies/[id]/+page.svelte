@@ -231,14 +231,12 @@
 
   .side :global(.panel),
   .right :global(.panel) {
-    flex: 1;
-    min-height: 0;
+    flex: 1 1 auto;
   }
 
   .center :global(.panel:nth-child(1)),
   .center :global(.panel:nth-child(3)) {
-    flex: 1;
-    min-height: 0;
+    flex: 1 1 auto;
   }
 
   .facts {
