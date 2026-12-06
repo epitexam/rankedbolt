@@ -1,10 +1,23 @@
 <script lang="ts">
   import BarsChart from "#lib/components/atoms/BarsChart.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
+  import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { keyMetricsSnapshot, scoreTrend12m } from "#lib/mocks/reports.js";
+  import { trendStats } from "#lib/trend-stats.js";
+
+  const trendStatsRow = (() => {
+    const stats = trendStats(scoreTrend12m.points);
+    return [
+      { label: "START", value: String(stats.start) },
+      { label: "CURRENT", value: String(stats.current) },
+      { label: "Δ 12M", value: `${stats.delta >= 0 ? "+" : ""}${stats.delta} PTS`, direction: (stats.delta >= 0 ? "up" : "down") as "up" | "down" },
+      { label: "LOW", value: String(stats.low) },
+      { label: "HIGH", value: String(stats.high) },
+    ];
+  })();
 </script>
 
 <svelte:head>
@@ -26,7 +39,10 @@
   </Panel>
 
   <Panel title="SCORE TREND (12M)" index="02">
-    <TrendChart points={scoreTrend12m.points} labels={scoreTrend12m.labels} />
+    <StatStrip stats={trendStatsRow} />
+    <div class="plot">
+      <TrendChart points={scoreTrend12m.points} labels={scoreTrend12m.labels} />
+    </div>
     <p class="note">
       STEADY +16 PT RECOVERY SINCE JANUARY. PROGRESSION STALLED IN Q3 DURING THE RESTRUCTURING
       WINDOW.
@@ -48,6 +64,14 @@
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
+  }
+
+  .plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 130px;
+    margin-top: 1.1rem;
   }
 
   .goals {

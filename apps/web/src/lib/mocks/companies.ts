@@ -13,6 +13,8 @@ export type Company = {
   size: string;
   hq: string;
   reviews: string;
+  rank: string;
+  percentile: string;
   dataStatus: string;
   confidence: string;
   trend30d: string;
@@ -30,6 +32,8 @@ export const companies: Record<string, Company> = {
     size: "201-500",
     hq: "PARIS, FR",
     reviews: "412 REVIEWS",
+    rank: "12",
+    percentile: "78TH",
     dataStatus: "VERIFIED",
     confidence: "91%",
     trend30d: "+5%",
@@ -81,6 +85,8 @@ export const companies: Record<string, Company> = {
     size: "501-1000",
     hq: "LONDON, UK",
     reviews: "268 REVIEWS",
+    rank: "31",
+    percentile: "54TH",
     dataStatus: "VERIFIED",
     confidence: "88%",
     trend30d: "+3%",
@@ -132,6 +138,8 @@ export const companies: Record<string, Company> = {
     size: "51-200",
     hq: "LYON, FR",
     reviews: "156 REVIEWS",
+    rank: "57",
+    percentile: "22ND",
     dataStatus: "VERIFIED",
     confidence: "93%",
     trend30d: "+2%",

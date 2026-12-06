@@ -8,6 +8,7 @@
   import ViewLink from "#lib/components/atoms/ViewLink.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
+  import StageFlow from "#lib/components/molecules/StageFlow.svelte";
   import { timeToInsightTrend, upcomingWeek } from "#lib/mocks/charts.js";
   import { lowRatedCompanies, pendingModeration } from "#lib/mocks/companies.js";
 
@@ -24,6 +25,12 @@
     { icon: "chevrons-right", label: "ALL COMPANIES" },
     { icon: "chevrons-right", label: "GENERATE REPORT" },
     { icon: "chevrons-right", label: "IMPORT REVIEWS" },
+  ];
+
+  const pipelineStages = [
+    { label: "RECEIVED", count: "12", active: false },
+    { label: "SCREENING", count: "05", active: true },
+    { label: "PUBLISHED", count: "31", active: false },
   ];
 
   const schedule = ["01:00 PM", "02:15 PM", "03:10 PM", "04:20 PM"];
@@ -108,6 +115,7 @@
 
 <div class="bottom">
   <Panel title="TODAY'S PIPELINE" index="05">
+    <StageFlow stages={pipelineStages} />
     <ul class="schedule">
       <li>
         <span class="slot active">10:00 AM – 10:30 AM</span>
@@ -318,7 +326,8 @@
     flex-direction: column;
     flex: 1;
     margin: 0;
-    padding: 0;
+    padding: 1rem 0 0;
+    border-top: 1px dotted var(--outline);
     list-style: none;
   }
 

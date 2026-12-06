@@ -42,12 +42,21 @@ export const ratingTrend = [
 ];
 
 export const ratingVolatility = {
+  rowLabels: ["PAY", "MGMT", "CULTURE", "W-LIFE", "GROWTH", "SECURITY"],
+  colLabels: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
   matrix: [
-    [1, 2, 3, 2, 1, 0, 1],
-    [2, 3, 2, 3, 2, 1, 0],
-    [1, 2, 3, 3, 2, 1, 1],
-    [0, 1, 2, 3, 2, 1, 0],
+    [0, 1, 1, 0, 2, 1, 0, 1, 2, 3, 2, 1],
+    [1, 2, 3, 2, 1, 0, 1, 2, 3, 3, 2, 2],
+    [0, 0, 1, 1, 0, 1, 0, 1, 1, 2, 2, 3],
+    [1, 1, 0, 1, 2, 1, 0, 0, 1, 1, 0, 1],
+    [0, 1, 2, 2, 3, 2, 1, 2, 2, 3, 3, 2],
+    [1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 2, 1],
   ],
+  summary: {
+    peakMonth: "DEC",
+    topDimension: "CULTURE",
+    flaggedCells: "9/72",
+  },
   legend: [
     { label: "LOW", shade: 0 as Shade },
     { label: "MODERATE", shade: 1 as Shade },
@@ -125,10 +134,10 @@ export const leadingIndicators = [
 ];
 
 export const sideBySideComparison = [
-  { label: "PAY & BENEFITS", value: 34 },
-  { label: "MANAGEMENT", value: 48 },
-  { label: "CULTURE", value: 82 },
-  { label: "WORK-LIFE", value: 61 },
-  { label: "CAREER GROWTH", value: 27 },
-  { label: "JOB SECURITY", value: 44 },
+  { label: "PAY & BENEFITS", company: 34, sector: 52 },
+  { label: "MANAGEMENT", company: 48, sector: 44 },
+  { label: "CULTURE", company: 82, sector: 61 },
+  { label: "WORK-LIFE", company: 61, sector: 57 },
+  { label: "CAREER GROWTH", company: 27, sector: 49 },
+  { label: "JOB SECURITY", company: 44, sector: 58 },
 ];

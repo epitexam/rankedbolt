@@ -5,10 +5,12 @@
     matrix,
     legend,
     rowLabels,
+    colLabels,
   }: {
     matrix: number[][];
     legend?: { label: string; shade: Shade }[];
     rowLabels?: string[];
+    colLabels?: string[];
   } = $props();
 
   const clamp = (value: number): Shade =>
@@ -27,6 +29,14 @@
 {/if}
 
 <div class="heatmap" role="img" aria-label="Heatmap">
+  {#if colLabels}
+    <div class="row cols">
+      {#if rowLabels}<span class="row-label"></span>{/if}
+      {#each colLabels as label (label)}
+        <span class="col-label">{label}</span>
+      {/each}
+    </div>
+  {/if}
   {#each matrix as row, y (y)}
     <div class="row">
       {#if rowLabels}<span class="row-label">{rowLabels[y]}</span>{/if}
@@ -81,6 +91,20 @@
     flex: 1;
     min-height: 0;
     gap: 4px;
+  }
+
+  .row.cols {
+    flex: none;
+  }
+
+  .col-label {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--on-surface-variant);
   }
 
   .row-label {

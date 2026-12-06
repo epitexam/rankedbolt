@@ -1,12 +1,31 @@
 <script lang="ts">
-  import BarsChart from "#lib/components/atoms/BarsChart.svelte";
+  import ComparisonBars from "#lib/components/atoms/ComparisonBars.svelte";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
+  import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { ratingVolatility, sideBySideComparison } from "#lib/mocks/charts.js";
   import { ratingIndex } from "#lib/mocks/reports.js";
+
+  const volatilityStats = [
+    { label: "PEAK MONTH", value: ratingVolatility.summary.peakMonth },
+    { label: "MOST VOLATILE", value: ratingVolatility.summary.topDimension },
+    { label: "FLAGGED CELLS", value: ratingVolatility.summary.flaggedCells },
+  ];
+
+  const comparisonGap = (() => {
+    const gaps = sideBySideComparison.map((item) => item.company - item.sector);
+    const worst = sideBySideComparison[gaps.indexOf(Math.min(...gaps))];
+    return { label: worst.label, value: String(Math.min(...gaps)) };
+  })();
+
+  const comparisonStats = [
+    { label: "DIMENSIONS", value: String(sideBySideComparison.length) },
+    { label: "BELOW SECTOR", value: "4/6" },
+    { label: "BIGGEST GAP", value: comparisonGap.label },
+  ];
 </script>
 
 <svelte:head>
@@ -34,7 +53,15 @@
 
   <Panel title="RATING VOLATILITY" index="02">
     <p class="mini-subtitle">12M HEATMAP</p>
-    <Heatmap matrix={ratingVolatility.matrix} legend={ratingVolatility.legend} />
+    <StatStrip stats={volatilityStats} />
+    <div class="plot">
+      <Heatmap
+        matrix={ratingVolatility.matrix}
+        legend={ratingVolatility.legend}
+        rowLabels={ratingVolatility.rowLabels}
+        colLabels={ratingVolatility.colLabels}
+      />
+    </div>
     <p class="note">
       HEATMAP SHOWS A MANAGEMENT/CAREER-GROWTH SHIFT SINCE Q3, BUT STABLE PAY MARKERS. ISSUE POINTS
       TO RESTRUCTURING AND UNCERTAINTY.
@@ -42,7 +69,13 @@
   </Panel>
 
   <Panel title="SIDE-BY-SIDE COMPARISON" index="03">
-    <BarsChart items={sideBySideComparison} />
+    <StatStrip stats={comparisonStats} />
+    <div class="plot">
+      <ComparisonBars items={sideBySideComparison} />
+    </div>
+    <p class="note">
+      PAY &amp; BENEFITS AND CAREER GROWTH DRAG THE SCORE BELOW THE SECTOR ON EVERY DIMENSION SHOWN.
+    </p>
   </Panel>
 </div>
 
@@ -58,6 +91,26 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
     gap: 0 2rem;
+  }
+
+  .plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 1.1rem;
+  }
+
+  .plot :global(.heatmap) {
+    max-width: 100%;
+  }
+
+  .note {
+    max-width: 68ch;
+    margin: 0.9rem 0 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--on-surface-variant);
   }
 
   .mini-subtitle {

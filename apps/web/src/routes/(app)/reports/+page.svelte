@@ -1,12 +1,22 @@
 <script lang="ts">
   import Icon from "#lib/components/atoms/Icon.svelte";
-  import ListRow from "#lib/components/molecules/ListRow.svelte";
-  import ViewLink from "#lib/components/atoms/ViewLink.svelte";
+  import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { leadingIndicators, scoreAmplification, scoreTrend } from "#lib/mocks/charts.js";
+  import { trendStats } from "#lib/trend-stats.js";
+
+  const scoreStats = (() => {
+    const stats = trendStats(scoreTrend.points);
+    return [
+      { label: "CURRENT", value: String(stats.current) },
+      { label: "Δ 90D", value: `${stats.delta >= 0 ? "+" : ""}${stats.delta} PTS`, direction: (stats.delta >= 0 ? "up" : "down") as "up" | "down" },
+      { label: "LOW", value: String(stats.low) },
+      { label: "PEAK", value: String(stats.high) },
+    ];
+  })();
 
   const sections = [
     { title: "ANALYTICS", detail: "SECTOR BENCHMARK, TRENDS & CORRELATIONS", href: "/reports/analytics" },
@@ -34,7 +44,10 @@
 
 <div class="layout">
   <Panel title="AI SCORE: 90-DAY TREND" index="01">
-    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+    <StatStrip stats={scoreStats} />
+    <div class="trend-plot">
+      <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+    </div>
   </Panel>
 
   <Panel title="LEADING INDICATORS" index="02">
@@ -69,15 +82,14 @@
     <p class="note">{scoreAmplification.note}</p>
   </Panel>
 
-  <Panel title="REPORT SECTIONS" index="04">
-    <div class="section-list">
-      {#each sections as section (section.href)}
-        <a class="section-link" href={section.href}>
-          <ListRow title={section.title} detail={section.detail}>
-            {#snippet trailing()}
-              <ViewLink label="OPEN" />
-            {/snippet}
-          </ListRow>
+  <Panel title="REPORT SECTIONS" index="04" count={String(sections.length).padStart(2, "0")}>
+    <div class="section-grid">
+      {#each sections as section, i (section.href)}
+        <a class="section-card" href={section.href}>
+          <span class="card-index">[{String(i + 1).padStart(2, "0")}]</span>
+          <span class="card-title">{section.title}</span>
+          <span class="card-detail">{section.detail}</span>
+          <span class="card-open">OPEN <Icon name="chevrons-right" size={11} /></span>
         </a>
       {/each}
     </div>
@@ -197,14 +209,74 @@
     color: var(--on-surface-variant);
   }
 
-  .section-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 0.5rem;
+  .trend-plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 130px;
+    margin-top: 1.25rem;
   }
 
-  .section-link {
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .section-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px dotted var(--outline);
+    background: var(--surface-low);
     text-decoration: none;
+    transition:
+      background-color 120ms linear,
+      border-color 120ms linear;
+  }
+
+  .section-card:hover {
+    border: 1px solid var(--primary);
+    background: var(--accent);
+  }
+
+  .card-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-surface-variant);
+  }
+
+  .card-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+  }
+
+  .card-detail {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+  }
+
+  .card-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dotted var(--outline);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-surface);
   }
 
   @media (max-width: 1023px) {

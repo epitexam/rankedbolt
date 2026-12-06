@@ -1,7 +1,9 @@
 <script lang="ts">
   import BarsChart from "#lib/components/atoms/BarsChart.svelte";
+  import ComparisonBars from "#lib/components/atoms/ComparisonBars.svelte";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import Icon from "#lib/components/atoms/Icon.svelte";
+  import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import RadarChart from "#lib/components/atoms/RadarChart.svelte";
   import ScatterChart from "#lib/components/atoms/ScatterChart.svelte";
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
@@ -16,6 +18,48 @@
     sectorBenchmark,
     sideBySideComparison,
   } from "#lib/mocks/charts.js";
+  import { trendStats } from "#lib/trend-stats.js";
+
+  const ratingTrendStats = (() => {
+    const last = ratingTrend[ratingTrend.length - 1];
+    const delta = last.value - ratingTrend[0].value;
+    const peak = ratingTrend.reduce((best, item) => (item.value > best.value ? item : best));
+    return [
+      { label: "CURRENT", value: String(last.value) },
+      { label: "Δ YTD", value: `${delta >= 0 ? "+" : ""}${delta} PTS`, direction: (delta >= 0 ? "up" : "down") as "up" | "down" },
+      { label: "PEAK", value: peak.label },
+    ];
+  })();
+
+  const volatilityStats = [
+    { label: "PEAK MONTH", value: ratingVolatility.summary.peakMonth },
+    { label: "MOST VOLATILE", value: ratingVolatility.summary.topDimension },
+    { label: "FLAGGED CELLS", value: ratingVolatility.summary.flaggedCells },
+  ];
+
+  const corrStats = [
+    { label: "CORRELATION", value: "0.82" },
+    { label: "SAMPLES", value: String(payTurnoverScatter.points.length) },
+    { label: "STRENGTH", value: "HIGH" },
+  ];
+
+  const scoreStats = (() => {
+    const stats = trendStats(scoreTrend.points);
+    return [
+      { label: "CURRENT", value: String(stats.current) },
+      { label: "Δ 90D", value: `${stats.delta >= 0 ? "+" : ""}${stats.delta} PTS`, direction: (stats.delta >= 0 ? "up" : "down") as "up" | "down" },
+      { label: "LOW", value: String(stats.low) },
+      { label: "PEAK", value: String(stats.high) },
+    ];
+  })();
+
+  const tenureTotal = reviewsByTenure.reduce((total, item) => total + item.value, 0);
+  const tenurePeak = reviewsByTenure.reduce((best, item) => (item.value > best.value ? item : best));
+  const tenureStats = [
+    { label: "TOTAL REVIEWS", value: String(tenureTotal) },
+    { label: "PEAK TENURE", value: tenurePeak.label },
+    { label: "TENURE BANDS", value: String(reviewsByTenure.length) },
+  ];
 </script>
 
 <svelte:head>
@@ -64,6 +108,7 @@
   </Panel>
 
   <Panel title="RATING TREND" index="02" tone="sage">
+    <StatStrip stats={ratingTrendStats} />
     <p class="note">
       SIGNIFICANT DOWNWARD TREND SINCE Q3 CORRELATES WITH THE LAYOFF ANNOUNCEMENT, SUGGESTING A
       RESTRUCTURING TRIGGER.
@@ -73,7 +118,15 @@
 
   <Panel title="RATING VOLATILITY" index="03">
     <p class="mini-subtitle">12M HEATMAP</p>
-    <Heatmap matrix={ratingVolatility.matrix} legend={ratingVolatility.legend} />
+    <StatStrip stats={volatilityStats} />
+    <div class="heatmap-plot">
+      <Heatmap
+        matrix={ratingVolatility.matrix}
+        legend={ratingVolatility.legend}
+        rowLabels={ratingVolatility.rowLabels}
+        colLabels={ratingVolatility.colLabels}
+      />
+    </div>
     <p class="note">
       HEATMAP SHOWS A MANAGEMENT/CAREER-GROWTH SHIFT SINCE Q3, BUT STABLE PAY MARKERS. ISSUE POINTS
       TO RESTRUCTURING AND UNCERTAINTY.
@@ -81,27 +134,39 @@
   </Panel>
 
   <Panel title="CORR. PAY &amp; TURNOVER" index="04">
-    <ScatterChart
+    <StatStrip stats={corrStats} />
+    <div class="scatter-plot">
+      <ScatterChart
       points={payTurnoverScatter.points}
       xLabel={payTurnoverScatter.xLabel}
       yLabel={payTurnoverScatter.yLabel}
       domain={payTurnoverScatter.domain}
     />
+    </div>
     <p class="note">
       CORRELATION (R=0.82) SUGGESTS PAY SENTIMENT DRIVES TURNOVER SIGNAL.
     </p>
   </Panel>
 
   <Panel title="SIDE-BY-SIDE COMPARISON" index="05">
-    <BarsChart items={sideBySideComparison} />
+    <ComparisonBars items={sideBySideComparison} />
+    <p class="note">
+      PAY &amp; BENEFITS AND CAREER GROWTH DRAG THE SCORE BELOW THE SECTOR ON EVERY DIMENSION SHOWN.
+    </p>
   </Panel>
 
   <Panel title="AI SCORE: 90-DAY TREND" index="06">
-    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+    <StatStrip stats={scoreStats} />
+    <div class="trend-plot">
+      <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+    </div>
   </Panel>
 
   <Panel title="REVIEWS BY TENURE" index="07">
-    <BarsChart items={reviewsByTenure} />
+    <StatStrip stats={tenureStats} />
+    <div class="tenure-plot">
+      <BarsChart items={reviewsByTenure} />
+    </div>
   </Panel>
 </div>
 
@@ -254,6 +319,21 @@
     font-size: 13px;
     line-height: 1.65;
     color: var(--on-surface-variant);
+  }
+
+  .trend-plot,
+  .tenure-plot,
+  .scatter-plot,
+  .heatmap-plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin-top: 1.1rem;
+  }
+
+  .heatmap-plot :global(.heatmap) {
+    max-width: 100%;
   }
 
   .mini-subtitle {

@@ -1,10 +1,12 @@
 <script lang="ts">
   import Checkbox from "#lib/components/atoms/Checkbox.svelte";
   import Meter from "#lib/components/atoms/Meter.svelte";
+  import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { scoreTrend } from "#lib/mocks/charts.js";
+  import { trendStats } from "#lib/trend-stats.js";
   import { baselineScore, simulatorScenarios } from "#lib/mocks/reports.js";
 
   let scenarios = $state(simulatorScenarios.map((scenario) => ({ ...scenario })));
@@ -20,6 +22,16 @@
   );
 
   const scoreTone = $derived(simulatedScore >= 85 ? "high" : simulatedScore >= 60 ? "caution" : "default");
+
+  const scoreStats = (() => {
+    const stats = trendStats(scoreTrend.points);
+    return [
+      { label: "CURRENT", value: String(stats.current) },
+      { label: "Δ 90D", value: `${stats.delta >= 0 ? "+" : ""}${stats.delta} PTS`, direction: (stats.delta >= 0 ? "up" : "down") as "up" | "down" },
+      { label: "LOW", value: String(stats.low) },
+      { label: "PEAK", value: String(stats.high) },
+    ];
+  })();
 
   function reset() {
     scenarios = simulatorScenarios.map((scenario) => ({ ...scenario, checked: false }));
@@ -62,8 +74,11 @@
     </p>
   </Panel>
 
-  <Panel title="AI RISK SCORE: 90-DAY TREND" index="03">
-    <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+  <Panel title="AI SCORE: 90-DAY TREND" index="03">
+    <StatStrip stats={scoreStats} />
+    <div class="plot">
+      <TrendChart points={scoreTrend.points} labels={scoreTrend.labels} />
+    </div>
   </Panel>
 </div>
 
@@ -73,6 +88,14 @@
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
+  }
+
+  .plot {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 130px;
+    margin-top: 1.1rem;
   }
 
   .scenarios {

@@ -4,6 +4,7 @@
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import { reportSections } from "#lib/report-sections.js";
   import Meter from "#lib/components/atoms/Meter.svelte";
+  import Sparkline from "#lib/components/atoms/Sparkline.svelte";
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Button from "#lib/components/atoms/Button.svelte";
@@ -55,6 +56,20 @@
         <li><span>HQ:</span><strong>{company.hq}</strong></li>
         <li><span>REVIEWS:</span><strong>{company.reviews}</strong></li>
       </ul>
+      <div class="rank-grid">
+        <div class="rank-cell">
+          <span>SECTOR RANK</span>
+          <strong>#{company.rank}</strong>
+        </div>
+        <div class="rank-cell">
+          <span>PERCENTILE</span>
+          <strong>{company.percentile}</strong>
+        </div>
+      </div>
+      <div class="spark-block">
+        <span class="spark-label">SCORE — 90D</span>
+        <div class="spark-plot"><Sparkline points={company.trend} /></div>
+      </div>
     </Panel>
 
     <Panel title="RECOMMENDED NEXT STEPS" index="02">
@@ -224,6 +239,60 @@
 
   .profile strong {
     color: var(--on-band);
+  }
+
+  .rank-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .rank-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .rank-cell:first-child {
+    border-right: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .rank-cell span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
+  .rank-cell strong {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--on-band);
+  }
+
+  .spark-block {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .spark-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
+  .spark-plot {
+    color: var(--accent);
   }
 
   .steps {
