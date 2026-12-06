@@ -4,7 +4,7 @@
   let { label = "VIEW" }: { label?: string } = $props();
 </script>
 
-<span class="view">{label} <Icon name="arrow-right" size={11} /></span>
+<span class="view">[{label} <Icon name="arrow-right" size={11} />]</span>
 
 <style>
   .view {

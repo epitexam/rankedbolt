@@ -103,18 +103,18 @@
   }
 
   .s0 {
-    background: #edf0e2;
+    background: #e6e9df;
   }
 
   .s1 {
-    background: #c9d4a8;
+    background: #bbce97;
   }
 
   .s2 {
-    background: #6e7853;
+    background: #546437;
   }
 
   .s3 {
-    background: #253716;
+    background: #1a2619;
   }
 </style>

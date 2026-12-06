@@ -35,7 +35,7 @@
 </PageHeader>
 
 <div class="layout">
-  <Panel title="PROFILE">
+  <Panel title="PROFILE" index="01">
     <ul class="rows">
       <li>
         <ListRow title={user?.name ?? user?.email ?? "User"} detail="DISPLAY NAME" />
@@ -54,7 +54,7 @@
     </ul>
   </Panel>
 
-  <Panel title="SESSION">
+  <Panel title="SESSION" index="02">
     <ul class="rows">
       <li><ListRow title="Active" detail="SESSION STATE" /></li>
       <li><ListRow title={sessionExpiresAt ?? "—"} detail="EXPIRES AT" /></li>

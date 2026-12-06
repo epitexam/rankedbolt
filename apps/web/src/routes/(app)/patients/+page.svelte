@@ -13,7 +13,7 @@
 
 <h1 class="title">Patient List</h1>
 
-<Panel title="ALL PATIENTS" count={count}>
+<Panel title="ALL PATIENTS" index="01" count={count}>
   <ul class="rows">
     {#each patients as item (item.slug)}
       <li>

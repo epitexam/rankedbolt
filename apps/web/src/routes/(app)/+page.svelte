@@ -58,7 +58,7 @@
 </div>
 
 <div class="columns">
-  <Panel title="QUICK ACCESS" tone="ink">
+  <Panel title="QUICK ACCESS" index="01" tone="ink">
     <ul class="quick">
       {#each quickAccess as item (item.label)}
         <li>
@@ -69,7 +69,7 @@
     </ul>
   </Panel>
 
-  <Panel title="READY FOR REVIEW" count={readyCount}>
+  <Panel title="READY FOR REVIEW" index="02" count={readyCount}>
     <ul class="rows">
       {#each readyForReview as item (item.slug)}
         <li>
@@ -83,7 +83,7 @@
     </ul>
   </Panel>
 
-  <Panel title="HIGH-RISK PATIENTS" count={highRiskCount}>
+  <Panel title="HIGH-RISK PATIENTS" index="03" count={highRiskCount}>
     <ul class="rows">
       {#each highRiskPatients as item (item.slug)}
         <li>
@@ -97,7 +97,7 @@
     </ul>
   </Panel>
 
-  <Panel title="TIME TO INSIGHT" tone="sage">
+  <Panel title="TIME TO INSIGHT" index="04" tone="sage">
     {#snippet aside()}
       <span class="insight-aside">WEEKLY AVERAGE</span>
     {/snippet}
@@ -107,7 +107,7 @@
 </div>
 
 <div class="bottom">
-  <Panel title="TODAY'S SCHEDULE">
+  <Panel title="TODAY'S SCHEDULE" index="05">
     <ul class="schedule">
       <li>
         <span class="slot active">10:00 AM – 10:30 AM</span>
@@ -118,7 +118,7 @@
     </ul>
   </Panel>
 
-  <Panel title="UPCOMING WEEK">
+  <Panel title="UPCOMING WEEK" index="06">
     <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} rowLabels={upcomingWeek.rowLabels} />
     <div class="day-labels">
       {#each days as day (day)}
@@ -127,7 +127,7 @@
     </div>
   </Panel>
 
-  <Panel title="TODAY'S RESULTS">
+  <Panel title="TODAY'S RESULTS" index="07">
     <ul class="results">
       {#each results as item (item.label)}
         <li class="result {item.tone}">

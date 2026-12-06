@@ -47,6 +47,16 @@
     color: var(--on-surface-variant);
   }
 
+  .plain::before {
+    content: "[ ";
+    white-space: pre;
+  }
+
+  .plain::after {
+    content: " ]";
+    white-space: pre;
+  }
+
   .plain:hover,
   .plain.active {
     color: var(--primary);

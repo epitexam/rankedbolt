@@ -17,6 +17,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.15rem 0.6rem;
+    border: 1px dotted var(--outline);
     border-radius: var(--radius-pill);
     background: var(--surface-container);
     font-family: var(--font-mono);
@@ -27,6 +28,14 @@
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--on-surface-variant);
+  }
+
+  .chip::before {
+    content: "[\00a0";
+  }
+
+  .chip::after {
+    content: "\00a0]";
   }
 
   .normal {
@@ -46,6 +55,7 @@
 
   .ink {
     background: var(--band);
+    border-color: var(--band);
     color: var(--on-band);
   }
 </style>

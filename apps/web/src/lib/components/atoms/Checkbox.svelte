@@ -49,6 +49,7 @@
 
   .remember input:checked + .checkbox {
     background: var(--primary);
+    color: var(--accent);
   }
 
   .remember input:focus-visible + .checkbox {

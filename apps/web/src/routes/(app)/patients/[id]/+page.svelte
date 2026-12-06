@@ -55,7 +55,7 @@
 
 <div class="sheet">
   <div class="side">
-    <Panel title="PATIENT OVERVIEW" tone="ink">
+    <Panel title="PATIENT OVERVIEW" index="01" tone="ink">
       <ul class="profile">
         <li><span>NAME:</span><strong>{patient.name}</strong></li>
         <li><span>AGE:</span><strong>{patient.age}</strong></li>
@@ -65,7 +65,7 @@
       </ul>
     </Panel>
 
-    <Panel title="RECOMMENDED NEXT STEPS">
+    <Panel title="RECOMMENDED NEXT STEPS" index="02">
       <ol class="steps">
         <li>
           <p>SCHEDULE A FOLLOW-UP BREATH TEST IN 2 WEEKS</p>
@@ -84,7 +84,7 @@
   </div>
 
   <div class="center">
-    <Panel title="AI RISK OVERVIEW" tone="sage">
+    <Panel title="AI RISK OVERVIEW" index="03" tone="sage">
       <div class="meters">
         {#each patient.risk as item (item.label)}
           <div class="meter-row">
@@ -95,7 +95,7 @@
       </div>
     </Panel>
 
-    <Panel title="BREATH BIOMARKERS">
+    <Panel title="BREATH BIOMARKERS" index="04">
       <DataTable columns={["ANALYTE", "CURRENT", "BASELINE", "Δ VS BASE", "STATUS"]} items={patient.entries}>
         {#snippet row(entry: Entry)}
           <td class="cell-name">{entry.analyte}</td>
@@ -107,7 +107,7 @@
       </DataTable>
     </Panel>
 
-    <Panel title="BREATHPRINT ANALYSIS">
+    <Panel title="BREATHPRINT ANALYSIS" index="05">
       {#snippet aside()}
         <span class="integrity">TEST INTEGRITY: 98%</span>
       {/snippet}
@@ -123,7 +123,7 @@
   </div>
 
   <div class="right">
-    <Panel title="RISK RATIONALE">
+    <Panel title="RISK RATIONALE" index="06">
       <p class="drivers-title">KEY RISK DRIVERS</p>
       <ul class="drivers">
         {#each riskDrivers as driver (driver.label)}
@@ -139,14 +139,14 @@
       </p>
     </Panel>
 
-    <Panel title="AI RISK SCORE: 90-DAY TREND">
+    <Panel title="AI RISK SCORE: 90-DAY TREND" index="07">
       <TrendChart points={patient.trend} labels={["D-90", "D-60", "D-30", "TODAY"]} />
       <p class="finding-title">KEY FINDING:</p>
       <p class="finding">{patient.finding}</p>
       <Button variant="primary" compact>EXPLORE FULL HISTORY</Button>
     </Panel>
 
-    <Panel title="AI ASSISTANT" tone="sage">
+    <Panel title="AI ASSISTANT" index="08" tone="sage">
       <p class="assistant-question">WHAT WOULD YOU LIKE TO EXPLORE FURTHER?</p>
       <Input id="assistant-input" placeholder="GIVE ME A BREAKDOWN OF THE ALDEHYDE TREND." />
     </Panel>

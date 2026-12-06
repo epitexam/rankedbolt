@@ -59,7 +59,7 @@
 </div>
 
 <div class="layout">
-  <Panel title="DEMOGRAPHIC BENCHMARK">
+  <Panel title="DEMOGRAPHIC BENCHMARK" index="01">
     <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
     <p class="bench-title">{demographicBenchmark.chartTitle}</p>
     <RadarChart axes={demographicBenchmark.axes} />
@@ -73,7 +73,7 @@
     </div>
   </Panel>
 
-  <Panel title="ALDEHYDE TREND" tone="sage">
+  <Panel title="ALDEHYDE TREND" index="02" tone="sage">
     <p class="note">
       SIGNIFICANT UPWARD TREND SINCE Q3 CORRELATES WITH HIGH LOCAL AIR POLLUTION, SUGGESTING AN
       ENVIRONMENTAL TRIGGER.
@@ -81,7 +81,7 @@
     <BarsChart items={aldehydeTrend} />
   </Panel>
 
-  <Panel title="BIOMARKER VOLATILITY">
+  <Panel title="BIOMARKER VOLATILITY" index="03">
     <p class="mini-subtitle">12M HEATMAP</p>
     <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
     <p class="note">
@@ -90,7 +90,7 @@
     </p>
   </Panel>
 
-  <Panel title="BIOMARKER CORR. ALDEHYDES &amp; INFLAMMATION">
+  <Panel title="BIOMARKER CORR. ALDEHYDES &amp; INFLAMMATION" index="04">
     <ScatterChart
       points={aldehydeInflammationScatter.points}
       xLabel={aldehydeInflammationScatter.xLabel}
@@ -102,7 +102,7 @@
     </p>
   </Panel>
 
-  <Panel title="RISK AMPLIFICATION">
+  <Panel title="RISK AMPLIFICATION" index="05">
     <p class="mini-subtitle">{riskAmplification.subtitle}</p>
     <p class="amp-value">
       {riskAmplification.value}
@@ -116,7 +116,7 @@
     <p class="note">{riskAmplification.note}</p>
   </Panel>
 
-  <Panel title="LEADING INDICATORS">
+  <Panel title="LEADING INDICATORS" index="06">
     <ul class="indicators">
       {#each leadingIndicators as indicator (indicator.label)}
         <li>
@@ -130,15 +130,15 @@
     </ul>
   </Panel>
 
-  <Panel title="SIDE-BY-SIDE COMPARISON">
+  <Panel title="SIDE-BY-SIDE COMPARISON" index="07">
     <BarsChart items={sideBySideComparison} />
   </Panel>
 
-  <Panel title="AI RISK SCORE: 90-DAY TREND">
+  <Panel title="AI RISK SCORE: 90-DAY TREND" index="08">
     <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
   </Panel>
 
-  <Panel title="PATIENT VISITS [FEMALES]">
+  <Panel title="PATIENT VISITS [FEMALES]" index="09">
     <BarsChart items={patientVisits} />
   </Panel>
 </div>

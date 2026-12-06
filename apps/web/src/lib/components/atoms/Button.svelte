@@ -60,13 +60,14 @@
   }
 
   .secondary {
-    border: 1px solid var(--primary);
-    background: var(--accent);
+    border: 1px dashed var(--outline);
+    background: var(--surface-highest);
     color: var(--primary);
   }
 
   .secondary:hover:not(:disabled) {
-    background: var(--accent-strong);
+    border: 1px solid var(--primary);
+    background: var(--accent);
   }
 
   .compact {

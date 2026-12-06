@@ -1,41 +1,43 @@
 :root {
-  /* Palette sampled from the PULMIFY dashboard and BIOTECH sheet templates. */
-  --surface: #fdfdfd;
-  --surface-dim: #e6e6dd;
-  --surface-low: #f4f5ee;
-  --surface-container: #eff0e6;
-  --surface-high: #e9eed3;
-  --surface-highest: #dfe7be;
-  --on-surface: #1d231a;
-  --on-surface-variant: #5c6257;
-  --outline: #cfd0c4;
-  --outline-variant: #e6e6dd;
-  --primary: #253716;
-  --primary-hover: #1c2a11;
-  --on-primary: #f4f7ec;
-  --accent: #dfe7be;
-  --accent-strong: #e9eed3;
-  --focus-ink: #253716;
-  --error: #b3261e;
-  --error-container: #f8dcd7;
-  --error-ink: #8c1d18;
-  --field: #f2f3ea;
-  --canvas-base: #f7f8f1;
+  /* Clinical Telemetry design system — pale bone-sage canvas, chlorophyll-charcoal inks. */
+  --surface: #f4f6f0;
+  --surface-dim: #d8dbd1;
+  --surface-low: #edf0e8;
+  --surface-container: #ecefe5;
+  --surface-high: #e6e9df;
+  --surface-highest: #dfe4d6;
+  --on-surface: #191d17;
+  --on-surface-variant: #444842;
+  --outline: #747871;
+  --outline-variant: #8d9981;
+  --primary: #1a2619;
+  --primary-hover: #162215;
+  --on-primary: #f4f6f0;
+  --accent: #c8dba3;
+  --accent-strong: #d4e7ae;
+  --focus-ink: #1a2619;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --error-ink: #7f1d1d;
+  --field: #edf0e8;
+  --canvas-base: #e8ebe1;
 
-  --band: #253716;
-  --band-hover: #1c2a11;
-  --on-band: #f4f7ec;
-  --on-band-variant: #b9c4a4;
+  --band: #1a2619;
+  --band-hover: #162215;
+  --on-band: #f4f6f0;
+  --on-band-variant: #808e7c;
 
-  --caution: #6e5417;
-  --caution-container: #f4e9c8;
-  --positive: #33592c;
-  --positive-container: #dcead0;
+  --caution: #854d0e;
+  --caution-container: #fef08a;
+  --positive: #365314;
+  --positive-container: #c8dba3;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-pill: 2px;
+  --grid-dot: rgb(125 138 112 / 15%);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Hanken Grotesk", sans-serif;
@@ -57,8 +59,11 @@
 body {
   margin: 0;
   background-color: var(--canvas-base);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--on-surface);
   font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
 }
 
 button,

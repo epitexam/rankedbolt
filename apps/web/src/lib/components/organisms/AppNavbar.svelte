@@ -36,7 +36,7 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">RANKEDBOLT</a>
+    <a class="brand" href="/">RANKEDBOLT //</a>
 
     <div class="search">
       <Input id="nav-search" icon="search" placeholder="SEARCH PATIENTS..." compact bind:value={query} />
@@ -75,7 +75,7 @@
     z-index: 10;
     width: 100%;
     background: var(--surface);
-    border-bottom: 1px solid var(--outline-variant);
+    border-bottom: 1px dashed var(--outline);
   }
 
   .row-inner {
@@ -89,8 +89,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 60px;
-    padding-block: 0.6rem;
+    min-height: 48px;
+    padding-block: 0.4rem;
   }
 
   .brand {
@@ -123,20 +123,21 @@
   .sign-out {
     min-height: 32px;
     padding: 0.3rem 0.9rem;
-    border: none;
-    border-radius: var(--radius-pill);
-    background: none;
+    border: 1px solid var(--primary);
+    background: var(--primary);
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--on-surface-variant);
-    transition: color 120ms linear;
+    color: var(--on-primary);
+    transition:
+      background-color 120ms linear,
+      color 120ms linear;
   }
 
   .sign-out:hover {
-    color: var(--primary);
+    background: var(--primary-hover);
   }
 
   .menu-toggle {
@@ -146,7 +147,7 @@
     width: 34px;
     height: 34px;
     flex: none;
-    border: 1px solid var(--outline-variant);
+    border: 1px dashed var(--outline-variant);
     border-radius: var(--radius-sm);
     background: var(--surface-low);
     color: var(--primary);
@@ -194,9 +195,9 @@
       padding: 0.75rem;
       margin: 0;
       background: var(--surface);
-      border: 1px solid var(--outline-variant);
+      border: 1px dashed var(--outline-variant);
       border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgb(29 35 26 / 12%);
+      box-shadow: 0 8px 24px rgb(25 29 23 / 12%);
       z-index: 20;
     }
 

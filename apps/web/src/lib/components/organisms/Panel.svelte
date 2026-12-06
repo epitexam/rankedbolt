@@ -3,12 +3,14 @@
 
   let {
     title,
+    index,
     count,
     aside,
     tone = "paper",
     children,
   }: {
     title: string;
+    index?: string;
     count?: string;
     aside?: Snippet;
     tone?: "paper" | "ink" | "sage";
@@ -18,6 +20,7 @@
 
 <section class="panel {tone}" aria-label={title}>
   <header class="panel-head">
+    {#if index}<span class="index">[{index}]</span>{/if}
     <h2>{title}</h2>
     {#if count}<span class="count">{count}</span>{/if}
     {#if aside}
@@ -33,11 +36,19 @@
   .panel {
     display: flex;
     flex-direction: column;
-    border-radius: var(--radius-md);
-    background: var(--surface);
+    border: 1px dashed var(--outline-variant);
+    background: var(--surface-highest);
     color: var(--on-surface);
     overflow: hidden;
     animation: panel-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--on-surface-variant);
   }
 
   @keyframes panel-in {
@@ -93,11 +104,12 @@
   }
 
   .ink {
+    border: 1px solid var(--band);
     background: var(--band);
     --on-surface: var(--on-band);
     --on-surface-variant: var(--on-band-variant);
-    --outline-variant: rgb(244 247 236 / 22%);
-    --surface-container: rgb(244 247 236 / 10%);
+    --outline-variant: rgb(244 246 240 / 22%);
+    --surface-container: rgb(244 246 240 / 10%);
   }
 
   .ink h2 {
@@ -105,7 +117,11 @@
   }
 
   .ink .count {
-    color: var(--accent-strong);
+    color: var(--accent);
+  }
+
+  .ink .index {
+    color: var(--on-band-variant);
   }
 
   .ink :global(.button.secondary) {
@@ -116,12 +132,13 @@
   }
 
   .ink :global(.button.secondary:hover) {
-    background: rgb(244 247 236 / 12%);
+    background: rgb(244 246 240 / 12%);
     border-color: var(--on-band);
     color: var(--on-band);
   }
 
   .sage {
+    border-color: var(--outline-variant);
     background: var(--accent-strong);
   }
 
