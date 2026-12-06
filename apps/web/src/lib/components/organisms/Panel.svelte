@@ -37,6 +37,19 @@
     background: var(--surface);
     color: var(--on-surface);
     overflow: hidden;
+    animation: panel-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .panel-head {

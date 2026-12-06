@@ -64,6 +64,14 @@
     height: 100%;
     border-radius: var(--radius-pill);
     background: var(--primary);
+    transform-origin: left center;
+    animation: fill-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes fill-in {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   .fill.high {

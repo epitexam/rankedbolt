@@ -149,6 +149,14 @@
     color: var(--on-surface);
   }
 
+  .layout > :global(.panel:nth-child(3)) {
+    animation-delay: 60ms;
+  }
+
+  .pair :global(.panel:nth-child(2)) {
+    animation-delay: 120ms;
+  }
+
   @media (max-width: 1023px) {
     .layout {
       grid-template-columns: 1fr;

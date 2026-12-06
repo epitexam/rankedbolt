@@ -422,6 +422,17 @@
     font-weight: 600;
   }
 
+  .side :global(.panel:nth-child(2)),
+  .center :global(.panel:nth-child(2)),
+  .right :global(.panel:nth-child(2)) {
+    animation-delay: 60ms;
+  }
+
+  .center :global(.panel:nth-child(3)),
+  .right :global(.panel:nth-child(3)) {
+    animation-delay: 120ms;
+  }
+
   @media (max-width: 1023px) {
     .sheet {
       grid-template-columns: 1fr;

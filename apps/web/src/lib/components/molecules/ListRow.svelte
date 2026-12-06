@@ -56,6 +56,14 @@
     text-underline-offset: 3px;
   }
 
+  a.row {
+    transition: transform 120ms ease;
+  }
+
+  a.row:hover {
+    transform: translateX(3px);
+  }
+
   .text {
     display: flex;
     flex-direction: column;
