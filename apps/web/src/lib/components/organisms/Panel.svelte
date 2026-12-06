@@ -9,7 +9,7 @@
     children,
   }: {
     title: string;
-    count?: string;
+    count?: string | number;
     aside?: Snippet;
     tone?: "plain" | "accent" | "ink";
     children: Snippet;
@@ -85,6 +85,10 @@
 
   .ink {
     background: var(--band);
+    --on-surface: var(--on-band);
+    --on-surface-variant: var(--on-band-variant);
+    --outline-variant: rgb(246 248 242 / 22%);
+    --surface-container: rgb(246 248 242 / 10%);
   }
 
   .ink h2 {
@@ -93,6 +97,19 @@
 
   .ink .count {
     color: var(--accent-strong);
+  }
+
+  .ink :global(.button.secondary) {
+    width: 100%;
+    background: transparent;
+    border-color: var(--on-band-variant);
+    color: var(--on-band);
+  }
+
+  .ink :global(.button.secondary:hover) {
+    background: rgb(246 248 242 / 12%);
+    border-color: var(--on-band);
+    color: var(--on-band);
   }
 
   @media (max-width: 767px) {

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { page } from "$app/state";
   import Button from "../atoms/Button.svelte";
   import Icon from "../atoms/Icon.svelte";
   import Input from "../atoms/Input.svelte";
@@ -10,11 +11,17 @@
   let menuOpen = $state(false);
 
   const primary = [
-    { label: "TABLEAU DE BORD", href: "/", variant: "solid" as const },
-    { label: "CLASSEMENTS", href: "/", variant: "soft" as const },
-    { label: "RAPPORTS", href: "/", variant: "soft" as const },
-    { label: "COMPTE", href: "/", variant: "soft" as const },
+    { label: "TABLEAU DE BORD", href: "/" },
+    { label: "CLASSEMENTS", href: "/classements" },
+    { label: "RAPPORTS", href: "/rapports" },
+    { label: "COMPTE", href: "/compte" },
   ];
+
+  function isActive(href: string): boolean {
+    return href === "/"
+      ? page.url.pathname === "/"
+      : page.url.pathname.startsWith(href);
+  }
 
   // Secondary navigation is deferred until the backend exposes the matching routes.
 
@@ -39,11 +46,11 @@
     </div>
 
     <nav class="primary" aria-label="Navigation principale">
-      {#each primary as item, index (item.label)}
+      {#each primary as item (item.href)}
         <NavLink
           href={item.href}
-          variant={item.variant}
-          active={index === 0}
+          variant={isActive(item.href) ? "solid" : "soft"}
+          active={isActive(item.href)}
           onclick={() => (menuOpen = false)}
         >
           {item.label}

@@ -25,17 +25,17 @@ const quickActions = [
 ];
 
 const readyForReview = [
-  { name: "Classement mensuel", detail: "12 entrées", chip: "PRÊT", tone: "normal" as const },
-  { name: "Ligue régionale", detail: "8 entrées", chip: "À RELIRE", tone: "caution" as const },
-  { name: "Coupe de printemps", detail: "21 entrées", chip: "PRÊT", tone: "normal" as const },
-  { name: "Rapport T3", detail: "5 entrées", chip: "À RELIRE", tone: "caution" as const },
-  { name: "Classement hebdo", detail: "9 entrées", chip: "PRÊT", tone: "normal" as const },
+  { name: "Classement mensuel", detail: "12 entrées", href: "/classements/mensuel", chip: "PRÊT", tone: "normal" as const },
+  { name: "Ligue régionale", detail: "8 entrées", href: "/classements/ligue-regionale", chip: "À RELIRE", tone: "caution" as const },
+  { name: "Coupe de printemps", detail: "21 entrées", href: "/classements/coupe-printemps", chip: "PRÊT", tone: "normal" as const },
+  { name: "Rapport T3", detail: "5 entrées", href: "/classements/t3", chip: "À RELIRE", tone: "caution" as const },
+  { name: "Classement hebdo", detail: "9 entrées", href: "/classements/hebdo", chip: "PRÊT", tone: "normal" as const },
 ];
 
 const flagged = [
-  { name: "Classement mensuel", detail: "Écart de score > 15 pts", delta: "-18" },
-  { name: "Ligue régionale", detail: "Données incomplètes", delta: "-11" },
-  { name: "Coupe de printemps", detail: "Anomalie de classement", delta: "-07" },
+  { name: "Classement mensuel", detail: "Écart de score > 15 pts", href: "/classements/mensuel", delta: "-18" },
+  { name: "Ligue régionale", detail: "Données incomplètes", href: "/classements/ligue-regionale", delta: "-11" },
+  { name: "Coupe de printemps", detail: "Anomalie de classement", href: "/classements/coupe-printemps", delta: "-07" },
 ];
 
 const insights = [
@@ -95,7 +95,7 @@ const today = new Date().toLocaleDateString("fr-FR", {
       <ul class="rows">
         {#each readyForReview as item (item.name)}
           <li>
-            <ListRow title={item.name} detail={item.detail}>
+            <ListRow title={item.name} detail={item.detail} href={item.href}>
               {#snippet trailing()}
                 <StatusChip tone={item.tone}>{item.chip}</StatusChip>
               {/snippet}
@@ -111,7 +111,7 @@ const today = new Date().toLocaleDateString("fr-FR", {
       <ul class="rows">
         {#each flagged as item (item.name)}
           <li>
-            <ListRow title={item.name} detail={item.detail}>
+            <ListRow title={item.name} detail={item.detail} href={item.href}>
               {#snippet trailing()}
                 <span class="delta">{item.delta}</span>
               {/snippet}
@@ -188,18 +188,6 @@ const today = new Date().toLocaleDateString("fr-FR", {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-  }
-
-  .quick-list :global(.button.secondary) {
-    background: transparent;
-    border-color: var(--on-band-variant);
-    color: var(--on-band);
-  }
-
-  .quick-list :global(.button.secondary:hover) {
-    background: rgb(246 248 242 / 12%);
-    border-color: var(--on-band);
-    color: var(--on-band);
   }
 
   .rows {
