@@ -17,7 +17,10 @@
   },
   "dependencies": {
     "@rankedbolt/api-client": "workspace:*",
-    "better-auth": "catalog:"
+    "better-auth": "catalog:",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "layerchart": "^2.16.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-bun": "catalog:",

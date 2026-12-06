@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { scaleBand } from "d3-scale";
+  import { Bars, Chart } from "layerchart";
+
   let {
     items,
     max = 100,
@@ -6,55 +9,45 @@
     items: { label: string; value: number }[];
     max?: number;
   } = $props();
+
+  const data = $derived(items.map((item, i) => ({ ...item, i })));
 </script>
 
-<ul class="bars">
-  {#each items as item, i (i)}
-    <li>
-      <div class="track" role="img" aria-label="{item.label} : {item.value} sur {max}">
-        <div class="fill" style="height: {Math.min(100, (item.value / max) * 100)}%"></div>
-      </div>
-      <span class="label">{item.label}</span>
-    </li>
-  {/each}
-</ul>
+<div class="bars">
+  <div class="plot">
+    <Chart
+      {data}
+      x="i"
+      y="value"
+      xScale={scaleBand().padding(0.2)}
+      yDomain={[0, max]}
+      padding={0}
+    >
+      <Bars fill="var(--surface-low)" rounded="all" radius={4} />
+      <Bars fill="var(--primary)" rounded="edge" radius={4} />
+    </Chart>
+  </div>
+  <div class="labels">
+    {#each items as item, i (i)}
+      <span>{item.label}</span>
+    {/each}
+  </div>
+</div>
 
 <style>
   .bars {
     display: flex;
-    align-items: stretch;
-    gap: 0.5rem;
-    height: 120px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    flex: 1;
-    display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 0.3rem;
-    min-width: 0;
   }
 
-  .track {
-    flex: 1;
-    width: 100%;
+  .plot {
+    height: 120px;
+  }
+
+  .labels {
     display: flex;
-    align-items: flex-end;
-    border-radius: var(--radius-sm);
-    background: var(--surface-low);
-  }
-
-  .fill {
-    width: 100%;
-    border-radius: var(--radius-sm);
-    background: var(--primary);
-  }
-
-  .label {
+    justify-content: space-around;
     font-family: var(--font-body);
     font-size: 9px;
     font-weight: 600;
@@ -64,7 +57,7 @@
   }
 
   @media (max-width: 767px) {
-    .bars {
+    .plot {
       height: 90px;
     }
   }

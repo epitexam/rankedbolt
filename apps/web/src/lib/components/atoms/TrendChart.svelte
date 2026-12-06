@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { curveLinear } from "d3-shape";
+  import { Chart, Points, Spline } from "layerchart";
+
   let {
     points,
     labels,
@@ -6,18 +9,30 @@
     points: number[];
     labels?: string[];
   } = $props();
+
+  const data = $derived(points.map((value, i) => ({ i, value })));
+  const yMax = $derived(Math.max(...points) * 1.25);
 </script>
 
 <div class="trend">
-  <svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="Trend">
-    <polyline
-      class="line"
-      points={points.map((p, i) => `${(i / (points.length - 1)) * 100},${40 - p * 0.9}`).join(" ")}
-    />
-    {#each points as p, i (i)}
-      <circle class="dot" cx={(i / (points.length - 1)) * 100} cy={40 - p * 0.9} r="1.4" />
-    {/each}
-  </svg>
+  <div class="plot">
+    <Chart
+      {data}
+      x="i"
+      y="value"
+      xDomain={[0, points.length - 1]}
+      yDomain={[0, yMax]}
+      padding={0}
+    >
+      <Spline curve={curveLinear} stroke="var(--primary)" strokeWidth={2} />
+      <Points
+        r={3}
+        fill="var(--accent)"
+        stroke="var(--primary)"
+        strokeWidth={1}
+      />
+    </Chart>
+  </div>
   {#if labels}
     <div class="labels">
       {#each labels as label, i (i)}
@@ -34,21 +49,8 @@
     gap: 0.4rem;
   }
 
-  svg {
-    width: 100%;
+  .plot {
     height: 90px;
-  }
-
-  .line {
-    fill: none;
-    stroke: var(--primary);
-    stroke-width: 1.2;
-  }
-
-  .dot {
-    fill: var(--accent);
-    stroke: var(--primary);
-    stroke-width: 0.8;
   }
 
   .labels {
