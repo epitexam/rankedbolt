@@ -246,6 +246,7 @@
   }
 
   .steps p {
+    max-width: 68ch;
     margin: 0 0 0.6rem;
     font-size: 13px;
     font-weight: 600;
@@ -300,6 +301,7 @@
   }
 
   .note {
+    max-width: 68ch;
     margin: 0.75rem 0 0;
     font-size: 13px;
     font-style: italic;
@@ -342,6 +344,7 @@
   }
 
   .rationale-box {
+    max-width: 68ch;
     margin: 1.15rem 0 0;
     padding: 0.9rem 1rem;
     border: 1px solid var(--outline-variant);
@@ -352,6 +355,7 @@
   }
 
   .rationale-warning {
+    max-width: 68ch;
     margin: 0.8rem 0 0;
     padding: 0.9rem 1rem;
     border-radius: var(--radius-sm);
@@ -371,6 +375,7 @@
   }
 
   .finding {
+    max-width: 68ch;
     margin: 0 0 1.1rem;
     font-size: 13px;
     line-height: 1.65;

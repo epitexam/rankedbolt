@@ -108,6 +108,7 @@
   }
 
   .note {
+    max-width: 68ch;
     margin: 0 0 1.15rem;
     font-size: 13px;
     line-height: 1.65;
