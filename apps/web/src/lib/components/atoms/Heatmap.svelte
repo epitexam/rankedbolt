@@ -126,11 +126,11 @@
   }
 
   .s0 {
-    background: #e6e9df;
+    background: #fcfcfc;
   }
 
   .s1 {
-    background: #bbce97;
+    background: #c0c8b0;
   }
 
   .s2 {
@@ -138,6 +138,6 @@
   }
 
   .s3 {
-    background: #1a2619;
+    background: #243414;
   }
 </style>

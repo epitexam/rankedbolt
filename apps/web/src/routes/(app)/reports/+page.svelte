@@ -126,7 +126,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding: 1.1rem 1.25rem;
-    border: 1px dotted var(--outline);
+    border: 1px dotted var(--outline-variant);
     background: var(--surface-container);
   }
 
@@ -168,7 +168,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    border-right: 1px dotted var(--outline);
+    border-right: 1px dotted var(--outline-variant);
     padding-right: 2rem;
     align-self: stretch;
     justify-content: center;
@@ -226,7 +226,7 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.1rem 1.25rem;
-    border: 1px dotted var(--outline);
+    border: 1px dotted var(--outline-variant);
     background: var(--surface-low);
     text-decoration: none;
     transition:
@@ -269,7 +269,7 @@
     gap: 0.3rem;
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px dotted var(--outline);
+    border-top: 1px dotted var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
@@ -284,7 +284,7 @@
 
     .amp-head {
       border-right: 0;
-      border-bottom: 1px dotted var(--outline);
+      border-bottom: 1px dotted var(--outline-variant);
       padding-right: 0;
       padding-bottom: 1.25rem;
     }

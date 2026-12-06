@@ -70,7 +70,7 @@
     flex: none;
     align-self: center;
     width: 14px;
-    border-top: 1px dotted var(--outline);
+    border-top: 1px dotted var(--outline-variant);
   }
 
   @media (max-width: 767px) {

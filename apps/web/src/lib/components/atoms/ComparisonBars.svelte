@@ -64,8 +64,12 @@
   }
 
   .swatch.sector {
-    border: 1px dashed var(--outline);
-    background: var(--surface-low);
+    border: 1px solid var(--outline-variant);
+    background: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 1.5px,
+      transparent 1.5px 5px
+    );
   }
 
   .compare {
@@ -82,7 +86,7 @@
     align-items: center;
     gap: 1rem;
     padding-bottom: 0.9rem;
-    border-bottom: 1px dotted var(--outline);
+    border-bottom: 1px dotted var(--outline-variant);
   }
 
   .row:last-child {
@@ -120,8 +124,12 @@
   }
 
   .bar.sector {
-    border: 1px dashed var(--outline);
-    background: var(--surface-low);
+    border: 1px solid var(--outline-variant);
+    background: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 1.5px,
+      transparent 1.5px 5px
+    );
   }
 
   .value {

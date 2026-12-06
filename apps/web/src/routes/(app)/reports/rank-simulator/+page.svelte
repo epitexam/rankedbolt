@@ -106,7 +106,7 @@
   .reset {
     justify-self: start;
     padding: 0.45rem 0.9rem;
-    border: 1px dashed var(--outline);
+    border: 1px dashed var(--outline-variant);
     background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12px;

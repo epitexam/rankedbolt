@@ -17,7 +17,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.15rem 0.6rem;
-    border: 1px dotted var(--outline);
+    border: 1px dotted var(--outline-variant);
     border-radius: var(--radius-pill);
     background: var(--surface-container);
     font-family: var(--font-mono);

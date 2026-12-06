@@ -27,7 +27,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 0;
-    border: 1px dotted var(--outline);
+    border: 1px dotted var(--outline-variant);
   }
 
   .stat {
@@ -35,7 +35,7 @@
     flex-direction: column;
     gap: 0.45rem;
     padding: 0.85rem 1rem;
-    border-right: 1px dotted var(--outline);
+    border-right: 1px dotted var(--outline-variant);
   }
 
   .stat:last-child {
@@ -111,7 +111,7 @@
     }
 
     .stat:nth-child(n + 3) {
-      border-top: 1px dotted var(--outline);
+      border-top: 1px dotted var(--outline-variant);
     }
   }
 </style>

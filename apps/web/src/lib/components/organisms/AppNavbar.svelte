@@ -75,7 +75,7 @@
     z-index: 10;
     width: 100%;
     background: var(--surface);
-    border-bottom: 1px dashed var(--outline);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .row-inner {

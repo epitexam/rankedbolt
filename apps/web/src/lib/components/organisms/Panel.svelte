@@ -90,7 +90,7 @@
     background: var(--surface-highest);
     color: var(--on-surface);
     overflow: hidden;
-    animation: panel-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: panel-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
   .index {
@@ -118,15 +118,16 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    padding: 1.05rem 1.1rem 0.6rem;
+    padding: 1rem 1.1rem 0.7rem;
+    border-bottom: 1px solid var(--outline);
   }
 
   h2 {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--on-surface);
   }
@@ -134,7 +135,7 @@
   .count {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -151,7 +152,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    padding: 0.65rem 1.1rem 1.2rem;
+    padding: 1rem 1.1rem 1.2rem;
   }
 
   .panel-body.scrollable {
@@ -189,8 +190,9 @@
     background: var(--band);
     --on-surface: var(--on-band);
     --on-surface-variant: var(--on-band-variant);
-    --outline-variant: rgb(244 246 240 / 22%);
-    --surface-container: rgb(244 246 240 / 10%);
+    --outline: rgb(248 248 244 / 35%);
+    --outline-variant: rgb(248 248 244 / 30%);
+    --surface-container: rgb(248 248 244 / 10%);
   }
 
   .ink h2 {
