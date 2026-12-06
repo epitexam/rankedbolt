@@ -26,11 +26,19 @@
     return tone === "normal" ? "default" : tone;
   }
 
+  const facts = [
+    { label: "NAME", value: company.name },
+    { label: "SECTOR", value: company.sector },
+    { label: "SIZE", value: company.size },
+    { label: "HQ", value: company.hq },
+    { label: "REVIEWS", value: company.reviews },
+  ];
+
   const scoreDrivers = [
-    { label: "REVIEW VOLUME", value: "72%" },
-    { label: "OVERTIME REPORTS", value: "15%" },
-    { label: "TURNOVER DELTA", value: "8%" },
-    { label: "OTHER FACTORS", value: "5%" },
+    { label: "REVIEW VOLUME", weight: 72 },
+    { label: "OVERTIME REPORTS", weight: 15 },
+    { label: "TURNOVER DELTA", weight: 8 },
+    { label: "OTHER FACTORS", weight: 5 },
   ];
 </script>
 
@@ -49,13 +57,14 @@
 <div class="sheet">
   <div class="side">
     <Panel title="COMPANY OVERVIEW" index="01" tone="ink">
-      <ul class="profile">
-        <li><span>NAME:</span><strong>{company.name}</strong></li>
-        <li><span>SECTOR:</span><strong>{company.sector}</strong></li>
-        <li><span>SIZE:</span><strong>{company.size}</strong></li>
-        <li><span>HQ:</span><strong>{company.hq}</strong></li>
-        <li><span>REVIEWS:</span><strong>{company.reviews}</strong></li>
-      </ul>
+      <div class="facts">
+        {#each facts as fact (fact.label)}
+          <div class="fact">
+            <span>{fact.label}</span>
+            <strong>{fact.value}</strong>
+          </div>
+        {/each}
+      </div>
       <div class="rank-grid">
         <div class="rank-cell">
           <span>SECTOR RANK</span>
@@ -134,7 +143,15 @@
       <p class="drivers-title">KEY SCORE DRIVERS</p>
       <ul class="drivers">
         {#each scoreDrivers as driver (driver.label)}
-          <li><span>{driver.label}</span><strong>{driver.value}</strong></li>
+          <li>
+            <div class="driver-head">
+              <span>{driver.label}</span>
+              <strong>{driver.weight}%</strong>
+            </div>
+            <div class="driver-bar">
+              <span style:width="{driver.weight}%"></span>
+            </div>
+          </li>
         {/each}
       </ul>
       <div class="boxes">
@@ -224,38 +241,38 @@
     min-height: 0;
   }
 
-  .profile {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    gap: 1px;
+    border: 1px solid rgb(244 246 240 / 30%);
+    background: rgb(244 246 240 / 30%);
+  }
+
+  .fact {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 0.3rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--band);
   }
 
-  .profile li {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--outline-variant);
-    font-size: 13px;
-    letter-spacing: 0.04em;
+  .fact span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-  }
-
-  .profile li:last-child {
-    border-bottom: 0;
-  }
-
-  .profile span {
     color: var(--on-band-variant);
   }
 
-  .profile strong {
+  .fact strong {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     color: var(--on-band);
+    overflow-wrap: anywhere;
   }
 
   .rank-grid {
@@ -401,24 +418,47 @@
     flex-direction: column;
     flex: 1;
     justify-content: space-evenly;
-    margin: 0;
+    gap: 0.85rem;
+    margin: 0 0 1.15rem;
     padding: 0;
     list-style: none;
   }
 
-  .drivers li {
+  .driver-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0.65rem 0;
-    border-bottom: 1px dotted var(--outline);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
   }
 
-  .drivers li:last-child {
-    border-bottom: 0;
+  .driver-head span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .driver-head strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--on-surface);
+  }
+
+  .driver-bar {
+    height: 10px;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-low);
+  }
+
+  .driver-bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
   }
 
   .rationale-box {
@@ -562,27 +602,6 @@
       order: -1;
     }
 
-    .profile {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      column-gap: 1.5rem;
-    }
-
-    .profile li:last-child {
-      border-bottom: 1px solid var(--outline-variant);
-    }
-
-    .drivers {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      column-gap: 1.5rem;
-      align-content: space-evenly;
-    }
-
-    .drivers li:last-child {
-      border-bottom: 1px dotted var(--outline);
-    }
-
     .boxes {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -604,14 +623,6 @@
     .center {
       grid-column: auto;
       order: 0;
-    }
-
-    .profile {
-      grid-template-columns: 1fr;
-    }
-
-    .drivers {
-      grid-template-columns: 1fr;
     }
 
     .boxes {
