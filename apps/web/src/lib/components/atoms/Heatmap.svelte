@@ -46,7 +46,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;

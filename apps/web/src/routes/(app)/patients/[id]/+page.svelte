@@ -37,7 +37,7 @@
 </script>
 
 <svelte:head>
-  <title>{patient.name} — PULMIFY</title>
+  <title>{patient.name} — RANKEDBOLT</title>
 </svelte:head>
 
 <nav class="subnav" aria-label="Patient sections">

@@ -42,7 +42,7 @@
   th {
     padding: 0.4rem 0.75rem 0.5rem;
     border-bottom: 1px solid var(--outline-variant);
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;

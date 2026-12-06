@@ -36,7 +36,7 @@
 </script>
 
 <svelte:head>
-  <title>PULMIFY — Dashboard</title>
+  <title>RANKEDBOLT — Dashboard</title>
 </svelte:head>
 
 <div class="overview">
@@ -172,7 +172,7 @@
     align-items: center;
     padding: 0.4rem 0.9rem;
     border-radius: var(--radius-pill);
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -218,7 +218,8 @@
     gap: 0.6rem;
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--outline-variant);
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -246,7 +247,8 @@
   }
 
   .view {
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -255,6 +257,7 @@
   }
 
   .insight-aside {
+    font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -297,7 +300,8 @@
   .schedule li {
     padding: 0.55rem 0;
     border-bottom: 1px dotted var(--outline);
-    font-size: 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     font-weight: 600;
     color: var(--on-surface);
   }
@@ -325,7 +329,8 @@
     display: flex;
     justify-content: space-around;
     margin-top: 0.5rem;
-    font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--on-surface-variant);
@@ -366,7 +371,8 @@
   }
 
   .result-label {
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;

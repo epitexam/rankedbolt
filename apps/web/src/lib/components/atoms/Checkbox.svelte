@@ -22,7 +22,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 14px;
     cursor: pointer;
   }

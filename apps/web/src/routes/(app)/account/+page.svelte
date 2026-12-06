@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-  <title>PULMIFY — Account</title>
+  <title>RANKEDBOLT — Account</title>
 </svelte:head>
 
 <PageHeader eyebrow="PERSONAL SPACE" title="Account" description="Profile and session information.">

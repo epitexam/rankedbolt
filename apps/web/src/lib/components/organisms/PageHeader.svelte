@@ -39,7 +39,7 @@
 
   .eyebrow {
     margin: 0 0 0.35rem;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.1em;

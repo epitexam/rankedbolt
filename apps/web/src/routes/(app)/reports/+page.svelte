@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-  <title>PULMIFY — Deep Dive Analytics</title>
+  <title>RANKEDBOLT — Deep Dive Analytics</title>
 </svelte:head>
 
 <nav class="subnav" aria-label="Analytics sections">

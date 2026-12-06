@@ -35,6 +35,7 @@
     flex-direction: column;
     border-radius: var(--radius-md);
     background: var(--surface);
+    color: var(--on-surface);
     overflow: hidden;
   }
 
@@ -47,7 +48,7 @@
 
   h2 {
     margin: 0;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.1em;

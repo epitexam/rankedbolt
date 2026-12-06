@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-  <title>PULMIFY — Patient List</title>
+  <title>RANKEDBOLT — Patient List</title>
 </svelte:head>
 
 <h1 class="title">Patient List</h1>

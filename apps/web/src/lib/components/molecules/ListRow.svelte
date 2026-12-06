@@ -64,14 +64,14 @@
   }
 
   .title {
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 600;
     color: var(--on-surface);
   }
 
   .detail {
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     letter-spacing: 0.04em;
     text-transform: uppercase;

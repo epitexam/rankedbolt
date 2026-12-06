@@ -56,7 +56,7 @@
   .labels {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;

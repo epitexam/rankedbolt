@@ -31,7 +31,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.55rem 0.9rem;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;

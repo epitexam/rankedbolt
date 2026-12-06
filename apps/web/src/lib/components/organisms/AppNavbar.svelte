@@ -36,7 +36,7 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">PULMIFY</a>
+    <a class="brand" href="/">RANKEDBOLT</a>
 
     <div class="search">
       <Input id="nav-search" icon="search" placeholder="SEARCH PATIENTS..." compact bind:value={query} />
@@ -95,10 +95,10 @@
 
   .brand {
     flex: none;
-    font-family: var(--font-display);
-    font-size: 17px;
+    font-family: var(--font-mono);
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--primary);
     text-decoration: none;
@@ -126,7 +126,7 @@
     border: none;
     border-radius: var(--radius-pill);
     background: none;
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;

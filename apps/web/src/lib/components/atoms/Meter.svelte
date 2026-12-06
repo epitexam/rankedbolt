@@ -37,7 +37,7 @@
   }
 
   .label {
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -46,7 +46,7 @@
   }
 
   .caption {
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;

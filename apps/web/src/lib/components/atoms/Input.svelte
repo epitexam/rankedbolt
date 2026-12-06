@@ -58,7 +58,7 @@
     border: 1px solid var(--outline-variant);
     background: var(--field);
     color: var(--on-surface);
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 14px;
     border-radius: var(--radius-md);
   }

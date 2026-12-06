@@ -19,7 +19,7 @@
     padding: 0.15rem 0.6rem;
     border-radius: var(--radius-pill);
     background: var(--surface-container);
-    font-family: var(--font-body);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
