@@ -9,7 +9,7 @@
 </script>
 
 <ul class="bars">
-  {#each items as item (item.label)}
+  {#each items as item, i (i)}
     <li>
       <div class="track" role="img" aria-label="{item.label} : {item.value} sur {max}">
         <div class="fill" style="height: {Math.min(100, (item.value / max) * 100)}%"></div>

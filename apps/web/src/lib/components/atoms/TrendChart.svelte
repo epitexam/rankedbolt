@@ -20,7 +20,7 @@
   </svg>
   {#if labels}
     <div class="labels">
-      {#each labels as label (label)}
+      {#each labels as label, i (i)}
         <span>{label}</span>
       {/each}
     </div>
