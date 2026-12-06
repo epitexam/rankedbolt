@@ -1,17 +1,7 @@
 <script lang="ts">
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
-
-  const patients = [
-    { slug: "anna-k", name: "ANNA K.", detail: "LUNG RISK: HIGH" },
-    { slug: "david-l", name: "DAVID L.", detail: "METABOLIC SHIFT" },
-    { slug: "maria-g", name: "MARIA G.", detail: "INFLAMMATORY SPIKE" },
-    { slug: "emily-smith", name: "EMILY SMITH", detail: "READY FOR REVIEW" },
-    { slug: "olivia-chen", name: "OLIVIA CHEN", detail: "READY FOR REVIEW" },
-    { slug: "ben-carter", name: "BEN CARTER", detail: "READY FOR REVIEW" },
-    { slug: "olivia-johnson", name: "OLIVIA JOHNSON", detail: "READY FOR REVIEW" },
-    { slug: "olivia-smith", name: "OLIVIA SMITH", detail: "READY FOR REVIEW" },
-  ];
+  import { patientDirectory as patients } from "#lib/mocks/patients.js";
 </script>
 
 <svelte:head>

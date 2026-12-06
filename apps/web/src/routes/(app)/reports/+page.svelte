@@ -4,6 +4,12 @@
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
+  import {
+    aldehydeTrend,
+    biomarkerVolatility,
+    patientVisits,
+    riskScoreTrend,
+  } from "#lib/mocks/charts.js";
 
   const subnav = [
     "OVERVIEW",
@@ -13,28 +19,6 @@
     "RISK SIMULATOR",
     "PATIENT HISTORY",
     "NOTES & ORDERS",
-  ];
-
-  const aldehydeTrend = [
-    { label: "J", value: 42 },
-    { label: "F", value: 46 },
-    { label: "M", value: 51 },
-    { label: "A", value: 55 },
-    { label: "M", value: 62 },
-    { label: "J", value: 68 },
-    { label: "J", value: 74 },
-    { label: "A", value: 79 },
-    { label: "S", value: 84 },
-    { label: "O", value: 88 },
-    { label: "N", value: 93 },
-    { label: "D", value: 97 },
-  ];
-
-  const volatility = [
-    [1, 2, 3, 2, 1, 0, 1],
-    [2, 3, 2, 3, 2, 1, 0],
-    [1, 2, 3, 3, 2, 1, 1],
-    [0, 1, 2, 3, 2, 1, 0],
   ];
 </script>
 
@@ -67,35 +51,16 @@
 
   <div class="pair">
     <Panel title="BIOMARKER VOLATILITY">
-      <Heatmap
-        matrix={volatility}
-        legend={[
-          { label: "LOW", shade: 0 },
-          { label: "MODERATE", shade: 1 },
-          { label: "HIGH", shade: 2 },
-          { label: "CRITICAL", shade: 3 },
-        ]}
-      />
+      <Heatmap matrix={biomarkerVolatility.matrix} legend={biomarkerVolatility.legend} />
     </Panel>
 
     <Panel title="AI RISK SCORE: 90-DAY TREND">
-      <TrendChart
-        points={[38, 42, 40, 47, 45, 53, 58]}
-        labels={["D-90", "D-60", "D-30", "TODAY"]}
-      />
+      <TrendChart points={riskScoreTrend.points} labels={riskScoreTrend.labels} />
     </Panel>
   </div>
 
   <Panel title="PATIENT VISITS [FEMALES]">
-    <BarsChart
-      items={[
-        { label: "18-29", value: 24 },
-        { label: "30-39", value: 46 },
-        { label: "40-49", value: 62 },
-        { label: "50-59", value: 55 },
-        { label: "60+", value: 38 },
-      ]}
-    />
+    <BarsChart items={patientVisits} />
   </Panel>
 </div>
 

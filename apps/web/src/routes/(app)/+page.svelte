@@ -6,6 +6,8 @@
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
+  import { timeToInsightTrend, upcomingWeek } from "#lib/mocks/charts.js";
+  import { highRiskPatients, readyForReview } from "#lib/mocks/patients.js";
 
   const api = createApiClient(PUBLIC_API_URL);
   let status = $state("loading...");
@@ -22,37 +24,9 @@
     { icon: "»", label: "ORDER KITS" },
   ];
 
-  const readyForReview = [
-    { slug: "emily-smith", name: "EMILY SMITH" },
-    { slug: "olivia-chen", name: "OLIVIA CHEN" },
-    { slug: "ben-carter", name: "BEN CARTER" },
-    { slug: "olivia-johnson", name: "OLIVIA JOHNSON" },
-    { slug: "olivia-smith", name: "OLIVIA SMITH" },
-  ];
-
-  const highRisk = [
-    { slug: "anna-k", name: "ANNA K.", condition: "LUNG RISK: HIGH" },
-    { slug: "david-l", name: "DAVID L.", condition: "METABOLIC SHIFT" },
-    { slug: "maria-g", name: "MARIA G.", condition: "INFLAMMATORY SPIKE" },
-  ];
-
   const schedule = ["01:00 PM", "02:15 PM", "03:10 PM", "04:20 PM"];
 
   const days = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
-
-  const weekMatrix = [
-    [1, 2, 0, 3, 3, 0, 0],
-    [2, 1, 1, 2, 3, 0, 0],
-    [0, 2, 3, 1, 2, 1, 0],
-    [0, 1, 2, 2, 1, 0, 0],
-  ];
-
-  const weekLegend = [
-    { label: "AVAILABLE", shade: 0 as const },
-    { label: "2 PATIENTS", shade: 1 as const },
-    { label: "3 PATIENTS", shade: 2 as const },
-    { label: "FULLY BOOKED", shade: 3 as const },
-  ];
 
   const results = [
     { value: "01", label: "CAUTION", tone: "plain" as const },
@@ -106,9 +80,9 @@
 
   <Panel title="HIGH-RISK PATIENTS" count="03">
     <ul class="rows">
-      {#each highRisk as item (item.slug)}
+      {#each highRiskPatients as item (item.slug)}
         <li>
-          <ListRow title={item.name} detail={item.condition} href={`/patients/${item.slug}`}>
+          <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
             {#snippet trailing()}
               <span class="view">VIEW →</span>
             {/snippet}
@@ -123,7 +97,7 @@
       <span class="insight-aside">WEEKLY AVERAGE</span>
     {/snippet}
     <p class="insight-value">2.4 <span>DAYS</span></p>
-    <TrendChart points={[8, 12, 9, 14, 11, 16, 13]} labels={["M", "T", "W", "T", "F", "S", "S"]} />
+    <TrendChart points={timeToInsightTrend.points} labels={timeToInsightTrend.labels} />
   </Panel>
 </div>
 
@@ -140,7 +114,7 @@
   </Panel>
 
   <Panel title="UPCOMING WEEK">
-    <Heatmap matrix={weekMatrix} legend={weekLegend} />
+    <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} />
     <div class="day-labels">
       {#each days as day (day)}
         <span>{day}</span>
