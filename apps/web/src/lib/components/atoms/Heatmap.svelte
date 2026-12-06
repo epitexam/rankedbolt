@@ -32,7 +32,7 @@
   {#if colLabels}
     <div class="row cols">
       {#if rowLabels}<span class="row-label"></span>{/if}
-      {#each colLabels as label (label)}
+      {#each colLabels as label, ci (ci)}
         <span class="col-label">{label}</span>
       {/each}
     </div>
