@@ -11,10 +11,10 @@
   .diagnostic {
     margin: 0 0 1.25rem;
     padding: 0.5rem 0.75rem;
-    border: 1px dotted var(--outline);
-    background: var(--surface-high);
+    border-radius: var(--radius-sm);
+    background: var(--surface-container);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;

@@ -47,19 +47,19 @@
   {#if verificationPending && onresend}
     <div class="resend">
       <Button compact variant="secondary" disabled={resendBusy} onclick={onresend}>
-        {resendBusy ? "[ENVOI...]" : "[RENVOYER LE LIEN]"}
+        {resendBusy ? "[SENDING...]" : "[RESEND LINK]"}
       </Button>
     </div>
   {/if}
 
   <FormField
     id="email"
-    label="IDENTIFIANT OU EMAIL"
-    hint="COMPTE"
+    label="EMAIL OR USERNAME"
+    hint="ACCOUNT"
     type="email"
-    placeholder="utilisateur@ranked-bolt.io"
+    placeholder="user@rankedbolt.io"
     icon="mail"
-    tag="VALIDÉ"
+    tag="VALIDATED"
     autocomplete="username"
     required
     bind:value={email}
@@ -70,19 +70,19 @@
   <RememberRow bind:checked={remember} />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[AUTHENTIFICATION...]" : "SE CONNECTER AU TABLEAU DE BORD"}</span>
+    <span>{busy ? "[AUTHENTICATING...]" : "SIGN IN TO DASHBOARD"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/forgot-password" icon="arrow-right">[MOT DE PASSE OUBLIÉ]</ActionLink>
-    <ActionLink href="/register" icon="arrow-right">[CRÉER UN COMPTE]</ActionLink>
+    <ActionLink href="/forgot-password" icon="arrow-right">[FORGOT PASSWORD]</ActionLink>
+    <ActionLink href="/register" icon="arrow-right">[CREATE ACCOUNT]</ActionLink>
   </div>
 </form>
 
 <style>
   .form-frame {
-    border: 1px dashed var(--outline-variant);
+    border: 1px solid var(--outline-variant);
     background: var(--surface-container);
     padding: 1.75rem;
     text-align: left;
@@ -99,7 +99,7 @@
     gap: 0.75rem;
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px solid var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

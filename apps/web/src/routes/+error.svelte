@@ -4,14 +4,14 @@
   import AuthTemplate from "#lib/templates/AuthTemplate.svelte";
 
   const status = $derived(page.status);
-  const detail = $derived(page.error?.message ?? "Erreur inattendue");
+  const detail = $derived(page.error?.message ?? "Unexpected error");
 </script>
 
 <svelte:head>
-  <title>Erreur {status} — Ranked-Bolt</title>
-  <meta name="description" content="Terminal sécurisé Ranked-Bolt — erreur système" />
+  <title>Error {status} — RANKEDBOLT</title>
+  <meta name="description" content="RANKEDBOLT secure terminal — system error" />
 </svelte:head>
 
-<AuthTemplate eyebrow="ERREUR SYSTÈME" title={`[ ${status} ]`} subtitle={detail}>
-  <ActionLink href="/" icon="arrow-left">RETOUR AU TABLEAU DE BORD</ActionLink>
+<AuthTemplate eyebrow="SYSTEM ERROR" title={`[ ${status} ]`} subtitle={detail}>
+  <ActionLink href="/" icon="arrow-left">BACK TO DASHBOARD</ActionLink>
 </AuthTemplate>

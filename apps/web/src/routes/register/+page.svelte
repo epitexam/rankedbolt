@@ -19,7 +19,7 @@
 
     if (data.password !== data.confirm) {
       messageKind = "error";
-      message = "[MISMATCH] Les mots de passe ne correspondent pas";
+      message = "[MISMATCH] Passwords do not match";
       return;
     }
 
@@ -39,20 +39,20 @@
     }
 
     messageKind = "info";
-    message = "[COMPTE_CREE] Redirection vers la connexion...";
+    message = "[ACCOUNT_CREATED] Redirecting to sign in...";
     await goto("/login?registered=1");
   }
 </script>
 
 <svelte:head>
-  <title>Créer un compte — Ranked-Bolt</title>
-  <meta name="description" content="Création de compte utilisateur Ranked-Bolt" />
+  <title>Create Account — RANKEDBOLT</title>
+  <meta name="description" content="RANKEDBOLT user account creation" />
 </svelte:head>
 
 <AuthTemplate
-  eyebrow="ESPACE RANKED-BOLT"
-  title="Création de Compte"
-  subtitle="Créez un compte utilisateur sur RANKED-BOLT."
+  eyebrow="RANKEDBOLT ACCESS"
+  title="Create Account"
+  subtitle="Create your RANKEDBOLT account."
 >
   <RegisterForm
     {busy}

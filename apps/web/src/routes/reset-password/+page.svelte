@@ -10,7 +10,7 @@
 
   let busy = $state(false);
   let message = $state(
-    linkError === "INVALID_TOKEN" ? "[LIEN_INVALIDE] Demandez un nouveau lien" : "",
+    linkError === "INVALID_TOKEN" ? "[INVALID_LINK] Request a new link" : "",
   );
   let messageKind = $state<"info" | "error">(linkError ? "error" : "info");
 
@@ -19,13 +19,13 @@
 
     if (passwords.newPassword !== passwords.confirm) {
       messageKind = "error";
-      message = "[MISMATCH] Les mots de passe ne correspondent pas";
+      message = "[MISMATCH] Passwords do not match";
       return;
     }
 
     if (!token) {
       messageKind = "error";
-      message = "[LIEN_INVALIDE] Aucun token de réinitialisation";
+      message = "[INVALID_LINK] No reset token provided";
       return;
     }
 
@@ -43,20 +43,20 @@
     }
 
     messageKind = "info";
-    message = "[MOT_DE_PASSE_MODIFIE] Redirection vers la connexion...";
+    message = "[PASSWORD_UPDATED] Redirecting to sign in...";
     await goto("/login?reset=1");
   }
 </script>
 
 <svelte:head>
-  <title>Réinitialisation — Ranked-Bolt</title>
-  <meta name="description" content="Réinitialisation du mot de passe Ranked-Bolt" />
+  <title>Reset Password — RANKEDBOLT</title>
+  <meta name="description" content="RANKEDBOLT password reset" />
 </svelte:head>
 
 <AuthTemplate
-  eyebrow="ESPACE RANKED-BOLT"
-  title="Réinitialisation"
-  subtitle="Choisissez un nouveau mot de passe pour votre compte."
+  eyebrow="RANKEDBOLT ACCESS"
+  title="Reset Password"
+  subtitle="Choose a new password for your account."
 >
   <ResetPasswordForm {busy} {message} {messageKind} onsubmit={reset} />
 </AuthTemplate>

@@ -55,12 +55,12 @@
     width: 100%;
     height: 42px;
     padding: 0 0.75rem;
-    border: 1px dashed var(--outline);
+    border: 1px solid var(--outline-variant);
     background: var(--field);
     color: var(--on-surface);
     font-family: var(--font-mono);
-    font-size: 13px;
-    border-radius: 0;
+    font-size: 14px;
+    border-radius: var(--radius-md);
   }
 
   input.has-icon {
@@ -73,8 +73,8 @@
 
   input:focus {
     outline: none;
-    border: 1px solid var(--primary);
-    box-shadow: inset 0 -2px 0 var(--accent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   :global(.field-icon) {
@@ -87,7 +87,7 @@
 
   .compact input {
     height: 32px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .compact input.has-icon {
@@ -106,14 +106,14 @@
     top: 50%;
     transform: translateY(-50%);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     color: var(--focus-ink);
     pointer-events: none;
   }
 
   @media (max-width: 767px) {
     input {
-      font-size: 12px;
+      font-size: 13px;
     }
 
     input.has-tag {
@@ -126,7 +126,7 @@
 
     .input-tag {
       right: 0.5rem;
-      font-size: 9px;
+      font-size: 11px;
     }
   }
 </style>

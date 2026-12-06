@@ -33,7 +33,7 @@
 
   <PasswordField
     id="new-password"
-    label="NOUVEAU MOT DE PASSE"
+    label="NEW PASSWORD"
     placeholder="••••••••••••••••"
     autocomplete="new-password"
     minlength={12}
@@ -42,7 +42,7 @@
 
   <PasswordField
     id="confirm-password"
-    label="CONFIRMER LE MOT DE PASSE"
+    label="CONFIRM PASSWORD"
     placeholder="••••••••••••••••"
     autocomplete="new-password"
     minlength={12}
@@ -50,18 +50,18 @@
   />
 
   <Button type="submit" disabled={busy}>
-    <span>{busy ? "[MODIFICATION...]" : "[MODIFIER LE MOT DE PASSE]"}</span>
+    <span>{busy ? "[UPDATING...]" : "[UPDATE PASSWORD]"}</span>
     <Icon name="arrow-right" />
   </Button>
 
   <div class="links">
-    <ActionLink href="/login" icon="arrow-left">[RETOUR À LA CONNEXION]</ActionLink>
+    <ActionLink href="/login" icon="arrow-left">[BACK TO SIGN IN]</ActionLink>
   </div>
 </form>
 
 <style>
   .form-frame {
-    border: 1px dashed var(--outline-variant);
+    border: 1px solid var(--outline-variant);
     background: var(--surface-container);
     padding: 1.75rem;
     text-align: left;
@@ -70,7 +70,7 @@
   .links {
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px solid var(--outline-variant);
   }
 
   @media (max-width: 1023px) {

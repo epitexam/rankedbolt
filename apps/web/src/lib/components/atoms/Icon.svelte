@@ -6,12 +6,18 @@
     | "eye-off"
     | "arrow-right"
     | "arrow-left"
+    | "arrow-up"
+    | "arrow-down"
     | "user"
     | "mail"
     | "lock"
     | "check"
     | "search"
-    | "menu";
+    | "menu"
+    | "filter"
+    | "plus"
+    | "chevrons-right"
+    | "chevron-down";
 
   let {
     name,
@@ -55,6 +61,10 @@
     <path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" />
   {:else if name === "arrow-left"}
     <path d="M19 12H6m5-5-5 5 5 5" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "arrow-up"}
+    <path d="M12 19V6m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "arrow-down"}
+    <path d="M12 5v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.8" />
   {:else if name === "user"}
     <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6" />
     <path d="M4.8 20c.6-4 3.4-6 7.2-6s6.6 2 7.2 6" stroke="currentColor" stroke-width="1.6" />
@@ -71,6 +81,14 @@
     <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" />
   {:else if name === "menu"}
     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "filter"}
+    <path d="M4 5h16M7 12h10M10 19h4" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "plus"}
+    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "chevrons-right"}
+    <path d="m6 6 6 6-6 6M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "chevron-down"}
+    <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" />
   {/if}
 </svg>
 

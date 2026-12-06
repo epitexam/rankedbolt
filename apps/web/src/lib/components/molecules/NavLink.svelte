@@ -17,7 +17,7 @@
 </script>
 
 <a {href} {onclick} class="nav-link {variant}" class:active aria-current={active ? "page" : undefined}>
-  {#if active}[&nbsp;{/if}{@render children()}{#if active}&nbsp;]{/if}
+  {@render children()}
 </a>
 
 <style>
@@ -26,19 +26,18 @@
     align-items: center;
     justify-content: center;
     min-height: 32px;
-    padding: 0.45rem 0.9rem;
-    border: 1px solid transparent;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
-    color: var(--on-surface);
+    color: var(--primary);
     white-space: nowrap;
     transition:
       background-color 120ms linear,
-      border-color 120ms linear,
       color 120ms linear;
   }
 
@@ -48,32 +47,36 @@
     color: var(--on-surface-variant);
   }
 
+  .plain::before {
+    content: "[ ";
+    white-space: pre;
+  }
+
+  .plain::after {
+    content: " ]";
+    white-space: pre;
+  }
+
   .plain:hover,
   .plain.active {
-    color: var(--on-surface);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: var(--primary);
   }
 
   .solid {
     background: var(--primary);
-    border-color: var(--primary);
     color: var(--on-primary);
   }
 
+  .solid:hover {
+    background: var(--primary-hover);
+  }
+
   .soft {
-    background: var(--surface-container);
-    border: 1px dashed var(--outline);
+    background: var(--accent);
+    color: var(--primary);
   }
 
   .soft:hover {
-    background: var(--accent);
-    border-color: var(--primary);
-  }
-
-  @media (max-width: 767px) {
-    .nav-link {
-      font-size: 9px;
-    }
+    background: var(--accent-strong);
   }
 </style>

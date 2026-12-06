@@ -70,14 +70,14 @@
 
   .hint {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--on-surface-variant);
     text-transform: uppercase;
   }
 
   @media (max-width: 767px) {
     .hint {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 </style>

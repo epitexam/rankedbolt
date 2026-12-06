@@ -25,20 +25,20 @@
 <style>
   .button {
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     text-align: center;
     line-height: 1.3;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition:
       background-color 120ms linear,
       border-color 120ms linear,
@@ -53,7 +53,6 @@
 
   .primary:hover:not(:disabled) {
     background: var(--primary-hover);
-    box-shadow: inset 0 -2px 0 var(--accent);
   }
 
   .primary:disabled {
@@ -62,36 +61,29 @@
 
   .secondary {
     border: 1px dashed var(--outline);
-    background: var(--accent-strong);
+    background: var(--surface-highest);
     color: var(--primary);
   }
 
-  .secondary:hover {
+  .secondary:hover:not(:disabled) {
+    border: 1px solid var(--primary);
     background: var(--accent);
-    border-color: var(--primary);
-    color: #131e12;
   }
 
   .compact {
     width: auto;
     min-height: 32px;
-    padding: 0.35rem 0.7rem;
-    font-size: 10px;
+    padding: 0.3rem 0.75rem;
+    font-size: 13px;
     white-space: nowrap;
+    border-radius: var(--radius-pill);
   }
 
   @media (max-width: 767px) {
     .button {
-      font-size: 10px;
+      font-size: 13px;
       letter-spacing: 0.04em;
       white-space: normal;
-    }
-  }
-
-  @media (max-width: 380px) {
-    .button {
-      font-size: 9px;
-      gap: 0.4rem;
     }
   }
 </style>

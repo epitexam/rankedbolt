@@ -1,0 +1,630 @@
+<script lang="ts">
+  import { error } from "@sveltejs/kit";
+  import { page } from "$app/state";
+  import Heatmap from "#lib/components/atoms/Heatmap.svelte";
+  import { reportSections } from "#lib/report-sections.js";
+  import Meter from "#lib/components/atoms/Meter.svelte";
+  import Sparkline from "#lib/components/atoms/Sparkline.svelte";
+  import StatusChip from "#lib/components/atoms/StatusChip.svelte";
+  import TrendChart from "#lib/components/atoms/TrendChart.svelte";
+  import Button from "#lib/components/atoms/Button.svelte";
+  import Input from "#lib/components/atoms/Input.svelte";
+  import DataTable from "#lib/components/molecules/DataTable.svelte";
+  import SubNav from "#lib/components/molecules/SubNav.svelte";
+  import Panel from "#lib/components/organisms/Panel.svelte";
+  import { findCompany, type Rating } from "#lib/mocks/companies.js";
+
+  const slug = page.params.id ?? "";
+  const company = findCompany(slug);
+
+  if (!company) {
+    error(404, "Company not found");
+  }
+
+
+  function meterTone(tone: "high" | "caution" | "normal"): "high" | "caution" | "default" {
+    return tone === "normal" ? "default" : tone;
+  }
+
+  const facts = [
+    { label: "NAME", value: company.name },
+    { label: "SECTOR", value: company.sector },
+    { label: "SIZE", value: company.size },
+    { label: "HQ", value: company.hq },
+    { label: "REVIEWS", value: company.reviews },
+  ];
+
+  const scoreDrivers = [
+    { label: "REVIEW VOLUME", weight: 72 },
+    { label: "OVERTIME REPORTS", weight: 15 },
+    { label: "TURNOVER DELTA", weight: 8 },
+    { label: "OTHER FACTORS", weight: 5 },
+  ];
+</script>
+
+<svelte:head>
+  <title>{company.name} — RANKEDBOLT</title>
+</svelte:head>
+
+<SubNav sections={reportSections} label="Company sections" />
+
+<div class="strip">
+  <span>DATA: <strong>{company.dataStatus}</strong></span>
+  <span>CONFIDENCE: <strong>{company.confidence}</strong></span>
+  <span>SCORE TREND (30D): <strong>{company.trend30d}</strong></span>
+</div>
+
+<div class="sheet">
+  <div class="side">
+    <Panel title="COMPANY OVERVIEW" index="01" tone="ink">
+      <div class="facts">
+        {#each facts as fact (fact.label)}
+          <div class="fact">
+            <span>{fact.label}</span>
+            <strong>{fact.value}</strong>
+          </div>
+        {/each}
+      </div>
+      <div class="rank-grid">
+        <div class="rank-cell">
+          <span>SECTOR RANK</span>
+          <strong>#{company.rank}</strong>
+        </div>
+        <div class="rank-cell">
+          <span>PERCENTILE</span>
+          <strong>{company.percentile}</strong>
+        </div>
+      </div>
+      <div class="spark-block">
+        <span class="spark-label">SCORE — 90D</span>
+        <div class="spark-plot"><Sparkline points={company.trend} /></div>
+      </div>
+    </Panel>
+
+    <Panel title="RECOMMENDED NEXT STEPS" index="02">
+      <ol class="steps">
+        <li>
+          <p>REQUEST AN OFFICIAL RESPONSE FROM THE EMPLOYER</p>
+          <Button variant="primary" compact>REQUEST</Button>
+        </li>
+        <li>
+          <p>PUBLISH THE RATING UPDATE FOR THIS QUARTER</p>
+          <Button variant="primary" compact>PUBLISH</Button>
+        </li>
+        <li>
+          <p>ADD AN ANALYST NOTE TO ENRICH THE COMPANY DATA</p>
+          <Button variant="primary" compact>ADD NOTE</Button>
+        </li>
+      </ol>
+    </Panel>
+  </div>
+
+  <div class="center">
+    <Panel title="SCORE OVERVIEW" index="03" tone="sage">
+      <div class="meters">
+        {#each company.scores as item (item.label)}
+          <div class="meter-row">
+            <Meter label="{item.label}: {item.level}" value={item.value} caption="{item.value}% OF 100%" tone={meterTone(item.tone)} />
+            <StatusChip tone={item.tone}>{item.level}</StatusChip>
+          </div>
+        {/each}
+      </div>
+    </Panel>
+
+    <Panel title="RATING DIMENSIONS" index="04">
+      <DataTable columns={["DIMENSION", "CURRENT", "SECTOR BASE", "Δ VS SECTOR", "STATUS"]} items={company.ratings}>
+        {#snippet row(entry: Rating)}
+          <td class="cell-name">{entry.dimension}</td>
+          <td>{entry.current}</td>
+          <td>{entry.baseline}</td>
+          <td>{entry.delta}</td>
+          <td><StatusChip tone={entry.tone}>{entry.status}</StatusChip></td>
+        {/snippet}
+      </DataTable>
+    </Panel>
+
+    <Panel title="REVIEW SENTIMENT" index="05">
+      {#snippet aside()}
+        <span class="integrity">DATA INTEGRITY: 98%</span>
+      {/snippet}
+      <p class="heatmap-title">REVIEW VOLUME HEATMAP</p>
+      <Heatmap matrix={company.heatmap} />
+      <p class="session">LAST IMPORT: NOV 28</p>
+      <p class="note">
+        THE HEATMAP DISPLAYS THE VOLUME OF REVIEWS AGGREGATED PER DAY. A DISTINCT PATTERN INDICATES A
+        SPECIFIC PERCEPTION PROFILE. A CONCENTRATION OF 256 KEY NEGATIVE SIGNALS HAS BEEN IDENTIFIED,
+        EXHIBITING A BURNOUT PATTERN.
+      </p>
+    </Panel>
+  </div>
+
+  <div class="right">
+    <Panel title="SCORE RATIONALE" index="06">
+      <p class="drivers-title">KEY SCORE DRIVERS</p>
+      <ul class="drivers">
+        {#each scoreDrivers as driver (driver.label)}
+          <li>
+            <div class="driver-head">
+              <span>{driver.label}</span>
+              <strong>{driver.weight}%</strong>
+            </div>
+            <div class="driver-bar">
+              <span style:width="{driver.weight}%"></span>
+            </div>
+          </li>
+        {/each}
+      </ul>
+      <div class="boxes">
+        <p class="rationale-box">
+          AI CONCLUDES THAT THE REVIEW VOLUME SPIKE AND OVERTIME REPORTS ARE THE PRIMARY DRIVERS OF
+          THE CURRENT LOW RANKEDBOLT SCORE.
+        </p>
+        <p class="rationale-warning">
+          BASED ON THIS ANALYSIS, A RE-MODERATION OF THE PROFILE IN 2 WEEKS IS RECOMMENDED.
+        </p>
+      </div>
+    </Panel>
+
+    <Panel title="AI SCORE: 90-DAY TREND" index="07">
+      <TrendChart points={company.trend} labels={["D-90", "D-60", "D-30", "TODAY"]} />
+      <p class="finding-title">KEY FINDING:</p>
+      <p class="finding">{company.finding}</p>
+      <Button variant="primary" compact>EXPLORE FULL HISTORY</Button>
+    </Panel>
+
+    <Panel title="AI ASSISTANT" index="08" tone="sage">
+      <p class="assistant-question">WHAT WOULD YOU LIKE TO EXPLORE FURTHER?</p>
+      <div class="assistant-log">
+        <p class="log-line user">[YOU] BREAKDOWN OF THE PAY &amp; BENEFITS TREND.</p>
+        <p class="log-line ai">
+          [AI] PAY SENTIMENT IS DOWN 4 PTS OVER 30 DAYS. 62% OF FLAGGED REVIEWS CITE OVERTIME.
+          CONFIDENCE: HIGH.
+        </p>
+      </div>
+      <div class="assistant-chips">
+        <button class="chip" type="button">TURNOVER DRIVERS</button>
+        <button class="chip" type="button">REVIEW ANOMALIES</button>
+        <button class="chip" type="button">SECTOR POSITION</button>
+      </div>
+      <div class="assistant-row">
+        <Input id="assistant-input" placeholder="ASK A QUESTION ABOUT THIS COMPANY..." />
+        <Button variant="primary" compact>ASK</Button>
+      </div>
+    </Panel>
+  </div>
+</div>
+
+<style>
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .strip strong {
+    color: var(--on-surface);
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.9fr) 1.7fr minmax(280px, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .side,
+  .right,
+  .center {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .side :global(.panel),
+  .right :global(.panel) {
+    flex: 1 1 auto;
+  }
+
+  .center :global(.panel:nth-child(1)),
+  .center :global(.panel:nth-child(3)) {
+    flex: 1 1 auto;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    gap: 1px;
+    border: 1px solid rgb(244 246 240 / 30%);
+    background: rgb(244 246 240 / 30%);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--band);
+  }
+
+  .fact span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-band-variant);
+  }
+
+  .fact strong {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--on-band);
+    overflow-wrap: anywhere;
+  }
+
+  .rank-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .rank-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .rank-cell:first-child {
+    border-right: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .rank-cell span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
+  .rank-cell strong {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--on-band);
+  }
+
+  .spark-block {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .spark-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-band-variant);
+  }
+
+  .spark-plot {
+    color: var(--accent);
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 1.25rem;
+  }
+
+  .steps p {
+    max-width: 68ch;
+    margin: 0 0 0.6rem;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+  }
+
+  .meters {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 1.1rem;
+  }
+
+  .meter-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .meter-row :global(.meter) {
+    flex: 1;
+  }
+
+  .integrity {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .heatmap-title {
+    margin: 0 0 0.75rem;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .session {
+    margin: 1rem 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .note {
+    max-width: 68ch;
+    margin: 0.75rem 0 0;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--on-surface-variant);
+  }
+
+  .drivers-title {
+    margin: 0 0 0.65rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .drivers {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 0.85rem;
+    margin: 0 0 1.15rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .driver-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .driver-head span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .driver-head strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--on-surface);
+  }
+
+  .driver-bar {
+    height: 10px;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-low);
+  }
+
+  .driver-bar span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+  }
+
+  .rationale-box {
+    max-width: 68ch;
+    margin: 1.15rem 0 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--on-surface);
+  }
+
+  .rationale-warning {
+    max-width: 68ch;
+    margin: 0.8rem 0 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--caution-container);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--caution);
+  }
+
+  .finding-title {
+    margin: 1.15rem 0 0.35rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .finding {
+    max-width: 68ch;
+    margin: 0 0 1.1rem;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--on-surface);
+  }
+
+  .assistant-question {
+    margin: 0 0 0.9rem;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--on-surface);
+  }
+
+  .assistant-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+  }
+
+  .log-line {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+  }
+
+  .log-line.user {
+    color: var(--on-band-variant);
+  }
+
+  .log-line.ai {
+    color: var(--on-band);
+  }
+
+  .assistant-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .chip {
+    padding: 0.4rem 0.75rem;
+    border: 1px dotted rgb(244 246 240 / 30%);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-band-variant);
+    transition:
+      border-color 120ms linear,
+      color 120ms linear;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .assistant-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .assistant-row > :global(.input-wrap) {
+    flex: 1;
+  }
+
+  .boxes {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cell-name {
+    font-weight: 600;
+  }
+
+  .side :global(.panel:nth-child(2)),
+  .center :global(.panel:nth-child(2)),
+  .right :global(.panel:nth-child(2)) {
+    animation-delay: 60ms;
+  }
+
+  .center :global(.panel:nth-child(3)),
+  .right :global(.panel:nth-child(3)) {
+    animation-delay: 120ms;
+  }
+
+  @media (max-width: 1279px) {
+    .sheet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .center {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .rationale-box,
+    .rationale-warning {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sheet {
+      grid-template-columns: 1fr;
+    }
+
+    .center {
+      grid-column: auto;
+      order: 0;
+    }
+
+    .boxes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

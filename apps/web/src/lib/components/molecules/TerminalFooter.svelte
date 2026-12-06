@@ -1,18 +1,19 @@
 <footer class="terminal-footer">
-  <p>RANKED-BOLT <span>•</span> RANKED-BOLT SAS © 2026</p>
-  <p>CHIFFREMENT 256-BIT AES <span>•</span> SESSIONS CHIFFRÉES</p>
+  <p>RANKED-BOLT <span>•</span> RANKEDBOLT © 2026</p>
+  <p>256-BIT AES ENCRYPTION <span>•</span> ENCRYPTED SESSIONS</p>
 </footer>
 
 <style>
   .terminal-footer {
-    border-top: 1px dashed var(--outline);
+    border-top: 1px solid var(--outline-variant);
     padding: 1rem 1.5rem;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
-    color: var(--on-surface);
+    color: var(--on-surface-variant);
     text-align: left;
     text-transform: uppercase;
+    background: var(--surface-low);
   }
 
   .terminal-footer p {
@@ -26,7 +27,7 @@
   @media (max-width: 767px) {
     .terminal-footer {
       padding: 0.75rem 1rem;
-      font-size: 9px;
+      font-size: 11px;
     }
   }
 </style>

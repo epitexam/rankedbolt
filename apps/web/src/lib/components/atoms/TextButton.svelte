@@ -27,7 +27,7 @@
     background: none;
     padding: 0;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -43,7 +43,7 @@
 
   @media (max-width: 767px) {
     .text-action {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 </style>

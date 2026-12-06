@@ -22,8 +22,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-body);
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 14px;
     cursor: pointer;
   }
 
@@ -42,12 +42,14 @@
     display: grid;
     place-items: center;
     border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
     background: var(--field);
     color: var(--on-primary);
   }
 
   .remember input:checked + .checkbox {
     background: var(--primary);
+    color: var(--accent);
   }
 
   .remember input:focus-visible + .checkbox {

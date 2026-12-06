@@ -24,19 +24,19 @@
     }
 
     messageKind = "info";
-    message = "[LIEN_ENVOYE] Si le compte existe, consultez votre boîte mail";
+    message = "[LINK_SENT] If the account exists, check your inbox";
   }
 </script>
 
 <svelte:head>
-  <title>Mot de passe oublié — Ranked-Bolt</title>
-  <meta name="description" content="Demande de réinitialisation du mot de passe Ranked-Bolt" />
+  <title>Forgot Password — RANKEDBOLT</title>
+  <meta name="description" content="RANKEDBOLT password reset request" />
 </svelte:head>
 
 <AuthTemplate
-  eyebrow="ESPACE RANKED-BOLT"
-  title="Mot de passe oublié"
-  subtitle="Recevez un lien pour réinitialiser votre mot de passe."
+  eyebrow="RANKEDBOLT ACCESS"
+  title="Forgot Password"
+  subtitle="Receive a link to reset your password."
 >
   <ForgotPasswordForm {busy} {message} {messageKind} onsubmit={requestReset} />
 </AuthTemplate>

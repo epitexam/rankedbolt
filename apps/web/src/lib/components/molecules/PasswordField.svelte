@@ -4,7 +4,7 @@
 
   let {
     id,
-    label = "MOT DE PASSE SÉCURISÉ",
+    label = "SECURE PASSWORD",
     value = $bindable(""),
     placeholder = "",
     autocomplete = "current-password",
@@ -42,7 +42,7 @@
       icon={visible ? "eye-off" : "eye"}
       onclick={() => (visible = !visible)}
     >
-      [{visible ? "MASQUER" : "AFFICHER"}]
+      [{visible ? "HIDE" : "SHOW"}]
     </TextButton>
   {/snippet}
 </FormField>

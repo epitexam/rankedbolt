@@ -27,7 +27,7 @@
     </div>
     <TerminalFooter />
   </section>
-  <p class="canvas-caption">TERMINAL SÉCURISÉ RANKED-BOLT <span>•</span> NODE EU-WEST-01</p>
+  <p class="canvas-caption">RANKEDBOLT SECURE TERMINAL <span>•</span> NODE EU-WEST-01</p>
 </main>
 
 <style>
@@ -39,13 +39,15 @@
     justify-content: center;
     gap: 2.5rem;
     padding: 3rem 1.25rem;
-    background: var(--canvas-secure);
   }
 
   .terminal {
     width: min(100%, 680px);
     background: var(--surface);
-    border: 1px solid var(--outline);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgb(29 35 28 / 10%);
   }
 
   .terminal-body {
@@ -56,7 +58,7 @@
   .eyebrow {
     margin: 0 0 0.75rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.1em;
     color: var(--on-surface-variant);
     text-transform: uppercase;
@@ -73,7 +75,7 @@
 
   .subtitle {
     margin: 0 0 2rem;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 22px;
     color: var(--on-surface-variant);
   }
@@ -81,9 +83,9 @@
   .canvas-caption {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.12em;
-    color: var(--accent);
+    color: var(--on-surface-variant);
     text-align: center;
     text-transform: uppercase;
   }
@@ -109,7 +111,7 @@
     }
 
     .eyebrow {
-      font-size: 9px;
+      font-size: 11px;
     }
 
     h1 {
@@ -118,12 +120,12 @@
     }
 
     .subtitle {
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 1.25rem;
     }
 
     .canvas-caption {
-      font-size: 9px;
+      font-size: 11px;
     }
   }
 </style>

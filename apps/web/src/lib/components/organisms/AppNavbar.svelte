@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import Button from "../atoms/Button.svelte";
+  import { page } from "$app/state";
   import Icon from "../atoms/Icon.svelte";
   import Input from "../atoms/Input.svelte";
   import NavLink from "../molecules/NavLink.svelte";
@@ -10,13 +10,17 @@
   let menuOpen = $state(false);
 
   const primary = [
-    { label: "TABLEAU DE BORD", href: "/", variant: "solid" as const },
-    { label: "CLASSEMENTS", href: "/", variant: "soft" as const },
-    { label: "RAPPORTS", href: "/", variant: "soft" as const },
-    { label: "COMPTE", href: "/", variant: "soft" as const },
+    { label: "DASHBOARD", href: "/" },
+    { label: "COMPANY LIST", href: "/companies" },
+    { label: "REPORTS", href: "/reports" },
+    { label: "ACCOUNT", href: "/account" },
   ];
 
-  // Secondary navigation is deferred until the backend exposes the matching routes.
+  function isActive(href: string): boolean {
+    return href === "/"
+      ? page.url.pathname === "/"
+      : page.url.pathname.startsWith(href);
+  }
 
   async function signOut() {
     await authClient.signOut();
@@ -32,30 +36,30 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">RANKED-BOLT</a>
+    <a class="brand" href="/">RANKEDBOLT //</a>
 
     <div class="search">
-      <Input id="nav-search" icon="search" placeholder="RECHERCHER..." compact bind:value={query} />
+      <Input id="nav-search" icon="search" placeholder="SEARCH COMPANIES..." compact bind:value={query} />
     </div>
 
-    <nav class="primary" aria-label="Navigation principale">
-      {#each primary as item, index (item.label)}
+    <nav class="primary" aria-label="Main navigation">
+      {#each primary as item (item.href)}
         <NavLink
           href={item.href}
-          variant={item.variant}
-          active={index === 0}
+          variant={isActive(item.href) ? "solid" : "soft"}
+          active={isActive(item.href)}
           onclick={() => (menuOpen = false)}
         >
           {item.label}
         </NavLink>
       {/each}
-      <Button compact variant="secondary" onclick={signOut}>DÉCONNEXION</Button>
+      <button class="sign-out" type="button" onclick={signOut}>SIGN OUT</button>
     </nav>
 
     <button
       class="menu-toggle"
       type="button"
-      aria-label="Afficher le menu"
+      aria-label="Show menu"
       aria-expanded={menuOpen}
       onclick={() => (menuOpen = !menuOpen)}
     >
@@ -70,8 +74,6 @@
     top: 0;
     z-index: 10;
     width: 100%;
-    max-width: none;
-    margin: 0;
     background: var(--surface);
     border-bottom: 1px dashed var(--outline);
   }
@@ -87,17 +89,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 52px;
-    padding-block: 0.5rem;
+    min-height: 48px;
+    padding-block: 0.4rem;
   }
 
   .brand {
     flex: none;
-    font-family: var(--font-display);
-    font-size: 15px;
+    font-family: var(--font-mono);
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--on-surface);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -105,28 +108,49 @@
   .search {
     flex: 1 1 auto;
     min-width: 0;
-    max-width: 600px;
+    max-width: 520px;
   }
 
   .primary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     flex: none;
     flex-wrap: wrap;
     justify-content: flex-end;
+  }
+
+  .sign-out {
+    min-height: 32px;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-primary);
+    transition:
+      background-color 120ms linear,
+      color 120ms linear;
+  }
+
+  .sign-out:hover {
+    background: var(--primary-hover);
   }
 
   .menu-toggle {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     flex: none;
-    border: 1px solid var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
+    border: 1px dashed var(--outline-variant);
+    border-radius: var(--radius-sm);
+    background: var(--surface-low);
+    color: var(--primary);
   }
 
   @media (max-width: 1279px) {
@@ -139,7 +163,7 @@
     }
 
     .primary {
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
   }
 
@@ -154,24 +178,26 @@
     }
 
     .search {
-      max-width: 420px;
+      max-width: 360px;
     }
 
     .primary {
       display: none;
       position: absolute;
-      top: calc(100% - 0.25rem);
+      top: calc(100% + 0.35rem);
       left: auto;
       right: var(--gutter);
       flex-direction: column;
       align-items: stretch;
-      gap: 0.35rem;
-      min-width: 280px;
+      gap: 0.4rem;
+      min-width: 240px;
       max-width: calc(100% - 2 * var(--gutter));
       padding: 0.75rem;
       margin: 0;
       background: var(--surface);
-      border: 1px dashed var(--outline);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgb(25 29 23 / 12%);
       z-index: 20;
     }
 
@@ -192,7 +218,7 @@
     }
 
     .search {
-      max-width: 240px;
+      max-width: 200px;
     }
 
     .primary {

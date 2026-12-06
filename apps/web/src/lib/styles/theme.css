@@ -1,10 +1,11 @@
 :root {
-  --surface: #f8fbf0;
+  /* Clinical Telemetry design system — pale bone-sage canvas, chlorophyll-charcoal inks. */
+  --surface: #f4f6f0;
   --surface-dim: #d8dbd1;
-  --surface-low: #f2f5eb;
+  --surface-low: #edf0e8;
   --surface-container: #ecefe5;
   --surface-high: #e6e9df;
-  --surface-highest: #e1e4da;
+  --surface-highest: #dfe4d6;
   --on-surface: #191d17;
   --on-surface-variant: #444842;
   --outline: #747871;
@@ -14,25 +15,29 @@
   --on-primary: #f4f6f0;
   --accent: #c8dba3;
   --accent-strong: #d4e7ae;
-  --focus-ink: #365314;
+  --focus-ink: #1a2619;
   --error: #ba1a1a;
   --error-container: #ffdad6;
-  --error-ink: #93000a;
+  --error-ink: #7f1d1d;
   --field: #edf0e8;
-  /* Pale bone-sage canvas used by the application templates. */
   --canvas-base: #e8ebe1;
+
+  --band: #1a2619;
+  --band-hover: #162215;
+  --on-band: #f4f6f0;
+  --on-band-variant: #808e7c;
+
+  --caution: #854d0e;
+  --caution-container: #fef08a;
+  --positive: #365314;
+  --positive-container: #c8dba3;
+
   --grid-dot: rgb(125 138 112 / 15%);
 
-  /* Dark terminal canvas reserved for login, register and error pages. */
-  --canvas-center: #5a6549;
-  --canvas-mid: #3b4433;
-  --canvas-edge: #292e25;
-  --canvas-secure: radial-gradient(
-    circle at 50% 35%,
-    var(--canvas-center) 0%,
-    var(--canvas-mid) 45%,
-    var(--canvas-edge) 100%
-  );
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Hanken Grotesk", sans-serif;
@@ -40,8 +45,6 @@
 
   --gutter: 1.25rem;
   --gutter-desktop: 2rem;
-  --margin: 1rem;
-  --margin-desktop: 3rem;
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -56,10 +59,11 @@
 body {
   margin: 0;
   background-color: var(--canvas-base);
-  background-image: radial-gradient(var(--grid-dot) 0.6px, transparent 0.6px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 24px 24px;
   color: var(--on-surface);
   font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
 }
 
 button,
@@ -73,4 +77,41 @@ button {
 
 button:disabled {
   cursor: wait;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--outline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
