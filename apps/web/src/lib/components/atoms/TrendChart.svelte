@@ -80,6 +80,7 @@
           />
         {/each}
         <path class="area" d={areaPath} />
+        <line class="baseline" x1={0} x2={width} y1={padTop + plotHeight} y2={padTop + plotHeight} />
         <path class="line" d={linePath} />
         {#each coords as c, i (i)}
           {#if i < coords.length - 1}
@@ -119,8 +120,31 @@
 
   .frame {
     position: relative;
-    border: 1px solid var(--outline-variant);
+    border: 1px dashed var(--outline-variant);
     background: var(--surface-container);
+  }
+
+  .frame::before,
+  .frame::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    pointer-events: none;
+  }
+
+  .frame::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--outline);
+    border-left: 2px solid var(--outline);
+  }
+
+  .frame::after {
+    right: 0;
+    bottom: 0;
+    border-right: 2px solid var(--outline);
+    border-bottom: 2px solid var(--outline);
   }
 
   .plot {
@@ -131,6 +155,11 @@
     stroke: var(--outline-variant);
     stroke-width: 1;
     stroke-dasharray: 2 4;
+  }
+
+  .baseline {
+    stroke: var(--outline);
+    stroke-width: 1;
   }
 
   .area {
@@ -171,6 +200,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--on-surface-variant);
   }
 

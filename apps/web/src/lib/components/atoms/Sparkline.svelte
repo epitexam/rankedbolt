@@ -66,6 +66,7 @@
     <svg viewBox="0 0 {width} {height}" width={width} height={height} role="img" aria-label="Score trend">
       <line class="grid" x1={0} x2={width} y1={pad + plotHeight * 0.5} y2={pad + plotHeight * 0.5} />
       <path class="area" d={areaPath} />
+      <line class="baseline" x1={0} x2={width} y1={pad + plotHeight} y2={pad + plotHeight} />
       <path class="line" d={linePath} />
       {#each coords as c, i (i)}
         {#if i < coords.length - 1}
@@ -93,6 +94,11 @@
     stroke: rgb(248 248 244 / 18%);
     stroke-width: 1;
     stroke-dasharray: 2 4;
+  }
+
+  .baseline {
+    stroke: rgb(248 248 244 / 35%);
+    stroke-width: 1;
   }
 
   .area {
