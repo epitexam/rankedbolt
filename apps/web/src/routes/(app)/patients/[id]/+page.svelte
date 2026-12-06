@@ -174,7 +174,7 @@
 
   .sheet {
     display: grid;
-    grid-template-columns: 280px 1fr 300px;
+    grid-template-columns: minmax(260px, 0.9fr) 1.7fr minmax(280px, 1fr);
     gap: 1rem;
     align-items: stretch;
   }

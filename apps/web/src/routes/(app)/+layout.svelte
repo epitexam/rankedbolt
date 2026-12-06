@@ -15,7 +15,7 @@
 
 <style>
   .page {
-    width: min(100%, 1400px);
+    width: min(100%, 1680px);
     margin: 0 auto;
     padding: 1.5rem var(--gutter-desktop) 3rem;
   }
