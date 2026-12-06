@@ -119,7 +119,7 @@
   </Panel>
 
   <Panel title="UPCOMING WEEK">
-    <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} />
+    <Heatmap matrix={upcomingWeek.matrix} legend={upcomingWeek.legend} rowLabels={upcomingWeek.rowLabels} />
     <div class="day-labels">
       {#each days as day (day)}
         <span>{day}</span>
