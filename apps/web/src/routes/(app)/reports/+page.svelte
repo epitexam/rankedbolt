@@ -16,7 +16,7 @@
       href: "/reports/rating-details",
     },
     { title: "KEY METRICS", detail: "METRICS SNAPSHOT & SCORE TREND", href: "/reports/key-metrics" },
-    { title: "RANK SIMULATOR", detail: "WHAT-IF SCENARIOS ON THE EMPLOYER SCORE", href: "/reports/rank-simulator" },
+    { title: "RANK SIMULATOR", detail: "WHAT-IF SCENARIOS ON THE RANKEDBOLT SCORE", href: "/reports/rank-simulator" },
     { title: "COMPANY HISTORY", detail: "IMPORTS, ALERTS & BENCHMARK CHRONOLOGY", href: "/reports/company-history" },
     { title: "REVIEWS & MODERATION", detail: "ANALYST NOTES AND ACTIVE REQUESTS", href: "/reports/reviews-moderation" },
   ];
@@ -29,7 +29,7 @@
 <PageHeader
   eyebrow="[COMPANY // NOVA SYSTEMS]"
   title="Report Overview"
-  description="Employer score status, 90-day trajectory and quick access to every report section."
+  description="RankedBolt score status, 90-day trajectory and quick access to every report section."
 />
 
 <div class="layout">

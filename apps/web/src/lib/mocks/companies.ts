@@ -34,7 +34,7 @@ export const companies: Record<string, Company> = {
     confidence: "91%",
     trend30d: "+5%",
     scores: [
-      { label: "EMPLOYER SCORE", value: 72, level: "HIGH", tone: "high" },
+      { label: "RANKEDBOLT SCORE", value: 72, level: "HIGH", tone: "high" },
       { label: "TURNOVER SIGNAL", value: 29, level: "LOW", tone: "normal" },
       { label: "BURNOUT SIGNAL", value: 41, level: "MODERATE", tone: "caution" },
       { label: "SENTIMENT SIGNAL", value: 35, level: "LOW", tone: "normal" },
@@ -85,7 +85,7 @@ export const companies: Record<string, Company> = {
     confidence: "88%",
     trend30d: "+3%",
     scores: [
-      { label: "EMPLOYER SCORE", value: 55, level: "MODERATE", tone: "caution" },
+      { label: "RANKEDBOLT SCORE", value: 55, level: "MODERATE", tone: "caution" },
       { label: "TURNOVER SIGNAL", value: 22, level: "LOW", tone: "normal" },
       { label: "BURNOUT SIGNAL", value: 61, level: "HIGH", tone: "high" },
       { label: "SENTIMENT SIGNAL", value: 30, level: "LOW", tone: "normal" },
@@ -136,7 +136,7 @@ export const companies: Record<string, Company> = {
     confidence: "93%",
     trend30d: "+2%",
     scores: [
-      { label: "EMPLOYER SCORE", value: 34, level: "LOW", tone: "normal" },
+      { label: "RANKEDBOLT SCORE", value: 34, level: "LOW", tone: "normal" },
       { label: "TURNOVER SIGNAL", value: 12, level: "LOW", tone: "normal" },
       { label: "BURNOUT SIGNAL", value: 28, level: "LOW", tone: "normal" },
       { label: "SENTIMENT SIGNAL", value: 58, level: "HIGH", tone: "high" },
@@ -192,7 +192,7 @@ export const findCompany = (slug: string): Company | undefined =>
   companies[slug] ?? otherCompanies[slug];
 
 export const companyDirectory = [
-  { slug: "nova-systems", name: "NOVA SYSTEMS", detail: "EMPLOYER SCORE: HIGH" },
+  { slug: "nova-systems", name: "NOVA SYSTEMS", detail: "RANKEDBOLT SCORE: HIGH" },
   { slug: "atlas-finance", name: "ATLAS FINANCE", detail: "BURNOUT SIGNALS" },
   { slug: "bluebird-retail", name: "BLUEBIRD RETAIL", detail: "SENTIMENT SPIKE" },
   { slug: "meridian-labs", name: "MERIDIAN LABS", detail: "PENDING MODERATION" },

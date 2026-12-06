@@ -59,7 +59,7 @@ export const companyHistory = [
   {
     date: "SEP 25",
     title: "PROFILE CREATED",
-    detail: "FIRST FULL AGGREGATION — EMPLOYER SCORE 58/100",
+    detail: "FIRST FULL AGGREGATION — RANKEDBOLT SCORE 58/100",
   },
 ];
 

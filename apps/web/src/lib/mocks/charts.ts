@@ -71,7 +71,7 @@ export const reviewsByTenure = [
 
 export const sectorBenchmark = {
   subtitle: "COMPANY VS. SECTOR AVERAGE [TECH] [201-500 EMPLOYEES]",
-  chartTitle: "EMPLOYER SCORE",
+  chartTitle: "RANKEDBOLT SCORE",
   axes: [
     { label: "PAY & BENEFITS", company: 72, sector: 38 },
     { label: "MANAGEMENT", company: 29, sector: 24 },
@@ -111,11 +111,11 @@ export const payTurnoverScatter = {
 
 export const scoreAmplification = {
   subtitle: "RESTRUCTURING IMPACT",
-  note: "LAYOFF ANNOUNCEMENT IMPACT: NEGATIVE REVIEW VOLUME AMPLIFIED BY 53%, DRAGGING THE EMPLOYER SCORE DOWN.",
+  note: "LAYOFF ANNOUNCEMENT IMPACT: NEGATIVE REVIEW VOLUME AMPLIFIED BY 53%, DRAGGING THE RANKEDBOLT SCORE DOWN.",
   value: "+53%",
   bars: [
-    { label: "BASELINE EMPLOYER SCORE", value: 58, tone: "default" as const },
-    { label: "CURRENT EMPLOYER SCORE", value: 89, tone: "high" as const },
+    { label: "BASELINE RANKEDBOLT SCORE", value: 58, tone: "default" as const },
+    { label: "CURRENT RANKEDBOLT SCORE", value: 89, tone: "high" as const },
   ],
 };
 

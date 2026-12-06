@@ -33,7 +33,7 @@
 <PageHeader
   eyebrow="[COMPANY // NOVA SYSTEMS]"
   title="Rank Simulator"
-  description="Project the employer score under hypothetical company scenarios."
+  description="Project the RankedBolt score under hypothetical company scenarios."
 />
 
 <div class="layout">
@@ -46,14 +46,14 @@
     </div>
   </Panel>
 
-  <Panel title="PROJECTED EMPLOYER SCORE" index="02" tone="sage">
+  <Panel title="PROJECTED RANKEDBOLT SCORE" index="02" tone="sage">
     <div class="result">
       <p class="result-value">
         {simulatedScore}
         <span class="result-unit">/100</span>
       </p>
       <div class="result-meter">
-        <Meter label="PROJECTED EMPLOYER SCORE" value={simulatedScore} caption="BASELINE {baselineScore} — SIMULATED {simulatedScore}" tone={scoreTone} />
+        <Meter label="PROJECTED RANKEDBOLT SCORE" value={simulatedScore} caption="BASELINE {baselineScore} — SIMULATED {simulatedScore}" tone={scoreTone} />
       </div>
     </div>
     <p class="note">
