@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "#lib/components/atoms/Icon.svelte";
   import ListRow from "#lib/components/molecules/ListRow.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { patientDirectory as patients } from "#lib/mocks/patients.js";
@@ -16,7 +17,7 @@
       <li>
         <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
           {#snippet trailing()}
-            <span class="view">VIEW →</span>
+            <span class="view">VIEW <Icon name="arrow-right" size={11} /></span>
           {/snippet}
         </ListRow>
       </li>

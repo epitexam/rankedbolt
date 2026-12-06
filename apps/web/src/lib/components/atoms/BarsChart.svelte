@@ -1,6 +1,6 @@
 <script lang="ts">
   import { scaleBand } from "d3-scale";
-  import { Bars, Chart } from "layerchart";
+  import { Bars, Chart, Svg } from "layerchart";
 
   let {
     items,
@@ -23,8 +23,10 @@
       yDomain={[0, max]}
       padding={0}
     >
-      <Bars fill="var(--surface-low)" rounded="all" radius={4} />
-      <Bars fill="var(--primary)" rounded="edge" radius={4} />
+      <Svg>
+        <Bars fill="var(--surface-low)" rounded="all" radius={2} />
+        <Bars fill="var(--primary)" rounded="edge" radius={2} />
+      </Svg>
     </Chart>
   </div>
   <div class="labels">

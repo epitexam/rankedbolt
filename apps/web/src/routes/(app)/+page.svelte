@@ -2,6 +2,7 @@
   import { createApiClient } from "@rankedbolt/api-client";
   import { onMount } from "svelte";
   import { PUBLIC_API_URL } from "$app/env/public";
+  import Icon from "#lib/components/atoms/Icon.svelte";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
@@ -17,11 +18,11 @@
     status = error ? "unavailable" : data.status;
   });
 
-  const quickAccess = [
-    { icon: "+", label: "NEW APPOINTMENT" },
-    { icon: "»", label: "ALL PATIENTS" },
-    { icon: "»", label: "GENERATE REPORT" },
-    { icon: "»", label: "ORDER KITS" },
+  const quickAccess: { icon: "plus" | "chevrons-right"; label: string }[] = [
+    { icon: "plus", label: "NEW APPOINTMENT" },
+    { icon: "chevrons-right", label: "ALL PATIENTS" },
+    { icon: "chevrons-right", label: "GENERATE REPORT" },
+    { icon: "chevrons-right", label: "ORDER KITS" },
   ];
 
   const schedule = ["01:00 PM", "02:15 PM", "03:10 PM", "04:20 PM"];
@@ -47,7 +48,7 @@
   <div class="chips">
     <span class="chip sage">3 HIGH-RISK ALERTS</span>
     <span class="chip sage">7 NEW RESULTS READY</span>
-    <span class="chip ink">TODAY ▾</span>
+    <span class="chip ink">TODAY <Icon name="chevron-down" size={11} /></span>
     <span class="chip plain">API: {status}</span>
   </div>
 </div>
@@ -57,7 +58,7 @@
     <ul class="quick">
       {#each quickAccess as item (item.label)}
         <li>
-          <span class="quick-icon">{item.icon}</span>
+          <span class="quick-icon"><Icon name={item.icon} size={12} /></span>
           {item.label}
         </li>
       {/each}
@@ -70,7 +71,7 @@
         <li>
           <ListRow title={item.name} href={`/patients/${item.slug}`}>
             {#snippet trailing()}
-              <span class="view">VIEW →</span>
+              <span class="view">VIEW <Icon name="arrow-right" size={11} /></span>
             {/snippet}
           </ListRow>
         </li>
@@ -84,7 +85,7 @@
         <li>
           <ListRow title={item.name} detail={item.detail} href={`/patients/${item.slug}`}>
             {#snippet trailing()}
-              <span class="view">VIEW →</span>
+              <span class="view">VIEW <Icon name="arrow-right" size={11} /></span>
             {/snippet}
           </ListRow>
         </li>
@@ -170,6 +171,7 @@
   .chip {
     display: inline-flex;
     align-items: center;
+    gap: 0.35rem;
     padding: 0.4rem 0.9rem;
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
@@ -247,6 +249,9 @@
   }
 
   .view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;

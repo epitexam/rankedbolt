@@ -1,6 +1,6 @@
 <script lang="ts">
   import { curveLinear } from "d3-shape";
-  import { Chart, Points, Spline } from "layerchart";
+  import { Chart, Points, Spline, Svg } from "layerchart";
 
   let {
     points,
@@ -24,13 +24,15 @@
       yDomain={[0, yMax]}
       padding={0}
     >
-      <Spline curve={curveLinear} stroke="var(--primary)" strokeWidth={2} />
-      <Points
-        r={3}
-        fill="var(--accent)"
-        stroke="var(--primary)"
-        strokeWidth={1}
-      />
+      <Svg>
+        <Spline curve={curveLinear} stroke="var(--primary)" strokeWidth={2} />
+        <Points
+          r={3}
+          fill="var(--accent)"
+          stroke="var(--primary)"
+          strokeWidth={1}
+        />
+      </Svg>
     </Chart>
   </div>
   {#if labels}

@@ -11,7 +11,10 @@
     | "lock"
     | "check"
     | "search"
-    | "menu";
+    | "menu"
+    | "plus"
+    | "chevrons-right"
+    | "chevron-down";
 
   let {
     name,
@@ -71,6 +74,12 @@
     <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" />
   {:else if name === "menu"}
     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "plus"}
+    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "chevrons-right"}
+    <path d="m6 6 6 6-6 6M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "chevron-down"}
+    <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" />
   {/if}
 </svg>
 
