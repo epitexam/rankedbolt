@@ -158,7 +158,7 @@
   }
 
   .node {
-    fill: var(--surface-highest);
+    fill: var(--surface-container);
     stroke: var(--primary);
     stroke-width: 1.5;
   }
