@@ -2,6 +2,7 @@
   import { error } from "@sveltejs/kit";
   import { page } from "$app/state";
   import Heatmap from "#lib/components/atoms/Heatmap.svelte";
+  import { reportSections } from "#lib/report-sections.js";
   import Meter from "#lib/components/atoms/Meter.svelte";
   import StatusChip from "#lib/components/atoms/StatusChip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
@@ -19,15 +20,6 @@
     error(404, "Patient not found");
   }
 
-  const subnav = [
-    "OVERVIEW",
-    "BIOMARKER DETAILS",
-    "LUNG FUNCTION",
-    "ANALYTICS",
-    "RISK SIMULATOR",
-    "PATIENT HISTORY",
-    "NOTES & ORDERS",
-  ];
 
   function meterTone(tone: "high" | "caution" | "normal"): "high" | "caution" | "default" {
     return tone === "normal" ? "default" : tone;
@@ -45,7 +37,7 @@
   <title>{patient.name} — RANKEDBOLT</title>
 </svelte:head>
 
-<SubNav sections={subnav} activeIndex={0} label="Patient sections" />
+<SubNav sections={reportSections} label="Patient sections" />
 
 <div class="strip">
   <span>SAMPLE: <strong>{patient.sample}</strong></span>

@@ -1,24 +1,31 @@
 <script lang="ts">
+  import { page } from "$app/state";
+
   let {
     sections,
-    activeIndex,
     label = "Sections",
   }: {
-    sections: string[];
-    activeIndex: number;
+    sections: { label: string; href: string }[];
     label?: string;
   } = $props();
 
-  const anchor = (section: string): string =>
-    `#${section
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")}`;
+  function isActive(href: string): boolean {
+    return href === "/reports"
+      ? page.url.pathname === "/reports"
+      : page.url.pathname.startsWith(href);
+  }
 </script>
 
 <nav class="subnav" aria-label={label}>
-  {#each sections as section, index (section)}
-    <a class="subnav-link" class:active={index === activeIndex} href={anchor(section)}>{section}</a>
+  {#each sections as section (section.href)}
+    <a
+      class="subnav-link"
+      class:active={isActive(section.href)}
+      href={section.href}
+      aria-current={isActive(section.href) ? "page" : undefined}
+    >
+      {section.label}
+    </a>
   {/each}
 </nav>
 
@@ -33,7 +40,9 @@
 
   .subnav-link {
     padding: 0.3rem 0.75rem;
+    border: 1px solid transparent;
     border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -42,15 +51,18 @@
     color: var(--on-surface-variant);
     transition:
       background-color 120ms linear,
+      border-color 120ms linear,
       color 120ms linear;
   }
 
   .subnav-link:hover {
+    border-color: var(--outline);
     background: var(--accent);
     color: var(--primary);
   }
 
   .subnav-link.active {
+    border-color: var(--primary);
     background: var(--primary);
     color: var(--on-primary);
   }
