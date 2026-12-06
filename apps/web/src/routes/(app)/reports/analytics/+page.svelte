@@ -233,7 +233,7 @@
     background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -270,7 +270,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    border-left: 1px dotted var(--outline-variant);
+    border-left: 1px dashed var(--outline-variant);
     padding-left: 2rem;
     align-self: stretch;
     justify-content: center;
@@ -290,7 +290,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -355,7 +355,7 @@
     margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -370,7 +370,7 @@
     .bench-grid,
     .bench-meta {
       border-left: 0;
-      border-top: 1px dotted var(--outline-variant);
+      border-top: 1px dashed var(--outline-variant);
       padding-left: 0;
       padding-top: 1.25rem;
     }

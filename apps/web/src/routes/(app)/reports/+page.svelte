@@ -135,7 +135,7 @@
     justify-content: space-between;
     gap: 1.5rem;
     padding: 1.1rem 1.25rem;
-    border: 1px dotted var(--outline-variant);
+    border: 1px dashed var(--outline-variant);
     background: var(--surface-container);
   }
 
@@ -154,7 +154,7 @@
     gap: 0.3rem;
     font-family: var(--font-display);
     font-size: 30px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
   }
 
@@ -177,7 +177,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    border-right: 1px dotted var(--outline-variant);
+    border-right: 1px dashed var(--outline-variant);
     padding-right: 2rem;
     align-self: stretch;
     justify-content: center;
@@ -187,7 +187,7 @@
     margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -200,7 +200,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 44px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -279,7 +279,7 @@
     flex-direction: column;
     gap: 0.5rem;
     padding: 1.1rem 1.25rem;
-    border: 1px dotted var(--outline-variant);
+    border: 1px dashed var(--outline-variant);
     background: var(--surface-low);
     text-decoration: none;
     transition:
@@ -295,7 +295,7 @@
   .card-index {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-surface-variant);
   }
@@ -303,7 +303,7 @@
   .card-title {
     font-family: var(--font-mono);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -322,10 +322,10 @@
     gap: 0.3rem;
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px dashed var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-surface);
   }
@@ -337,7 +337,7 @@
 
     .amp-head {
       border-right: 0;
-      border-bottom: 1px dotted var(--outline-variant);
+      border-bottom: 1px dashed var(--outline-variant);
       padding-right: 0;
       padding-bottom: 1.25rem;
     }

@@ -50,6 +50,6 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--on-surface-variant);
+    color: var(--text-muted);
   }
 </style>

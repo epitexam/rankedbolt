@@ -97,7 +97,7 @@
     flex: none;
     font-family: var(--font-mono);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--primary);
@@ -201,7 +201,6 @@
       background: var(--surface);
       border: 1px dashed var(--outline-variant);
       border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgb(25 29 23 / 12%);
       z-index: 20;
     }
 

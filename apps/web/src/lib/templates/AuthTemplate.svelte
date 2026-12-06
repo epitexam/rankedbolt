@@ -47,7 +47,6 @@
     border: 1px solid var(--outline-variant);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 12px 32px rgb(29 35 28 / 10%);
   }
 
   .terminal-body {
@@ -69,7 +68,7 @@
     font-family: var(--font-display);
     font-size: 36px;
     line-height: 40px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.02em;
   }
 

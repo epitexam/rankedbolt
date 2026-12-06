@@ -9,13 +9,14 @@
   --surface-highest: #ecf0e4;
   --on-surface: #1a1f16;
   --on-surface-variant: #4f5749;
+  --text-muted: #6e7568;
   --outline: #243414;
   --outline-variant: #c0c8b0;
   --primary: #243414;
   --primary-hover: #2f431b;
   --on-primary: #f8f8f4;
   --accent: #dce4c0;
-  --accent-strong: #dce4c0;
+  --accent-strong: #c0c8b0;
   --focus-ink: #243414;
   --error: #b83b33;
   --error-container: #f3d7d4;
@@ -66,6 +67,10 @@ body {
 button,
 input {
   font: inherit;
+}
+
+input::placeholder {
+  color: var(--text-muted);
 }
 
 :focus-visible {

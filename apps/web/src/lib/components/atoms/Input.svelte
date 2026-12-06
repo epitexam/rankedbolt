@@ -72,9 +72,8 @@
   }
 
   input:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--accent);
+    outline: 2px solid var(--focus-ink);
+    outline-offset: 1px;
   }
 
   :global(.field-icon) {

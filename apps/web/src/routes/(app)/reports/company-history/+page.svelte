@@ -34,7 +34,7 @@
   }
 
   .timeline :global(.row) {
-    border-bottom: 1px dotted var(--outline-variant);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .timeline :global(.row:last-child) {

@@ -44,7 +44,7 @@
   .count {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -52,7 +52,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -70,7 +70,7 @@
     flex: none;
     align-self: center;
     width: 14px;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px dashed var(--outline-variant);
   }
 
   @media (max-width: 767px) {

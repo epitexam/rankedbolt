@@ -48,7 +48,7 @@
     gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -86,7 +86,7 @@
     align-items: center;
     gap: 1rem;
     padding-bottom: 0.9rem;
-    border-bottom: 1px dotted var(--outline-variant);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .row:last-child {
@@ -136,7 +136,7 @@
     flex: none;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--on-surface);
   }
 
@@ -150,7 +150,7 @@
     background: var(--positive-container);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--positive);
   }
 

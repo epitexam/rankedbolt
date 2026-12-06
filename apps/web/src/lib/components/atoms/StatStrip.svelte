@@ -27,7 +27,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 0;
-    border: 1px dotted var(--outline-variant);
+    border: 1px dashed var(--outline-variant);
   }
 
   .stat {
@@ -35,7 +35,7 @@
     flex-direction: column;
     gap: 0.45rem;
     padding: 0.85rem 1rem;
-    border-right: 1px dotted var(--outline-variant);
+    border-right: 1px dashed var(--outline-variant);
   }
 
   .stat:last-child {
@@ -45,7 +45,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -57,7 +57,7 @@
     gap: 0.5rem;
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -65,7 +65,7 @@
   .delta {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.04em;
   }
 
@@ -78,11 +78,11 @@
   }
 
   .strip.ink {
-    border-color: rgb(244 246 240 / 30%);
+    border-color: rgb(248 248 244 / 30%);
   }
 
   .strip.ink .stat {
-    border-right-color: rgb(244 246 240 / 30%);
+    border-right-color: rgb(248 248 244 / 30%);
   }
 
   .strip.ink .label {
@@ -111,7 +111,7 @@
     }
 
     .stat:nth-child(n + 3) {
-      border-top: 1px dotted var(--outline-variant);
+      border-top: 1px dashed var(--outline-variant);
     }
   }
 </style>

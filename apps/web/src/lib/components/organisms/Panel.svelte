@@ -161,11 +161,11 @@
 
   .expand {
     padding: 0.55rem 1.1rem;
-    border-top: 1px dotted var(--outline-variant);
+    border-top: 1px dashed var(--outline-variant);
     background: transparent;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-align: left;
@@ -215,7 +215,7 @@
   }
 
   .ink :global(.button.secondary:hover) {
-    background: rgb(244 246 240 / 12%);
+    background: rgb(248 248 244 / 12%);
     border-color: var(--on-band);
     color: var(--on-band);
   }

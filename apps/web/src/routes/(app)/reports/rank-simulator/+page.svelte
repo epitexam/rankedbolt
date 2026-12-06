@@ -110,7 +110,7 @@
     background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -138,7 +138,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 56px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }

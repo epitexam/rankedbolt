@@ -243,8 +243,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
     gap: 1px;
-    border: 1px solid rgb(244 246 240 / 30%);
-    background: rgb(244 246 240 / 30%);
+    border: 1px solid rgb(248 248 244 / 30%);
+    background: rgb(248 248 244 / 30%);
   }
 
   .fact {
@@ -258,7 +258,7 @@
   .fact span {
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-band-variant);
@@ -266,7 +266,7 @@
 
   .fact strong {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--on-band);
@@ -277,7 +277,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin-top: 1rem;
-    border: 1px dotted rgb(244 246 240 / 30%);
+    border: 1px dashed rgb(248 248 244 / 30%);
   }
 
   .rank-cell {
@@ -288,13 +288,13 @@
   }
 
   .rank-cell:first-child {
-    border-right: 1px dotted rgb(244 246 240 / 30%);
+    border-right: 1px dashed rgb(248 248 244 / 30%);
   }
 
   .rank-cell span {
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
   }
@@ -302,7 +302,7 @@
   .rank-cell strong {
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-band);
   }
@@ -310,7 +310,7 @@
   .spark-block {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px dotted rgb(244 246 240 / 30%);
+    border-top: 1px dashed rgb(248 248 244 / 30%);
   }
 
   .spark-label {
@@ -318,7 +318,7 @@
     margin-bottom: 0.5rem;
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
   }
@@ -369,7 +369,7 @@
 
   .integrity {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--primary);
@@ -378,7 +378,7 @@
   .heatmap-title {
     margin: 0 0 0.75rem;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -405,7 +405,7 @@
   .drivers-title {
     margin: 0 0 0.65rem;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -442,7 +442,7 @@
   .driver-head strong {
     font-family: var(--font-display);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -484,7 +484,7 @@
   .finding-title {
     margin: 1.15rem 0 0.35rem;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

@@ -33,7 +33,7 @@
     font-family: var(--font-display);
     font-size: 26px;
     line-height: 30px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--on-surface);
   }
