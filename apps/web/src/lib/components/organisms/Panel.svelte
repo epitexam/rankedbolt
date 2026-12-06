@@ -18,6 +18,39 @@
     scroll?: string;
     children: Snippet;
   } = $props();
+
+  let body = $state<HTMLElement | null>(null);
+  let expanded = $state(false);
+  let overflowing = $state(false);
+
+  const cappedHeight = $derived(scroll ? `min(${scroll}, 60vh)` : undefined);
+
+  function measure() {
+    if (!body || !scroll || expanded) {
+      overflowing = false;
+      return;
+    }
+
+    overflowing = body.scrollHeight > body.clientHeight + 2;
+  }
+
+  $effect(() => {
+    if (!body || !scroll) return;
+
+    let cancelled = false;
+    const observer = new ResizeObserver(measure);
+    observer.observe(body);
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(() => {
+      if (!cancelled) measure();
+    });
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  });
 </script>
 
 <section class="panel {tone}" aria-label={title}>
@@ -30,12 +63,23 @@
     {/if}
   </header>
   <div
+    bind:this={body}
     class="panel-body"
-    class:scrollable={scroll !== undefined}
-    style={scroll ? `max-height: ${scroll}` : undefined}
+    class:scrollable={scroll !== undefined && !expanded}
+    style={!scroll || expanded ? undefined : `max-height: ${cappedHeight}`}
   >
     {@render children()}
   </div>
+  {#if scroll && (overflowing || expanded)}
+    <button
+      class="expand"
+      type="button"
+      aria-expanded={expanded}
+      onclick={() => (expanded = !expanded)}
+    >
+      {expanded ? "[ SHOW LESS ]" : "[ SHOW ALL ]"}
+    </button>
+  {/if}
 </section>
 
 <style>
@@ -112,6 +156,32 @@
 
   .panel-body.scrollable {
     overflow-y: auto;
+  }
+
+  .expand {
+    padding: 0.55rem 1.1rem;
+    border-top: 1px dotted var(--outline-variant);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--on-surface-variant);
+    transition: color 120ms linear;
+  }
+
+  .expand:hover {
+    color: var(--primary);
+  }
+
+  .ink .expand {
+    color: var(--on-band-variant);
+  }
+
+  .ink .expand:hover {
+    color: var(--accent);
   }
 
   .ink {
