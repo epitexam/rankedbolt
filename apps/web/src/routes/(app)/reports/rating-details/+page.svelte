@@ -117,7 +117,7 @@
     margin: 0 0 0.75rem;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

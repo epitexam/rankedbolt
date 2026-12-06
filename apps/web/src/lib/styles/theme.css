@@ -1,47 +1,47 @@
 :root {
-  /* Clinical Telemetry design system — pale bone-sage canvas, chlorophyll-charcoal inks. */
-  --surface: #f4f6f0;
-  --surface-dim: #d8dbd1;
-  --surface-low: #edf0e8;
-  --surface-container: #ecefe5;
-  --surface-high: #e6e9df;
-  --surface-highest: #dfe4d6;
-  --on-surface: #191d17;
-  --on-surface-variant: #444842;
-  --outline: #747871;
-  --outline-variant: #8d9981;
-  --primary: #1a2619;
-  --primary-hover: #162215;
-  --on-primary: #f4f6f0;
-  --accent: #c8dba3;
-  --accent-strong: #d4e7ae;
-  --focus-ink: #1a2619;
-  --error: #ba1a1a;
-  --error-container: #ffdad6;
-  --error-ink: #7f1d1d;
-  --field: #edf0e8;
-  --canvas-base: #e8ebe1;
+  /* Pulmify Clinical Telemetry design system — alabaster canvas, sage-stone bento cards,
+     deep forest authority blocks, matcha highlights, dashed framing + solid header rules. */
+  --surface: #ecf0e4;
+  --surface-dim: #e4e8dc;
+  --surface-low: #e4e8dc;
+  --surface-container: #fcfcfc;
+  --surface-high: #e4e8dc;
+  --surface-highest: #ecf0e4;
+  --on-surface: #1a1f16;
+  --on-surface-variant: #4f5749;
+  --text-muted: #6e7568;
+  --outline: #243414;
+  --outline-variant: #c0c8b0;
+  --primary: #243414;
+  --primary-hover: #2f431b;
+  --on-primary: #f8f8f4;
+  --accent: #dce4c0;
+  --accent-strong: #c0c8b0;
+  --focus-ink: #243414;
+  --error: #b83b33;
+  --error-container: #f3d7d4;
+  --error-ink: #8a2a24;
+  --field: #fcfcfc;
+  --canvas-base: #f8f8f4;
 
-  --band: #1a2619;
-  --band-hover: #162215;
-  --on-band: #f4f6f0;
-  --on-band-variant: #808e7c;
+  --band: #243414;
+  --band-hover: #2f431b;
+  --on-band: #f8f8f4;
+  --on-band-variant: #c0c8b0;
 
-  --caution: #854d0e;
-  --caution-container: #fef08a;
-  --positive: #365314;
-  --positive-container: #c8dba3;
-
-  --grid-dot: rgb(125 138 112 / 15%);
+  --caution: #96620f;
+  --caution-container: #efe3c3;
+  --positive: #3d5a2e;
+  --positive-container: #dce4c0;
 
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
   --radius-pill: 0px;
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Hanken Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Inter", sans-serif;
 
   --gutter: 1.25rem;
   --gutter-desktop: 2rem;
@@ -59,8 +59,6 @@
 body {
   margin: 0;
   background-color: var(--canvas-base);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--on-surface);
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
@@ -69,6 +67,15 @@ body {
 button,
 input {
   font: inherit;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ink);
+  outline-offset: 2px;
 }
 
 button {
@@ -81,7 +88,7 @@ button:disabled {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--outline) transparent;
+  scrollbar-color: var(--outline-variant) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -94,7 +101,7 @@ button:disabled {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--outline);
+  background: var(--outline-variant);
 }
 
 ::-webkit-scrollbar-thumb:hover {

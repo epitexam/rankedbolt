@@ -48,7 +48,7 @@
     gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -64,8 +64,12 @@
   }
 
   .swatch.sector {
-    border: 1px dashed var(--outline);
-    background: var(--surface-low);
+    border: 1px solid var(--outline-variant);
+    background: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 1.5px,
+      transparent 1.5px 5px
+    );
   }
 
   .compare {
@@ -82,7 +86,7 @@
     align-items: center;
     gap: 1rem;
     padding-bottom: 0.9rem;
-    border-bottom: 1px dotted var(--outline);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .row:last-child {
@@ -93,7 +97,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -120,15 +124,19 @@
   }
 
   .bar.sector {
-    border: 1px dashed var(--outline);
-    background: var(--surface-low);
+    border: 1px solid var(--outline-variant);
+    background: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 1.5px,
+      transparent 1.5px 5px
+    );
   }
 
   .value {
     flex: none;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--on-surface);
   }
 
@@ -142,7 +150,7 @@
     background: var(--positive-container);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--positive);
   }
 

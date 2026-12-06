@@ -17,12 +17,12 @@
     display: inline-flex;
     align-items: center;
     padding: 0.15rem 0.6rem;
-    border: 1px dotted var(--outline);
+    border: 1px dashed var(--outline-variant);
     border-radius: var(--radius-pill);
     background: var(--surface-container);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     line-height: 1.6;
     text-transform: uppercase;

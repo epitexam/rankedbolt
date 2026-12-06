@@ -48,7 +48,7 @@
 
   .notes :global(.row),
   .orders :global(.row) {
-    border-bottom: 1px dotted var(--outline);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .notes :global(.row:last-child),

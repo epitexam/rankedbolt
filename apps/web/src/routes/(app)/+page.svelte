@@ -162,10 +162,10 @@
   h1 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 30px;
-    line-height: 34px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
     color: var(--on-surface);
   }
 
@@ -190,7 +190,7 @@
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -241,7 +241,7 @@
     border-bottom: 1px solid var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     transition: background-color 120ms linear;
@@ -291,7 +291,7 @@
   .insight-aside {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -301,7 +301,7 @@
     margin: 0.25rem 0 0.5rem;
     font-family: var(--font-display);
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -329,7 +329,7 @@
     flex: 1;
     margin: 0;
     padding: 1rem 0 0;
-    border-top: 1px dotted var(--outline);
+    border-top: 1px dashed var(--outline-variant);
     list-style: none;
   }
 
@@ -338,10 +338,10 @@
     flex: 1;
     align-items: center;
     padding: 0.7rem 0;
-    border-bottom: 1px dotted var(--outline);
+    border-bottom: 1px dashed var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--on-surface);
   }
 
@@ -353,9 +353,9 @@
     display: inline-flex;
     padding: 0.45rem 0.9rem;
     border-radius: var(--radius-pill);
-    background: var(--accent-strong);
+    background: var(--surface-container);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.04em;
   }
 
@@ -377,7 +377,7 @@
     margin-top: 0.5rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.06em;
     color: var(--on-surface-variant);
   }
@@ -414,14 +414,14 @@
   .result-value {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
   }
 
   .result-label {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

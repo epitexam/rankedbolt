@@ -33,7 +33,7 @@
     padding: 0.55rem 0.9rem;
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     text-align: center;
@@ -60,14 +60,14 @@
   }
 
   .secondary {
-    border: 1px dashed var(--outline);
-    background: var(--surface-highest);
-    color: var(--primary);
+    border: 1px solid var(--outline-variant);
+    background: var(--accent);
+    color: var(--on-surface);
   }
 
   .secondary:hover:not(:disabled) {
-    border: 1px solid var(--primary);
-    background: var(--accent);
+    border-color: var(--outline);
+    background: var(--accent-strong);
   }
 
   .compact {

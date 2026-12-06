@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import Icon from "#lib/components/atoms/Icon.svelte";
 
   let {
     title,
@@ -20,7 +21,7 @@
       <span class="title">{title}</span>
       {#if detail}<span class="detail">{detail}</span>{/if}
     </span>
-    {#if trailing}{@render trailing()}{/if}
+    {#if trailing}{@render trailing()}{:else}<span class="view">VIEW <Icon name="arrow-up-right" size={12} /></span>{/if}
   </a>
 {:else}
   <div class="row">
@@ -74,7 +75,7 @@
   .title {
     font-family: var(--font-mono);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     color: var(--on-surface);
   }
@@ -86,5 +87,23 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
+  }
+
+  .view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+    transition: color 120ms ease-out;
+  }
+
+  a.row:hover .view {
+    color: var(--primary);
   }
 </style>

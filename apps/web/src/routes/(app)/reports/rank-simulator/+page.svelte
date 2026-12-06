@@ -106,11 +106,11 @@
   .reset {
     justify-self: start;
     padding: 0.45rem 0.9rem;
-    border: 1px dashed var(--outline);
+    border: 1px dashed var(--outline-variant);
     background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -138,7 +138,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 56px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -146,7 +146,7 @@
   .result-unit {
     font-family: var(--font-mono);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-surface-variant);
   }

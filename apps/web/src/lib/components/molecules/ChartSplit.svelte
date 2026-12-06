@@ -36,7 +36,7 @@
     gap: 1rem;
     min-width: 0;
     padding-right: 1.5rem;
-    border-right: 1px dotted var(--outline);
+    border-right: 1px dashed var(--outline-variant);
   }
 
   .main {
@@ -56,7 +56,7 @@
       padding-right: 0;
       padding-bottom: 1.1rem;
       border-right: 0;
-      border-bottom: 1px dotted var(--outline);
+      border-bottom: 1px dashed var(--outline-variant);
     }
   }
 </style>

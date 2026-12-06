@@ -30,7 +30,7 @@
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;

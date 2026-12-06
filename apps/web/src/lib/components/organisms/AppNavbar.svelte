@@ -75,7 +75,7 @@
     z-index: 10;
     width: 100%;
     background: var(--surface);
-    border-bottom: 1px dashed var(--outline);
+    border-bottom: 1px dashed var(--outline-variant);
   }
 
   .row-inner {
@@ -97,7 +97,7 @@
     flex: none;
     font-family: var(--font-mono);
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--primary);
@@ -109,6 +109,10 @@
     flex: 1 1 auto;
     min-width: 0;
     max-width: 520px;
+  }
+
+  .search :global(input) {
+    border-style: dashed;
   }
 
   .primary {
@@ -127,7 +131,7 @@
     background: var(--primary);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-primary);
@@ -197,7 +201,6 @@
       background: var(--surface);
       border: 1px dashed var(--outline-variant);
       border-radius: var(--radius-md);
-      box-shadow: 0 8px 24px rgb(25 29 23 / 12%);
       z-index: 20;
     }
 

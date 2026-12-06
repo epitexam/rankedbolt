@@ -7,6 +7,7 @@
     | "arrow-right"
     | "arrow-left"
     | "arrow-up"
+    | "arrow-up-right"
     | "arrow-down"
     | "user"
     | "mail"
@@ -65,6 +66,8 @@
     <path d="M12 19V6m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.8" />
   {:else if name === "arrow-down"}
     <path d="M12 5v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.8" />
+  {:else if name === "arrow-up-right"}
+    <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" />
   {:else if name === "user"}
     <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6" />
     <path d="M4.8 20c.6-4 3.4-6 7.2-6s6.6 2 7.2 6" stroke="currentColor" stroke-width="1.6" />

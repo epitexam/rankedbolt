@@ -10,6 +10,12 @@
     caption?: string;
     tone?: "default" | "high" | "caution";
   } = $props();
+
+  const SEGMENTS = 20;
+  const segments = Array.from({ length: SEGMENTS }, (_, i) => i);
+  const filled = $derived(
+    Math.round((Math.min(100, Math.max(0, value)) / 100) * SEGMENTS),
+  );
 </script>
 
 <div class="meter">
@@ -17,8 +23,13 @@
     <span class="label">{label}</span>
     {#if caption}<span class="caption">{caption}</span>{/if}
   </div>
-  <div class="track" role="img" aria-label="{label}: {value}% of 100%">
-    <div class="fill {tone}" style="width: {Math.min(100, Math.max(0, value))}%"></div>
+  <div class="row-body">
+    <span class="swatch {tone}"></span>
+    <div class="track" role="img" aria-label="{label}: {value}% of 100%">
+      {#each segments as i (i)}
+        <span class="segment" class:filled={i < filled}></span>
+      {/each}
+    </div>
   </div>
 </div>
 
@@ -39,8 +50,8 @@
   .label {
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--on-surface);
   }
@@ -48,37 +59,48 @@
   .caption {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 400;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
   }
 
-  .track {
+  .row-body {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .swatch {
+    width: 8px;
     height: 8px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-dim);
-  }
-
-  .fill {
-    height: 100%;
-    border-radius: var(--radius-pill);
+    flex: none;
     background: var(--primary);
-    transform-origin: left center;
-    animation: fill-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  @keyframes fill-in {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  .fill.high {
+  .swatch.high {
     background: var(--error);
   }
 
-  .fill.caution {
+  .swatch.caution {
     background: var(--caution);
+  }
+
+  .track {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    gap: 2px;
+    height: 14px;
+  }
+
+  .segment {
+    flex: 1;
+    background: rgb(192 200 176 / 40%);
+    transition: background-color 120ms ease-out;
+  }
+
+  .segment.filled {
+    background: var(--primary);
   }
 </style>
