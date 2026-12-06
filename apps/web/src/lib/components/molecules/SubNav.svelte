@@ -35,7 +35,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.25rem;
-    padding: 0.25rem 0;
+    padding: 0.3rem 0.4rem;
+    border: 1px dashed var(--outline-variant);
+    background: var(--surface-container);
   }
 
   .subnav-link {
@@ -44,7 +46,7 @@
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     text-decoration: none;

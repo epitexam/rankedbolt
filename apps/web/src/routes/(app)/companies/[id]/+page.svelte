@@ -172,7 +172,7 @@
       <Button variant="primary" compact>EXPLORE FULL HISTORY</Button>
     </Panel>
 
-    <Panel title="AI ASSISTANT" index="08" tone="sage">
+    <Panel title="AI ASSISTANT" index="08">
       <p class="assistant-question">WHAT WOULD YOU LIKE TO EXPLORE FURTHER?</p>
       <div class="assistant-log">
         <p class="log-line user">[YOU] BREAKDOWN OF THE PAY &amp; BENEFITS TREND.</p>
@@ -203,7 +203,7 @@
     border-radius: var(--radius-md);
     background: var(--surface);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -258,7 +258,7 @@
   .fact span {
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-band-variant);
@@ -266,7 +266,7 @@
 
   .fact strong {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--on-band);
@@ -294,7 +294,7 @@
   .rank-cell span {
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
   }
@@ -302,7 +302,7 @@
   .rank-cell strong {
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-band);
   }
@@ -318,7 +318,7 @@
     margin-bottom: 0.5rem;
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
   }
@@ -342,7 +342,7 @@
     max-width: 68ch;
     margin: 0 0 0.6rem;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -369,7 +369,7 @@
 
   .integrity {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--primary);
@@ -378,7 +378,7 @@
   .heatmap-title {
     margin: 0 0 0.75rem;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -387,7 +387,7 @@
   .session {
     margin: 1rem 0 0;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -405,7 +405,7 @@
   .drivers-title {
     margin: 0 0 0.65rem;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -433,7 +433,7 @@
   .driver-head span {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -442,7 +442,7 @@
   .driver-head strong {
     font-family: var(--font-display);
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -484,7 +484,7 @@
   .finding-title {
     margin: 1.15rem 0 0.35rem;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -501,7 +501,7 @@
   .assistant-question {
     margin: 0 0 0.9rem;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -513,24 +513,25 @@
     flex-direction: column;
     gap: 0.6rem;
     margin-bottom: 1rem;
-    padding: 0.9rem 1rem;
-    border: 1px dotted rgb(244 246 240 / 30%);
   }
 
   .log-line {
     margin: 0;
+    padding: 0.7rem 0.9rem;
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.6;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .log-line.user {
-    color: var(--on-band-variant);
+    background: var(--surface-dim);
+    color: var(--on-surface);
   }
 
   .log-line.ai {
-    color: var(--on-band);
+    background: var(--accent);
+    color: var(--on-surface);
   }
 
   .assistant-chips {
@@ -542,22 +543,22 @@
 
   .chip {
     padding: 0.4rem 0.75rem;
-    border: 1px dotted rgb(244 246 240 / 30%);
-    background: transparent;
+    border: 1px dashed var(--outline-variant);
+    background: var(--surface-container);
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--on-band-variant);
+    color: var(--on-surface-variant);
     transition:
-      border-color 120ms linear,
-      color 120ms linear;
+      border-color 120ms ease-out,
+      color 120ms ease-out;
   }
 
   .chip:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--outline);
+    color: var(--primary);
   }
 
   .assistant-row {
@@ -570,13 +571,17 @@
     flex: 1;
   }
 
+  .assistant-row :global(input) {
+    border-style: dashed;
+  }
+
   .boxes {
     display: flex;
     flex-direction: column;
   }
 
   .cell-name {
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .side :global(.panel:nth-child(2)),

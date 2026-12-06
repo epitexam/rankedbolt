@@ -45,7 +45,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -57,7 +57,7 @@
     gap: 0.5rem;
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -65,7 +65,7 @@
   .delta {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.04em;
   }
 

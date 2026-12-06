@@ -3,7 +3,6 @@
   import ChartSplit from "#lib/components/molecules/ChartSplit.svelte";
   import StatStrip from "#lib/components/atoms/StatStrip.svelte";
   import TrendChart from "#lib/components/atoms/TrendChart.svelte";
-  import Meter from "#lib/components/atoms/Meter.svelte";
   import PageHeader from "#lib/components/organisms/PageHeader.svelte";
   import Panel from "#lib/components/organisms/Panel.svelte";
   import { leadingIndicators, scoreAmplification, scoreTrend } from "#lib/mocks/charts.js";
@@ -81,7 +80,17 @@
       </div>
       <div class="amp-bars">
         {#each scoreAmplification.bars as bar (bar.label)}
-          <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
+          <div class="amp-row">
+            <span class="amp-label">{bar.label}</span>
+            <div class="amp-track">
+              <span
+                class="amp-bar"
+                class:hatch={bar.label.includes("BASELINE")}
+                style:width="{bar.value}%"
+              ></span>
+            </div>
+            <span class="amp-value">{bar.value}</span>
+          </div>
         {/each}
       </div>
     </div>
@@ -133,7 +142,7 @@
   .indicator-label {
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -145,7 +154,7 @@
     gap: 0.3rem;
     font-family: var(--font-display);
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 
@@ -178,7 +187,7 @@
     margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -191,7 +200,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 44px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -205,6 +214,50 @@
     flex-direction: column;
     justify-content: center;
     gap: 1.5rem;
+  }
+
+  .amp-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr 48px;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .amp-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+
+  .amp-track {
+    height: 12px;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container);
+  }
+
+  .amp-bar {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+  }
+
+  .amp-bar.hatch {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 1.5px,
+      transparent 1.5px 5px
+    );
+  }
+
+  .amp-value {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: right;
+    color: var(--on-surface);
   }
 
   .note {
@@ -242,7 +295,7 @@
   .card-index {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--on-surface-variant);
   }
@@ -250,7 +303,7 @@
   .card-title {
     font-family: var(--font-mono);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -272,7 +325,7 @@
     border-top: 1px dotted var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--on-surface);
   }

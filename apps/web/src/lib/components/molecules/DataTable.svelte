@@ -44,7 +44,7 @@
     border-bottom: 1px solid var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-align: left;
@@ -57,6 +57,14 @@
     border-bottom: 1px solid var(--outline-variant);
     font-size: 14px;
     color: var(--on-surface);
+  }
+
+  .table-wrap :global(tbody tr) {
+    transition: background-color 120ms ease-out;
+  }
+
+  .table-wrap :global(tbody tr:hover) {
+    background: var(--surface-dim);
   }
 
   .table-wrap :global(tbody tr:last-child td) {

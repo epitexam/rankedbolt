@@ -39,7 +39,7 @@
     vector-effect="non-scaling-stroke"
     points={coords.map(([x, y]) => `${x},${y}`).join(" ")}
   />
-  <rect x={Number(last[0]) - 3} y={Number(last[1]) - 3} width="6" height="6" />
+  <circle cx={Number(last[0])} cy={Number(last[1])} r="3" />
 </svg>
 
 <style>
@@ -55,7 +55,9 @@
     stroke-width: 2;
   }
 
-  rect {
-    fill: currentColor;
+  circle {
+    fill: var(--canvas-base);
+    stroke: currentColor;
+    stroke-width: 2;
   }
 </style>

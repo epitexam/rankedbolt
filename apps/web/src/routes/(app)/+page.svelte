@@ -190,7 +190,7 @@
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -241,7 +241,7 @@
     border-bottom: 1px solid var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     transition: background-color 120ms linear;
@@ -291,7 +291,7 @@
   .insight-aside {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -301,7 +301,7 @@
     margin: 0.25rem 0 0.5rem;
     font-family: var(--font-display);
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -341,7 +341,7 @@
     border-bottom: 1px dotted var(--outline-variant);
     font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--on-surface);
   }
 
@@ -353,9 +353,9 @@
     display: inline-flex;
     padding: 0.45rem 0.9rem;
     border-radius: var(--radius-pill);
-    background: var(--accent-strong);
+    background: var(--surface-container);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.04em;
   }
 
@@ -377,7 +377,7 @@
     margin-top: 0.5rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     color: var(--on-surface-variant);
   }
@@ -414,14 +414,14 @@
   .result-value {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
   }
 
   .result-label {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

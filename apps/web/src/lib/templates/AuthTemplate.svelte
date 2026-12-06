@@ -69,7 +69,7 @@
     font-family: var(--font-display);
     font-size: 36px;
     line-height: 40px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 

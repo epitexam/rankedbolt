@@ -33,7 +33,7 @@
     gap: 0.35rem;
     padding: 0.8rem 0.9rem;
     border: 1px dashed var(--outline-variant);
-    background: var(--surface-low);
+    background: var(--surface-container);
   }
 
   .stage.active {
@@ -44,7 +44,7 @@
   .count {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1;
     color: var(--on-surface);
   }
@@ -52,7 +52,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface-variant);

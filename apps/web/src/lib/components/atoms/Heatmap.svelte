@@ -61,7 +61,7 @@
     gap: 0.35rem;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -102,7 +102,7 @@
     text-align: center;
     font-family: var(--font-mono);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--on-surface-variant);
   }
@@ -115,7 +115,7 @@
     width: 3.2rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--on-surface-variant);
   }
@@ -123,6 +123,11 @@
   .cell {
     flex: 1;
     min-height: 14px;
+    transition: box-shadow 120ms ease-out;
+  }
+
+  .cell:hover {
+    box-shadow: inset 0 0 0 1.5px var(--primary);
   }
 
   .s0 {

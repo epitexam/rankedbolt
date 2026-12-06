@@ -22,7 +22,7 @@
     background: var(--surface-container);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     line-height: 1.6;
     text-transform: uppercase;

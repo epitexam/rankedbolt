@@ -48,7 +48,7 @@
     gap: 0.4rem;
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--on-surface-variant);
@@ -97,7 +97,7 @@
   .label {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--on-surface);
@@ -136,7 +136,7 @@
     flex: none;
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--on-surface);
   }
 
@@ -150,7 +150,7 @@
     background: var(--positive-container);
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--positive);
   }
 
