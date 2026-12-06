@@ -2,14 +2,14 @@
   import type { Snippet } from "svelte";
 
   let {
-    index,
     title,
+    count,
     aside,
     tone = "plain",
     children,
   }: {
-    index?: string;
     title: string;
+    count?: string;
     aside?: Snippet;
     tone?: "plain" | "accent" | "ink";
     children: Snippet;
@@ -18,10 +18,8 @@
 
 <section class="panel {tone}" aria-label={title}>
   <header class="panel-head">
-    <div class="head-left">
-      {#if index}<span class="index">{index}</span>{/if}
-      <h2>{title}</h2>
-    </div>
+    <h2>{title}</h2>
+    {#if count}<span class="count">{count}</span>{/if}
     {#if aside}
       <div class="head-aside">{@render aside()}</div>
     {/if}
@@ -35,91 +33,75 @@
   .panel {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--outline);
+    border-radius: var(--radius-lg);
     background: var(--surface);
+    overflow: hidden;
   }
 
   .panel-head {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0.5rem 0.9rem;
-    border-bottom: 1px solid var(--outline-variant);
-    background: var(--surface-low);
-  }
-
-  .head-left {
-    display: flex;
     align-items: baseline;
     gap: 0.6rem;
-    min-width: 0;
-  }
-
-  .index {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--focus-ink);
+    padding: 1rem 1.1rem 0.5rem;
   }
 
   h2 {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--on-surface);
+  }
+
+  .count {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--primary);
   }
 
   .head-aside {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    margin-left: auto;
   }
 
   .panel-body {
     flex: 1;
-    padding: 1rem;
+    padding: 0.25rem 1.1rem 1rem;
   }
 
   .accent {
-    border-color: var(--primary);
-  }
-
-  .accent .panel-head {
     background: var(--accent);
-    border-bottom-color: var(--primary);
   }
 
-  .accent .index,
-  .accent h2 {
+  .accent .count {
     color: var(--primary);
   }
 
   .ink {
-    border-color: var(--band);
     background: var(--band);
-  }
-
-  .ink .panel-head {
-    background: var(--band);
-    border-bottom-color: var(--on-band-variant);
-  }
-
-  .ink .index {
-    color: var(--accent);
   }
 
   .ink h2 {
     color: var(--on-band);
   }
 
+  .ink .count {
+    color: var(--accent-strong);
+  }
+
   @media (max-width: 767px) {
+    .panel-head {
+      padding: 0.85rem 0.9rem 0.4rem;
+    }
+
     .panel-body {
-      padding: 0.75rem;
+      padding: 0.25rem 0.9rem 0.85rem;
     }
   }
 </style>

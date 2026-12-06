@@ -44,8 +44,10 @@
   .terminal {
     width: min(100%, 680px);
     background: var(--surface);
-    border: 1px solid var(--outline);
-    box-shadow: 0 2px 0 var(--band);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgb(29 35 28 / 10%);
   }
 
   .terminal-body {

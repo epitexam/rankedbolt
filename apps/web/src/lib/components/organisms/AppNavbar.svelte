@@ -32,7 +32,7 @@
 
 <header class="navbar" class:menu-open={menuOpen}>
   <div class="row-inner top-row">
-    <a class="brand" href="/">RANKED-BOLT <span>/ ANALYTIQUE</span></a>
+    <a class="brand" href="/">RANKED-BOLT</a>
 
     <div class="search">
       <Input id="nav-search" icon="search" placeholder="RECHERCHER..." compact bind:value={query} />
@@ -72,8 +72,8 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    background: var(--band);
-    border-bottom: 2px solid var(--accent);
+    background: var(--surface);
+    border-bottom: 1px solid var(--outline-variant);
   }
 
   .row-inner {
@@ -87,86 +87,48 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 56px;
-    padding-block: 0.5rem;
+    min-height: 60px;
+    padding-block: 0.6rem;
   }
 
   .brand {
     flex: none;
     font-family: var(--font-display);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--on-band);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--primary);
     text-decoration: none;
     white-space: nowrap;
-  }
-
-  .brand span {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--on-band-variant);
   }
 
   .search {
     flex: 1 1 auto;
     min-width: 0;
-    max-width: 600px;
+    max-width: 560px;
   }
 
   .primary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
     flex: none;
     flex-wrap: wrap;
     justify-content: flex-end;
-    --on-surface: var(--on-band);
-    --on-surface-variant: var(--on-band-variant);
-  }
-
-  .primary :global(.nav-link.solid) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--primary);
-  }
-
-  .primary :global(.nav-link.soft) {
-    background: transparent;
-    border: 1px solid var(--on-band-variant);
-    color: var(--on-band);
-  }
-
-  .primary :global(.nav-link.soft:hover) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--primary);
-  }
-
-  .primary :global(.button.secondary) {
-    background: transparent;
-    border: 1px solid var(--on-band-variant);
-    color: var(--on-band);
-  }
-
-  .primary :global(.button.secondary:hover) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--primary);
   }
 
   .menu-toggle {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     flex: none;
-    border: 1px solid var(--on-band-variant);
-    background: transparent;
-    color: var(--on-band);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-sm);
+    background: var(--surface-low);
+    color: var(--primary);
   }
 
   @media (max-width: 1279px) {
@@ -179,7 +141,7 @@
     }
 
     .primary {
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
   }
 
@@ -200,18 +162,20 @@
     .primary {
       display: none;
       position: absolute;
-      top: calc(100% - 0.25rem);
+      top: calc(100% + 0.35rem);
       left: auto;
       right: var(--gutter);
       flex-direction: column;
       align-items: stretch;
-      gap: 0.35rem;
-      min-width: 280px;
+      gap: 0.4rem;
+      min-width: 260px;
       max-width: calc(100% - 2 * var(--gutter));
       padding: 0.75rem;
       margin: 0;
-      background: var(--band);
-      border: 1px solid var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgb(29 35 28 / 12%);
       z-index: 20;
     }
 

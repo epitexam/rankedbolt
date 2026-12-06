@@ -55,12 +55,12 @@
     width: 100%;
     height: 42px;
     padding: 0 0.75rem;
-    border: 1px solid var(--outline);
+    border: 1px solid var(--outline-variant);
     background: var(--field);
     color: var(--on-surface);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 13px;
-    border-radius: 0;
+    border-radius: var(--radius-md);
   }
 
   input.has-icon {
@@ -73,8 +73,8 @@
 
   input:focus {
     outline: none;
-    border: 1px solid var(--primary);
-    box-shadow: inset 0 -2px 0 var(--accent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   :global(.field-icon) {

@@ -16,6 +16,7 @@
     width: 32px;
     height: 32px;
     border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--focus-ink);
   }

@@ -42,6 +42,7 @@
     display: grid;
     place-items: center;
     border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
     background: var(--field);
     color: var(--on-primary);
   }

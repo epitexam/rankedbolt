@@ -16,39 +16,35 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.5rem;
-    border: 1px solid var(--outline);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-pill);
     background: var(--surface-container);
-    font-family: var(--font-mono);
-    font-size: 9px;
+    font-family: var(--font-body);
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     line-height: 1.6;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--on-surface);
+    color: var(--on-surface-variant);
   }
 
   .normal {
-    border-color: var(--positive);
     background: var(--positive-container);
     color: var(--positive);
   }
 
   .caution {
-    border-color: var(--caution);
     background: var(--caution-container);
     color: var(--caution);
   }
 
   .high {
-    border-color: var(--error);
     background: var(--error-container);
     color: var(--error-ink);
   }
 
   .ink {
-    border-color: var(--band);
     background: var(--band);
     color: var(--on-band);
   }

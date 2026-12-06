@@ -1,0 +1,80 @@
+<script lang="ts">
+  import type { Snippet } from "svelte";
+
+  let {
+    title,
+    detail,
+    href,
+    trailing,
+  }: {
+    title: string;
+    detail?: string;
+    href?: string;
+    trailing?: Snippet;
+  } = $props();
+</script>
+
+{#if href}
+  <a class="row" {href}>
+    <span class="text">
+      <span class="title">{title}</span>
+      {#if detail}<span class="detail">{detail}</span>{/if}
+    </span>
+    {#if trailing}{@render trailing()}{/if}
+  </a>
+{:else}
+  <div class="row">
+    <span class="text">
+      <span class="title">{title}</span>
+      {#if detail}<span class="detail">{detail}</span>{/if}
+    </span>
+    {#if trailing}{@render trailing()}{/if}
+  </div>
+{/if}
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--outline-variant);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  a.row:hover .title {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .title {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface);
+  }
+
+  .detail {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+</style>
