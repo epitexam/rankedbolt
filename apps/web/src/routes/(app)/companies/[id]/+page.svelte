@@ -554,7 +554,12 @@
 
   @media (max-width: 1279px) {
     .sheet {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .center {
+      grid-column: 1 / -1;
+      order: -1;
     }
 
     .profile {
@@ -588,6 +593,29 @@
     .rationale-box,
     .rationale-warning {
       margin: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sheet {
+      grid-template-columns: 1fr;
+    }
+
+    .center {
+      grid-column: auto;
+      order: 0;
+    }
+
+    .profile {
+      grid-template-columns: 1fr;
+    }
+
+    .drivers {
+      grid-template-columns: 1fr;
+    }
+
+    .boxes {
+      grid-template-columns: 1fr;
     }
   }
 </style>

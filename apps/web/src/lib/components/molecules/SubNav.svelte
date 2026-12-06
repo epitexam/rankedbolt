@@ -66,4 +66,17 @@
     background: var(--primary);
     color: var(--on-primary);
   }
+
+  @media (max-width: 767px) {
+    .subnav {
+      flex-wrap: nowrap;
+      padding-bottom: 0.35rem;
+      overflow-x: auto;
+    }
+
+    .subnav-link {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
 </style>

@@ -443,11 +443,15 @@
 
   @media (max-width: 1279px) {
     .columns {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .bottom {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom :global(.panel:nth-child(2)) {
+      grid-column: 1 / -1;
     }
   }
 
@@ -457,8 +461,13 @@
       line-height: 28px;
     }
 
-    .columns {
+    .columns,
+    .bottom {
       grid-template-columns: 1fr;
+    }
+
+    .bottom :global(.panel:nth-child(2)) {
+      grid-column: auto;
     }
   }
 </style>

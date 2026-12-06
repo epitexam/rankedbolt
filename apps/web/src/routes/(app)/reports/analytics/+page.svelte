@@ -363,6 +363,10 @@
 
 
   @media (max-width: 1023px) {
+    .bench-grid {
+      grid-template-columns: 1fr;
+    }
+
     .bench-grid,
     .bench-meta {
       border-left: 0;

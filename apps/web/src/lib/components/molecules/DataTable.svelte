@@ -72,4 +72,10 @@
   .table-wrap :global(td:last-child) {
     padding-right: 0;
   }
+
+  @media (max-width: 767px) {
+    table {
+      min-width: 540px;
+    }
+  }
 </style>
