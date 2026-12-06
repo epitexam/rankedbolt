@@ -468,7 +468,7 @@
     animation-delay: 120ms;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1279px) {
     .sheet {
       grid-template-columns: 1fr;
     }

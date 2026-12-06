@@ -16,7 +16,7 @@
 />
 
 <div class="layout">
-  <Panel title="TIMELINE — LAST 90 DAYS" index="01">
+  <Panel title="TIMELINE — LAST 90 DAYS" index="01" scroll="620px">
     <div class="timeline">
       {#each companyHistory as entry (entry.date + entry.title)}
         <ListRow title={entry.title} detail="{entry.date} — {entry.detail}" />

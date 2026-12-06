@@ -76,7 +76,7 @@
     </ul>
   </Panel>
 
-  <Panel title="PENDING MODERATION" index="02" count={readyCount}>
+  <Panel title="PENDING MODERATION" index="02" count={readyCount} scroll="300px">
     <ul class="rows">
       {#each pendingModeration as item (item.slug)}
         <li>
@@ -90,7 +90,7 @@
     </ul>
   </Panel>
 
-  <Panel title="LOW-RATED COMPANIES" index="03" count={lowRatedCount}>
+  <Panel title="LOW-RATED COMPANIES" index="03" count={lowRatedCount} scroll="300px">
     <ul class="rows">
       {#each lowRatedCompanies as item (item.slug)}
         <li>
@@ -432,7 +432,7 @@
     animation-delay: 150ms;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1279px) {
     .columns {
       grid-template-columns: repeat(2, 1fr);
     }

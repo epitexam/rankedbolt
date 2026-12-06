@@ -13,7 +13,7 @@
 
 <h1 class="title">Company List</h1>
 
-<Panel title="ALL COMPANIES" index="01" count={count}>
+<Panel title="ALL COMPANIES" index="01" count={count} scroll="560px">
   <ul class="rows">
     {#each companies as item (item.slug)}
       <li>

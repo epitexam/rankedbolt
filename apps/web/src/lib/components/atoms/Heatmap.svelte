@@ -122,7 +122,7 @@
 
   .cell {
     flex: 1;
-    aspect-ratio: 1;
+    min-height: 14px;
   }
 
   .s0 {

@@ -17,7 +17,7 @@
 />
 
 <div class="layout">
-  <Panel title="ANALYST NOTES" index="01" tone="sage">
+  <Panel title="ANALYST NOTES" index="01" tone="sage" scroll="480px">
     <div class="notes">
       {#each analystNotes as note (note.date + note.title)}
         <ListRow title="{note.title} — {note.author}" detail="{note.date} — {note.detail}" />
@@ -25,7 +25,7 @@
     </div>
   </Panel>
 
-  <Panel title="ACTIVE REQUESTS" index="02">
+  <Panel title="ACTIVE REQUESTS" index="02" scroll="480px">
     <div class="orders">
       {#each activeRequests as order (order.title)}
         <ListRow title={order.title} detail={order.detail}>

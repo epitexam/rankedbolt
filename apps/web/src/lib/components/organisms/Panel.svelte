@@ -7,6 +7,7 @@
     count,
     aside,
     tone = "paper",
+    scroll,
     children,
   }: {
     title: string;
@@ -14,6 +15,7 @@
     count?: string;
     aside?: Snippet;
     tone?: "paper" | "ink" | "sage";
+    scroll?: string;
     children: Snippet;
   } = $props();
 </script>
@@ -27,7 +29,11 @@
       <div class="head-aside">{@render aside()}</div>
     {/if}
   </header>
-  <div class="panel-body">
+  <div
+    class="panel-body"
+    class:scrollable={scroll !== undefined}
+    style={scroll ? `max-height: ${scroll}` : undefined}
+  >
     {@render children()}
   </div>
 </section>
@@ -65,6 +71,7 @@
 
   .panel-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     padding: 1.05rem 1.1rem 0.6rem;
@@ -101,6 +108,10 @@
     flex: 1;
     min-height: 0;
     padding: 0.65rem 1.1rem 1.2rem;
+  }
+
+  .panel-body.scrollable {
+    overflow-y: auto;
   }
 
   .ink {
