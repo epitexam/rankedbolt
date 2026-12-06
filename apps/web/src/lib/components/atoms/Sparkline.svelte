@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { area as d3Area, curveMonotoneX, line as d3Line } from "d3-shape";
+
   let {
     points,
     height = 56,
@@ -26,18 +28,19 @@
   });
 
   const linePath = $derived(
-    coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" "),
+    d3Line<{ x: number; y: number }>()
+      .x((c) => c.x)
+      .y((c) => c.y)
+      .curve(curveMonotoneX)(coords) ?? "",
   );
 
-  const areaPath = $derived.by(() => {
-    if (coords.length === 0) return "";
-    const baseline = pad + plotHeight;
-    const first = coords[0];
-    const last = coords[coords.length - 1];
-    return `M${first.x.toFixed(1)} ${baseline} ${coords
-      .map((c) => `L${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-      .join(" ")} L${last.x.toFixed(1)} ${baseline} Z`;
-  });
+  const areaPath = $derived(
+    d3Area<{ x: number; y: number }>()
+      .x((c) => c.x)
+      .y1((c) => c.y)
+      .y0(pad + plotHeight)
+      .curve(curveMonotoneX)(coords) ?? "",
+  );
 
   const last = $derived(coords[coords.length - 1]);
 
@@ -93,13 +96,13 @@
   }
 
   .area {
-    fill: rgb(220 228 192 / 12%);
+    fill: rgb(220 228 192 / 18%);
   }
 
   .line {
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 2.5;
   }
 
   .node {

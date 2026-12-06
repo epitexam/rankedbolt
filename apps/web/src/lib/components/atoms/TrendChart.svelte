@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { area as d3Area, curveMonotoneX, line as d3Line } from "d3-shape";
+
   let {
     points,
     labels,
@@ -29,18 +31,19 @@
   });
 
   const linePath = $derived(
-    coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" "),
+    d3Line<{ x: number; y: number }>()
+      .x((c) => c.x)
+      .y((c) => c.y)
+      .curve(curveMonotoneX)(coords) ?? "",
   );
 
-  const areaPath = $derived.by(() => {
-    if (coords.length === 0) return "";
-    const baseline = padTop + plotHeight;
-    const first = coords[0];
-    const last = coords[coords.length - 1];
-    return `M${first.x.toFixed(1)} ${baseline} ${coords
-      .map((c) => `L${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-      .join(" ")} L${last.x.toFixed(1)} ${baseline} Z`;
-  });
+  const areaPath = $derived(
+    d3Area<{ x: number; y: number }>()
+      .x((c) => c.x)
+      .y1((c) => c.y)
+      .y0(padTop + plotHeight)
+      .curve(curveMonotoneX)(coords) ?? "",
+  );
 
   const last = $derived(coords[coords.length - 1]);
   const gridLevels = $derived([0.25, 0.5, 0.75]);
@@ -131,13 +134,13 @@
   }
 
   .area {
-    fill: rgb(220 228 192 / 45%);
+    fill: rgb(220 228 192 / 60%);
   }
 
   .line {
     fill: none;
     stroke: var(--primary);
-    stroke-width: 2;
+    stroke-width: 2.5;
   }
 
   .node {
