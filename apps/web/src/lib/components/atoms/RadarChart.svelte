@@ -76,7 +76,7 @@
   }
 
   svg {
-    width: min(100%, 340px);
+    width: min(100%, 420px);
   }
 
   .ring {

@@ -60,16 +60,22 @@
 
 <div class="layout">
   <Panel title="DEMOGRAPHIC BENCHMARK" index="01">
-    <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
-    <p class="bench-title">{demographicBenchmark.chartTitle}</p>
-    <RadarChart axes={demographicBenchmark.axes} />
-    <div class="legend">
-      {#each demographicBenchmark.legend as item (item.label)}
-        <span class="legend-item">
-          <span class="swatch {item.series}"></span>
-          {item.label}
-        </span>
-      {/each}
+    <div class="bench-grid">
+      <div class="bench-plot">
+        <RadarChart axes={demographicBenchmark.axes} />
+      </div>
+      <div class="bench-meta">
+        <p class="bench-title">{demographicBenchmark.chartTitle}</p>
+        <p class="bench-subtitle">{demographicBenchmark.subtitle}</p>
+        <div class="legend">
+          {#each demographicBenchmark.legend as item (item.label)}
+            <span class="legend-item">
+              <span class="swatch {item.series}"></span>
+              {item.label}
+            </span>
+          {/each}
+        </div>
+      </div>
     </div>
   </Panel>
 
@@ -103,15 +109,19 @@
   </Panel>
 
   <Panel title="RISK AMPLIFICATION" index="05">
-    <p class="mini-subtitle">{riskAmplification.subtitle}</p>
-    <p class="amp-value">
-      {riskAmplification.value}
-      <Icon name="arrow-up" size={20} />
-    </p>
-    <div class="amp-bars">
-      {#each riskAmplification.bars as bar (bar.label)}
-        <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
-      {/each}
+    <div class="amp-grid">
+      <div class="amp-head">
+        <p class="mini-subtitle">{riskAmplification.subtitle}</p>
+        <p class="amp-value">
+          {riskAmplification.value}
+          <Icon name="arrow-up" size={20} />
+        </p>
+      </div>
+      <div class="amp-bars">
+        {#each riskAmplification.bars as bar (bar.label)}
+          <Meter label={bar.label} value={bar.value} caption="{bar.value}% OF 100%" tone={bar.tone} />
+        {/each}
+      </div>
     </div>
     <p class="note">{riskAmplification.note}</p>
   </Panel>
@@ -209,8 +219,30 @@
     min-width: 0;
   }
 
+  .bench-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 460px) 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .bench-plot {
+    display: flex;
+    justify-content: center;
+  }
+
+  .bench-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 1px dotted var(--outline);
+    padding-left: 2rem;
+    align-self: stretch;
+    justify-content: center;
+  }
+
   .bench-subtitle {
-    margin: 0 0 0.35rem;
+    margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
@@ -220,20 +252,20 @@
   }
 
   .bench-title {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--on-surface);
   }
 
   .legend {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
     margin-top: 0.75rem;
   }
 
@@ -252,7 +284,6 @@
   .swatch {
     width: 10px;
     height: 10px;
-    border-radius: 2px;
   }
 
   .swatch.patient {
@@ -283,13 +314,30 @@
     color: var(--on-surface-variant);
   }
 
+  .amp-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .amp-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-right: 1px dotted var(--outline);
+    padding-right: 2rem;
+    align-self: stretch;
+    justify-content: center;
+  }
+
   .amp-value {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    margin: 0.35rem 0 0.9rem;
+    margin: 0;
     font-family: var(--font-display);
-    font-size: 34px;
+    font-size: 44px;
     font-weight: 700;
     line-height: 1;
     color: var(--on-surface);
@@ -302,16 +350,15 @@
   .amp-bars {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    justify-content: space-evenly;
-    gap: 1.1rem;
+    justify-content: center;
+    gap: 1.5rem;
   }
 
   .indicators {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
     flex: 1;
-    justify-content: space-evenly;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -319,15 +366,12 @@
 
   .indicators li {
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px dotted var(--outline);
-  }
-
-  .indicators li:last-child {
-    border-bottom: 0;
+    gap: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px dotted var(--outline);
+    background: var(--surface-container);
   }
 
   .indicator-label {
@@ -344,9 +388,31 @@
     align-items: center;
     gap: 0.3rem;
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1;
+  }
+
+
+  @media (max-width: 1023px) {
+    .bench-grid,
+    .amp-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bench-meta {
+      border-left: 0;
+      border-top: 1px dotted var(--outline);
+      padding-left: 0;
+      padding-top: 1.25rem;
+    }
+
+    .amp-head {
+      border-right: 0;
+      border-bottom: 1px dotted var(--outline);
+      padding-right: 0;
+      padding-bottom: 1.25rem;
+    }
   }
 
   .indicator-value.up {

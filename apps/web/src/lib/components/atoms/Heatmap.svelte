@@ -65,7 +65,6 @@
   .swatch {
     width: 12px;
     height: 12px;
-    border-radius: 2px;
   }
 
   .heatmap {
@@ -73,6 +72,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
+    max-width: 720px;
     gap: 4px;
   }
 
@@ -99,7 +99,6 @@
   .cell {
     flex: 1;
     aspect-ratio: 1;
-    border-radius: 2px;
   }
 
   .s0 {
