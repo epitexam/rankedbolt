@@ -17,7 +17,7 @@
     <span class="label">{label}</span>
     {#if caption}<span class="caption">{caption}</span>{/if}
   </div>
-  <div class="track" role="img" aria-label="{label} : {value}% sur 100%">
+  <div class="track" role="img" aria-label="{label}: {value}% of 100%">
     <div class="fill {tone}" style="width: {Math.min(100, Math.max(0, value))}%"></div>
   </div>
 </div>

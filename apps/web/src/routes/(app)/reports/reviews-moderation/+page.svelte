@@ -7,13 +7,13 @@
 </script>
 
 <svelte:head>
-  <title>RANKEDBOLT — Notes & Orders</title>
+  <title>RANKEDBOLT — Reviews & Moderation</title>
 </svelte:head>
 
 <PageHeader
-  eyebrow="[REPORT // ANNA K.]"
-  title="Notes & Orders"
-  description="Clinical notes from the care team and currently active orders."
+  eyebrow="[COMPANY // NOVA SYSTEMS]"
+  title="Reviews & Moderation"
+  description="Analyst notes from the moderation team and currently active requests."
 />
 
 <div class="layout">
