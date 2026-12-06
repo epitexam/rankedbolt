@@ -121,7 +121,7 @@
     padding: 0.2rem 0.45rem;
     background: var(--primary);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.1em;
     color: var(--on-primary);
@@ -162,7 +162,7 @@
   h2 {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;

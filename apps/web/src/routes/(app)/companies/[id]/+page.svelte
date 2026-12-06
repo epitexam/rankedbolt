@@ -290,7 +290,7 @@
 
   .stat span {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
@@ -325,7 +325,7 @@
 
   .fact dt {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -357,7 +357,7 @@
 
   .confidence-head span {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
@@ -399,7 +399,7 @@
 
   .spark-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
@@ -420,7 +420,7 @@
   .ov-foot {
     margin: 0.8rem 0 0;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--on-band-variant);
@@ -451,7 +451,7 @@
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: var(--text-muted);
+    color: var(--on-surface-variant);
   }
 
   .step-body p {
@@ -466,10 +466,10 @@
 
   .step-meta {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: var(--text-muted);
+    color: var(--on-surface-variant);
   }
 
   .steps-foot {
@@ -477,11 +477,11 @@
     padding-top: 0.85rem;
     border-top: 1px dashed var(--outline-variant);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     line-height: 1.6;
-    color: var(--text-muted);
+    color: var(--on-surface-variant);
   }
 
   .meters {
@@ -531,8 +531,7 @@
   .note {
     max-width: 68ch;
     margin: 0.75rem 0 0;
-    font-size: 13px;
-    font-style: italic;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface-variant);
   }
@@ -600,7 +599,7 @@
     padding: 0.9rem 1rem;
     border: 1px solid var(--outline-variant);
     border-radius: var(--radius-sm);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface);
   }
@@ -611,7 +610,7 @@
     padding: 0.9rem 1rem;
     border-radius: var(--radius-sm);
     background: var(--caution-container);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--caution);
   }
@@ -628,7 +627,7 @@
   .finding {
     max-width: 68ch;
     margin: 0 0 1.1rem;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface);
   }

@@ -65,6 +65,6 @@
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--on-surface-variant);
   }
 </style>

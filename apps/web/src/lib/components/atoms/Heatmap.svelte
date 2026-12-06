@@ -101,7 +101,7 @@
     flex: 1;
     text-align: center;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--on-surface-variant);
