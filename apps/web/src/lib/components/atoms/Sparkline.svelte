@@ -7,57 +7,108 @@
     height?: number;
   } = $props();
 
-  const width = 240;
-  const pad = 4;
+  let plot = $state<HTMLElement | null>(null);
+  let width = $state(0);
+
+  const pad = 5;
+
+  const yMax = $derived(Math.max(...points) * 1.1 || 1);
+  const plotHeight = $derived(height - pad * 2);
 
   const coords = $derived.by(() => {
-    const min = Math.min(...points);
-    const max = Math.max(...points);
-    const range = max - min || 1;
+    if (width === 0) return [];
     const step = points.length > 1 ? (width - pad * 2) / (points.length - 1) : 0;
-    return points.map(
-      (value, i) =>
-        [
-          (pad + i * step).toFixed(1),
-          (height - pad - ((value - min) / range) * (height - pad * 2)).toFixed(1),
-        ] as const,
-    );
+    return points.map((value, i) => ({
+      x: pad + i * step,
+      y: pad + (1 - value / yMax) * plotHeight,
+      value,
+    }));
+  });
+
+  const linePath = $derived(
+    coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" "),
+  );
+
+  const areaPath = $derived.by(() => {
+    if (coords.length === 0) return "";
+    const baseline = pad + plotHeight;
+    const first = coords[0];
+    const last = coords[coords.length - 1];
+    return `M${first.x.toFixed(1)} ${baseline} ${coords
+      .map((c) => `L${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
+      .join(" ")} L${last.x.toFixed(1)} ${baseline} Z`;
   });
 
   const last = $derived(coords[coords.length - 1]);
+
+  function measure() {
+    if (!plot) return;
+
+    width = plot.clientWidth;
+  }
+
+  $effect(() => {
+    if (!plot) return;
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(plot);
+    measure();
+
+    return () => observer.disconnect();
+  });
 </script>
 
-<svg
-  class="spark"
-  viewBox="0 0 {width} {height}"
-  style:height="{height}px"
-  preserveAspectRatio="none"
-  role="img"
-  aria-label="Score trend"
->
-  <polyline
-    vector-effect="non-scaling-stroke"
-    points={coords.map(([x, y]) => `${x},${y}`).join(" ")}
-  />
-  <circle cx={Number(last[0])} cy={Number(last[1])} r="3" />
-</svg>
+<div class="spark" bind:this={plot} style:height="{height}px">
+  {#if width > 0}
+    <svg viewBox="0 0 {width} {height}" width={width} height={height} role="img" aria-label="Score trend">
+      <line class="grid" x1={0} x2={width} y1={pad + plotHeight * 0.5} y2={pad + plotHeight * 0.5} />
+      <path class="area" d={areaPath} />
+      <path class="line" d={linePath} />
+      {#each coords as c, i (i)}
+        {#if i < coords.length - 1}
+          <circle class="node" cx={c.x} cy={c.y} r="2.5" />
+        {/if}
+      {/each}
+      {#if last}
+        <circle class="node end" cx={last.x} cy={last.y} r="3.5" />
+      {/if}
+    </svg>
+  {/if}
+</div>
 
 <style>
   .spark {
-    display: block;
-    width: 100%;
-    color: currentColor;
+    position: relative;
+    min-height: 0;
   }
 
-  polyline {
+  svg {
+    display: block;
+  }
+
+  .grid {
+    stroke: rgb(248 248 244 / 18%);
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+  }
+
+  .area {
+    fill: rgb(220 228 192 / 12%);
+  }
+
+  .line {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
   }
 
-  circle {
-    fill: var(--canvas-base);
+  .node {
+    fill: var(--band);
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.5;
+  }
+
+  .node.end {
+    fill: currentColor;
   }
 </style>
