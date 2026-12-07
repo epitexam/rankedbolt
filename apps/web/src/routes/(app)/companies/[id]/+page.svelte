@@ -118,7 +118,7 @@
       </div>
     </Panel>
 
-    <Panel title="RECOMMENDED NEXT STEPS" index="02" count="3 PENDING">
+    <Panel title="RECOMMENDED NEXT STEPS" index="02" count="{nextSteps.length} PENDING">
       <ol class="steps">
         {#each nextSteps as step (step.id)}
           <li class="step">
@@ -487,8 +487,6 @@
   .meters {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    justify-content: space-evenly;
     gap: 1.1rem;
   }
 
@@ -548,8 +546,6 @@
   .drivers {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    justify-content: space-evenly;
     gap: 0.85rem;
     margin: 0 0 1.15rem;
     padding: 0;
