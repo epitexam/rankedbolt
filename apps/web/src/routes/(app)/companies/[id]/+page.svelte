@@ -381,6 +381,8 @@
     display: block;
     height: 100%;
     background: var(--accent);
+    transform-origin: left;
+    animation: bar-in 400ms cubic-bezier(0.2, 0, 0, 1) 150ms both;
   }
 
   .spark-block {
@@ -587,6 +589,30 @@
     display: block;
     height: 100%;
     background: var(--primary);
+    transform-origin: left;
+    animation: bar-in 350ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .drivers li:nth-child(2) .driver-bar span {
+    animation-delay: 60ms;
+  }
+
+  .drivers li:nth-child(3) .driver-bar span {
+    animation-delay: 120ms;
+  }
+
+  .drivers li:nth-child(4) .driver-bar span {
+    animation-delay: 180ms;
+  }
+
+  @keyframes bar-in {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
   }
 
   .rationale-box {

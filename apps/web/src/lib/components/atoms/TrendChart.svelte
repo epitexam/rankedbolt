@@ -88,10 +88,10 @@
         {/each}
         <path class="area" d={areaPath} />
         <line class="baseline" x1={0} x2={width} y1={baselineY} y2={baselineY} />
-        <path class="line" d={linePath} />
+        <path class="line" d={linePath} pathLength={1} />
         {#each coords as c, i (i)}
           {#if i < coords.length - 1}
-            <circle class="node" cx={c.x} cy={c.y} r="3" />
+            <circle class="node" cx={c.x} cy={c.y} r="3" style:--i={i} />
           {/if}
         {/each}
         {#if last}
@@ -149,22 +149,62 @@
 
   .area {
     fill: rgb(220 228 192 / 35%);
+    animation: fade-in 400ms ease-out 250ms both;
   }
 
   .line {
     fill: none;
     stroke: var(--primary);
     stroke-width: 2.5;
+    stroke-dasharray: 1;
+    animation: draw-line 500ms ease-out 150ms both;
   }
 
   .node {
     fill: var(--surface-container);
     stroke: var(--primary);
     stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-in 200ms ease-out both;
+    animation-delay: calc(min(var(--i), 12) * 40ms + 150ms);
   }
 
   .node.end {
     fill: var(--primary);
+    animation: node-in 200ms cubic-bezier(0.2, 0, 0, 1) 550ms both;
+  }
+
+  @keyframes draw-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes node-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   .readout {
@@ -177,6 +217,19 @@
     line-height: 1;
     transform: translateX(-50%);
     color: var(--on-primary);
+    animation: readout-in 200ms cubic-bezier(0.2, 0, 0, 1) 600ms both;
+  }
+
+  @keyframes readout-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   }
 
   .axis {

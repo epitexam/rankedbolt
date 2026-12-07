@@ -27,7 +27,7 @@
     <span class="swatch {tone}"></span>
     <div class="track" role="img" aria-label="{label}: {value}% of 100%">
       {#each segments as i (i)}
-        <span class="segment" class:filled={i < filled}></span>
+        <span class="segment" class:filled={i < filled} style:--i={i}></span>
       {/each}
     </div>
   </div>
@@ -98,6 +98,20 @@
     flex: 1;
     background: rgb(192 200 176 / 40%);
     transition: background-color 120ms ease-out;
+    animation: segment-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--i) * 14ms);
+  }
+
+  @keyframes segment-in {
+    from {
+      opacity: 0;
+      transform: scaleY(0.3);
+    }
+
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
   }
 
   .segment.filled {

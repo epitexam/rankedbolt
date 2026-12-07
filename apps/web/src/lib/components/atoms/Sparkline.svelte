@@ -67,7 +67,7 @@
       <line class="grid" x1={0} x2={width} y1={pad + plotHeight * 0.5} y2={pad + plotHeight * 0.5} />
       <path class="area" d={areaPath} />
       <line class="baseline" x1={0} x2={width} y1={pad + plotHeight} y2={pad + plotHeight} />
-      <path class="line" d={linePath} />
+      <path class="line" d={linePath} pathLength={1} />
       {#each coords as c, i (i)}
         {#if i < coords.length - 1}
           <circle class="node" cx={c.x} cy={c.y} r="2.5" />
@@ -103,12 +103,35 @@
 
   .area {
     fill: rgb(220 228 192 / 18%);
+    animation: spark-fade 400ms ease-out 200ms both;
   }
 
   .line {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
+    stroke-dasharray: 1;
+    animation: spark-draw 500ms ease-out 100ms both;
+  }
+
+  @keyframes spark-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spark-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   .node {
