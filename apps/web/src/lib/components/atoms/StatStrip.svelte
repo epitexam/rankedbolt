@@ -9,8 +9,8 @@
 </script>
 
 <div class="strip {variant}">
-  {#each stats as stat (stat.label)}
-    <div class="stat">
+  {#each stats as stat, i (stat.label)}
+    <div class="stat" style:--i={i}>
       <span class="label">{stat.label}</span>
       <span class="value">
         {stat.value}
@@ -36,6 +36,20 @@
     gap: 0.45rem;
     padding: 0.85rem 1rem;
     border-right: 1px dashed var(--outline-variant);
+    animation: stat-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(min(var(--i), 6) * 60ms);
+  }
+
+  @keyframes stat-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .stat:last-child {

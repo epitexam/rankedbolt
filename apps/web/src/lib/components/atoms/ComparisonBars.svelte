@@ -15,8 +15,8 @@
     <span class="legend-item"><span class="swatch company"></span> COMPANY</span>
     <span class="legend-item"><span class="swatch sector"></span> SECTOR AVERAGE</span>
   </div>
-  {#each items as item (item.label)}
-    <div class="row">
+  {#each items as item, i (item.label)}
+    <div class="row" style:--i={i}>
       <span class="label">{item.label}</span>
       <div class="bars">
         <div class="track">
@@ -36,6 +36,39 @@
 </div>
 
 <style>
+  .row {
+    animation: row-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(min(var(--i), 6) * 70ms);
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .bar {
+    transform-origin: left;
+    animation: bar-grow 350ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(min(var(--i), 6) * 70ms + 120ms);
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   .legend {
     display: flex;
     gap: 1.25rem;
