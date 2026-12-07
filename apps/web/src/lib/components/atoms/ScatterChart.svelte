@@ -37,6 +37,44 @@
     gap: 0.4rem;
   }
 
+  .plot :global(circle) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: point-in 200ms ease-out both;
+  }
+
+  .plot :global(circle:nth-of-type(2)) {
+    animation-delay: 40ms;
+  }
+
+  .plot :global(circle:nth-of-type(3)) {
+    animation-delay: 80ms;
+  }
+
+  .plot :global(circle:nth-of-type(4)) {
+    animation-delay: 120ms;
+  }
+
+  .plot :global(circle:nth-of-type(5)) {
+    animation-delay: 160ms;
+  }
+
+  .plot :global(circle:nth-of-type(n + 6)) {
+    animation-delay: 200ms;
+  }
+
+  @keyframes point-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
   .plot {
     flex: 1;
     min-height: 320px;
@@ -50,6 +88,6 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--on-surface-variant);
   }
 </style>

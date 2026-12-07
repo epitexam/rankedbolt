@@ -84,6 +84,7 @@
 
 <style>
   .panel {
+    position: relative;
     display: flex;
     flex-direction: column;
     border: 1px dashed var(--outline-variant);
@@ -93,12 +94,37 @@
     animation: panel-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
+  .panel::before,
+  .panel::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+  }
+
+  .panel::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--outline);
+    border-left: 2px solid var(--outline);
+  }
+
+  .panel::after {
+    right: 0;
+    bottom: 0;
+    border-right: 2px solid var(--outline);
+    border-bottom: 2px solid var(--outline);
+  }
+
   .index {
+    padding: 0.2rem 0.45rem;
+    background: var(--primary);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.1em;
-    color: var(--on-surface-variant);
+    color: var(--on-primary);
   }
 
   @keyframes panel-in {
@@ -114,6 +140,7 @@
   }
 
   .panel-head {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -122,10 +149,20 @@
     border-bottom: 1px solid var(--outline);
   }
 
+  .panel-head::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 1.1rem;
+    width: 72px;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--outline) 0 1px, transparent 1px 7px);
+  }
+
   h2 {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -204,7 +241,13 @@
   }
 
   .ink .index {
-    color: var(--on-band-variant);
+    background: var(--accent);
+    color: var(--on-surface);
+  }
+
+  .ink::before,
+  .ink::after {
+    border-color: var(--accent);
   }
 
   .ink :global(.button.secondary) {

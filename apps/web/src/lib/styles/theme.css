@@ -41,7 +41,7 @@
 
   --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
-  --font-mono: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", "Inter", monospace;
 
   --gutter: 1.25rem;
   --gutter-desktop: 2rem;
@@ -59,9 +59,18 @@
 body {
   margin: 0;
   background-color: var(--canvas-base);
+  background-image:
+    linear-gradient(to right, rgb(36 52 20 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 52 20 / 4%) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--on-surface);
   font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-surface);
 }
 
 button,

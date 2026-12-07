@@ -45,6 +45,10 @@
       color 120ms linear;
   }
 
+  .button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   .primary {
     border: 1px solid var(--primary);
     background: var(--primary);

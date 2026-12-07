@@ -108,7 +108,7 @@
   .note {
     max-width: 68ch;
     margin: 0.9rem 0 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface-variant);
   }
@@ -126,7 +126,7 @@
   .note {
     max-width: 68ch;
     margin: 0.9rem 0 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface-variant);
   }

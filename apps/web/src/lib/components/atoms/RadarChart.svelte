@@ -45,15 +45,15 @@
 
 <div class="radar">
   <svg viewBox="0 0 {size} {size}" role="img" aria-label="Radar chart">
-    {#each rings as ratio (ratio)}
-      <polygon class="ring" points={ringPoints(ratio)} />
+    {#each rings as ratio, ri (ratio)}
+      <polygon class="ring" points={ringPoints(ratio)} style:--i={ri} />
     {/each}
     {#each axes as axis, index (axis.label)}
       {@const [x, y] = pointAt(index, max)}
       <line class="axis" x1={center} y1={center} x2={x} y2={y} />
     {/each}
     <polygon class="sector" points={polygonFor("sector")} />
-    <polygon class="company" points={polygonFor("company")} />
+    <polygon class="company" points={polygonFor("company")} style:--i={0} />
     {#each axes as axis, index (axis.label)}
       {@const position = labelPosition(index)}
       <text
@@ -83,11 +83,14 @@
     fill: none;
     stroke: var(--outline-variant);
     stroke-width: 1;
+    animation: fade-in 200ms ease-out both;
+    animation-delay: calc(var(--i) * 60ms);
   }
 
   .axis {
     stroke: var(--outline-variant);
     stroke-width: 1;
+    animation: fade-in 200ms ease-out 180ms both;
   }
 
   .sector {
@@ -95,17 +98,45 @@
     stroke: var(--on-surface-variant);
     stroke-width: 1.5;
     stroke-dasharray: 4 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shape-in 300ms cubic-bezier(0.2, 0, 0, 1) 250ms both;
   }
 
   .company {
     fill: rgb(37 55 22 / 12%);
     stroke: var(--primary);
     stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shape-in 300ms cubic-bezier(0.2, 0, 0, 1) 350ms both;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shape-in {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .axis-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     fill: var(--on-surface-variant);

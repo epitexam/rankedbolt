@@ -41,7 +41,7 @@
     <div class="row">
       {#if rowLabels}<span class="row-label">{rowLabels[y]}</span>{/if}
       {#each row as shade, x (x)}
-        <span class="cell s{clamp(shade)}"></span>
+        <span class="cell s{clamp(shade)}" style:--i={y * row.length + x}></span>
       {/each}
     </div>
   {/each}
@@ -101,7 +101,7 @@
     flex: 1;
     text-align: center;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--on-surface-variant);
@@ -124,6 +124,18 @@
     flex: 1;
     min-height: 14px;
     transition: box-shadow 120ms ease-out;
+    animation: cell-in 200ms ease-out both;
+    animation-delay: calc(min(var(--i), 24) * 16ms);
+  }
+
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   .cell:hover {

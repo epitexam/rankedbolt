@@ -43,6 +43,42 @@
   .subnav-link {
     padding: 0.3rem 0.75rem;
     border: 1px solid transparent;
+    animation: link-in 200ms ease-out both;
+  }
+
+  .subnav-link:nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .subnav-link:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .subnav-link:nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .subnav-link:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .subnav-link:nth-child(n + 6) {
+    animation-delay: 150ms;
+  }
+
+  @keyframes link-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .subnav-link {
     border-radius: var(--radius-pill);
     font-family: var(--font-mono);
     font-size: 13px;

@@ -242,6 +242,30 @@
     display: block;
     height: 100%;
     background: var(--primary);
+    transform-origin: left;
+    animation: amp-in 400ms cubic-bezier(0.2, 0, 0, 1) 150ms both;
+  }
+
+  .amp-row:nth-child(2) .amp-bar {
+    animation-delay: 230ms;
+  }
+
+  .amp-row:nth-child(3) .amp-bar {
+    animation-delay: 310ms;
+  }
+
+  .amp-row:nth-child(n + 4) .amp-bar {
+    animation-delay: 390ms;
+  }
+
+  @keyframes amp-in {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
   }
 
   .amp-bar.hatch {
@@ -263,7 +287,7 @@
   .note {
     max-width: 68ch;
     margin: 0.9rem 0 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     color: var(--on-surface-variant);
   }

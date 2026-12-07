@@ -9,9 +9,9 @@
 <div class="flow">
   {#each stages as stage, i (stage.label)}
     {#if i > 0}
-      <span class="link" aria-hidden="true"></span>
+      <span class="link" aria-hidden="true" style:--i={i}></span>
     {/if}
-    <div class="stage" class:active={stage.active}>
+    <div class="stage" class:active={stage.active} style:--i={i}>
       <span class="count">{stage.count}</span>
       <span class="label">{stage.label}</span>
     </div>
@@ -34,6 +34,35 @@
     padding: 0.8rem 0.9rem;
     border: 1px dashed var(--outline-variant);
     background: var(--surface-container);
+    animation: stage-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+
+  .link {
+    animation: link-in 200ms ease-out both;
+    animation-delay: calc(var(--i) * 80ms + 120ms);
+  }
+
+  @keyframes stage-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes link-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   .stage.active {
