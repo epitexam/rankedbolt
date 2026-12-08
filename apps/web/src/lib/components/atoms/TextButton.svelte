@@ -44,6 +44,8 @@
   @media (max-width: 767px) {
     .text-action {
       font-size: 12px;
+      padding: 0.45rem 0.6rem;
+      margin: -0.45rem -0.6rem;
     }
   }
 </style>

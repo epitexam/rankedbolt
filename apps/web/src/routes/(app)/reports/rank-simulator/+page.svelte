@@ -168,6 +168,7 @@
   @media (max-width: 1023px) {
     .result {
       grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
   }
 </style>

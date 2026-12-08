@@ -221,6 +221,7 @@
     grid-template-columns: minmax(150px, 220px) 1fr 48px;
     align-items: center;
     gap: 1rem;
+    min-width: 0;
   }
 
   .amp-label {
@@ -364,6 +365,28 @@
       border-bottom: 1px dashed var(--outline-variant);
       padding-right: 0;
       padding-bottom: 1.25rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .amp-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "label value"
+        "track track";
+      row-gap: 0.4rem;
+    }
+
+    .amp-label {
+      grid-area: label;
+    }
+
+    .amp-value {
+      grid-area: value;
+    }
+
+    .amp-track {
+      grid-area: track;
     }
   }
 </style>

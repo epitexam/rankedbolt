@@ -89,5 +89,10 @@
       letter-spacing: 0.04em;
       white-space: normal;
     }
+
+    .button.compact {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+    }
   }
 </style>
