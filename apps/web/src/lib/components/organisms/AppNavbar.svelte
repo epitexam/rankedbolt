@@ -211,6 +211,8 @@
     .menu-toggle {
       display: inline-flex;
       margin-left: auto;
+      width: 44px;
+      height: 44px;
     }
 
   }

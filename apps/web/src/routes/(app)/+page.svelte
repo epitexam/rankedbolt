@@ -464,6 +464,7 @@
     .columns,
     .bottom {
       grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
 
     .bottom :global(.panel:nth-child(2)) {

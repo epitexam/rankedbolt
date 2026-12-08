@@ -777,6 +777,13 @@
   @media (max-width: 767px) {
     .sheet {
       grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .side,
+    .center,
+    .right {
+      gap: 0.75rem;
     }
 
     .center {
