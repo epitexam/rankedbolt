@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --watch src/main.ts",
-    "start": "bun src/main.ts",
+    "dev": "bun --env-file=../../.env --watch src/main.ts",
+    "start": "bun --env-file=../../.env src/main.ts",
     "build": "bun run db:generate && bun build src/main.ts --target bun --outdir dist",
     "check": "tsc --noEmit",
     "db:generate": "prisma generate",
