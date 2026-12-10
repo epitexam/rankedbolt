@@ -110,6 +110,11 @@
       flex-wrap: nowrap;
       padding-bottom: 0.35rem;
       overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subnav::-webkit-scrollbar {
+      display: none;
     }
 
     .subnav-link {

@@ -259,4 +259,15 @@
     text-transform: uppercase;
     color: var(--on-surface-variant);
   }
+
+  @media (max-width: 767px) {
+    .labels span {
+      display: none;
+    }
+
+    .labels span:first-child,
+    .labels span:last-child {
+      display: block;
+    }
+  }
 </style>

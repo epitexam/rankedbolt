@@ -36,5 +36,9 @@
     .page {
       padding: 1rem;
     }
+
+    .shell {
+      gap: 0.75rem;
+    }
   }
 </style>

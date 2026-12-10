@@ -129,5 +129,13 @@
     table {
       min-width: 540px;
     }
+
+    .table-wrap {
+      scrollbar-width: none;
+    }
+
+    .table-wrap::-webkit-scrollbar {
+      display: none;
+    }
   }
 </style>
